@@ -1,61 +1,68 @@
 # BVapp — Cenários de Teste de Gestão de Pessoas
 
-**Aluno:** Andrew Sander Felix de Aragão Pinheiro  
-**Disciplina:** Verificação e Validação de Testes de Software (VVTS) — IFPB  
+**Aluno:** Andrew Sander Felix de Aragão Pinheiro
+
+**Disciplina:** Verificação, Validação e Testes de Software (VVTS) — IFPB
+
 **Entrega:** especificação documental, sem implementação ou execução de testes.
 
 ## Objetivo
 
-Documentar 10 cenários de teste para os quatro requisitos funcionais
-simplificados do BVapp — Gestão de Pessoas. Cada arquivo Python contém apenas
-uma docstring com a especificação textual do cenário: objetivo, requisito,
-ator, pré-condições, dados, fluxos, regras de negócio e resultados esperados.
+Documentar exatamente quatro cenários de teste para os quatro requisitos
+funcionais simplificados do BVapp — Gestão de Pessoas. A correspondência é de
+um cenário para cada requisito funcional.
 
-O formato segue a organização apresentada no exemplo
+Cada cenário reúne, em subfluxos independentes, as diferentes operações e
+regras pertencentes ao mesmo requisito. Dessa forma, cadastro, consulta,
+atualização, mudanças de status e demais comportamentos relacionados não são
+tratados como cenários ou CRUDs separados.
+
+Os arquivos Python contêm somente docstrings com especificações textuais. O
+formato segue a organização apresentada no exemplo
 [UC001 — Manter produtos](https://raw.githubusercontent.com/maxwellamaral/maxwellamaral.github.io/refs/heads/main/specs/tests/products/UCS001-manter-produtos.py).
 
-Os cenários de manutenção agrupam operações comuns de uma mesma entidade. Os
-demais cenários destacam mudanças de status, regras de atribuição ou consultas
-relevantes, sem tratá-las como novos CRUDs independentes.
+## Cenários
 
-## Índice de cenários
-
-| Cenário | Requisito | Conteúdo |
+| Cenário | Requisito funcional | Conteúdo consolidado |
 |---|---|---|
-| [CT001](functional_tests/cooperados/ct001_manutencao_cooperados_crud.py) | RF001 | Manutenção de cooperados: criar, consultar, atualizar e excluir logicamente |
-| [CT002](functional_tests/cooperados/ct002_status_cooperado.py) | RF001 | Ativação e inativação de cooperados |
-| [CT003](functional_tests/cooperados/ct003_atribuicao_cargos_cooperado.py) | RF002 | Atribuição, substituição e consulta de cargos de cooperados |
-| [CT004](functional_tests/usinas/ct004_gestao_usinas.py) | RF003 | Manutenção de usinas: cadastrar, consultar e atualizar |
-| [CT005](functional_tests/usinas/ct005_consulta_usinas.py) | RF003 | Pesquisa e filtragem de usinas |
-| [CT006](functional_tests/usinas/ct006_consulta_rateios_usina.py) | RF003 | Consulta de rateios associados a uma usina |
-| [CT007](functional_tests/usinas/ct007_status_usina.py) | RF003 | Ativação e inativação de usinas |
-| [CT008](functional_tests/cargos_corporativos/ct008_gestao_cargos_corporativos.py) | RF004 | Manutenção de cargos corporativos: cadastrar, consultar e atualizar |
-| [CT009](functional_tests/cargos_corporativos/ct009_historico_atribuicoes_cargos.py) | RF004 | Consulta do cargo associado e histórico de atribuições |
-| [CT010](functional_tests/cargos_corporativos/ct010_status_cargo.py) | RF004 | Ativação e inativação de cargos corporativos |
+| [CT001 — Gestão de Cooperados](functional_tests/cooperados/ct001_gestao_cooperados.py) | RF001 | Cadastro, consulta, pesquisa, atualização, exclusão lógica e status de cooperados |
+| [CT002 — Atribuição de Cargos a Cooperados](functional_tests/cooperados/ct002_atribuicao_cargos_cooperados.py) | RF002 | Atribuição, consulta, substituição e histórico de cargos dos cooperados |
+| [CT003 — Gestão de Usinas](functional_tests/usinas/ct003_gestao_usinas.py) | RF003 | Cadastro, consulta, pesquisa, filtragem, atualização, rateios associados e status de usinas |
+| [CT004 — Gestão de Cargos Corporativos](functional_tests/cargos_corporativos/ct004_gestao_cargos_corporativos.py) | RF004 | Cadastro, consulta, atualização, associação, histórico e status de cargos corporativos |
 
 ## Rastreabilidade
 
-| Requisito funcional | Escopo | Cenários |
-|---|---|---|
-| RF001 — Gestão de cooperados | Cadastro, consulta, atualização, exclusão lógica e status | CT001, CT002 |
-| RF002 — Atribuição de cargos a cooperados | Atribuição, substituição, consulta e histórico | CT003 |
-| RF003 — Gestão de usinas | Manutenção, pesquisa, rateios associados e status | CT004, CT005, CT006, CT007 |
-| RF004 — Gestão de cargos corporativos | Manutenção, associação, histórico e status | CT008, CT009, CT010 |
+| RF | CT |
+|---|---|
+| RF001 | CT001 |
+| RF002 | CT002 |
+| RF003 | CT003 |
+| RF004 | CT004 |
 
 ## Organização
 
 ```text
 bvapp_vvts_cenarios_andrew/
-├── manage.py
+├── README.md
+├── .gitignore
 ├── pyproject.toml
+├── manage.py
 ├── config/
 ├── cooperados/
 ├── usinas/
 ├── cargos_corporativos/
-└── functional_tests/            # 10 especificações em docstrings Python
-    ├── cooperados/               # CT001–CT003
-    ├── usinas/                   # CT004–CT007
-    └── cargos_corporativos/      # CT008–CT010
+└── functional_tests/
+    ├── __init__.py
+    ├── cooperados/
+    │   ├── __init__.py
+    │   ├── ct001_gestao_cooperados.py
+    │   └── ct002_atribuicao_cargos_cooperados.py
+    ├── usinas/
+    │   ├── __init__.py
+    │   └── ct003_gestao_usinas.py
+    └── cargos_corporativos/
+        ├── __init__.py
+        └── ct004_gestao_cargos_corporativos.py
 ```
 
 Esta entrega não contém testes executáveis, classes, fixtures, modelos, banco
