@@ -1,74 +1,60 @@
 """
-CT001 — Manutenção de cooperados (CRUD)
+CT001 — Manutenção de cooperados: criar, consultar, atualizar e excluir logicamente
 Autor: Andrew Sander Felix de Aragão Pinheiro
-Objetivo: Especificar, em um único fluxo, cadastro, consulta, atualização e
-         a etapa de exclusão de um cooperado, sem presumir regra não documentada.
-Requisitos: RF 1.2.1 (#23871), RF 1.2.2 (#23900), RF 1.2.3 (#23960).
-Referências: CA01–CA05 de 1.2.1 (#23874, #23880, #23883, #23885, #25275);
-             CA01–CA03 de 1.2.2 (#23902, #23939, #23942);
-             CA01–CA06 de 1.2.3 (#23973, #23975, #23977, #23978, #23979, #23980);
-             US #23898, #23899, #23945, #23950, #23983, #23988.
-Ator: Usuário autenticado e autorizado (qual permissão concede acesso: pendente).
-Pré-condições: Cooperativa cadastrada; cooperado de teste ainda inexistente;
-                acesso às funcionalidades conforme permissões a definir.
+Objetivo: Verificar o cadastro, a consulta, a atualização e a exclusão lógica
+          de cooperados.
+Requisito relacionado: RF001 — Gestão de cooperados.
+Ator: Administrador do sistema ou Gestor.
+Pré-condições: Ator autenticado; cooperado de teste ainda não cadastrado;
+               dados válidos disponíveis para o cadastro.
 
 DADOS DE TESTE
-- Cooperado A: nome "Cooperado Exemplo A"; <cpf_novo_valido>;
-  <data_nascimento>, <profissao>, <endereco>, <cota>, <telefone>,
-  <email>, <data_ingresso>.
-- Status inicial: ativo, conforme CA01 de cadastro; RG e órgão expedidor opcionais.
-- Atualização: nome "Cooperado Exemplo Atualizado" e <email_atualizado>.
-- Valores são fictícios/parametrizados; formato de 'cota' e demais validações
-  aguardam definição dos stakeholders.
+- Cooperado A: nome "Ana Martins", data de nascimento 15/04/1990,
+  nacionalidade "brasileira", estado civil "solteira", CPF 529.982.247-25,
+  profissão "engenheira", endereço completo "Rua das Flores, 100, Centro,
+  João Pessoa/PB, CEP 58000-000", cota 10, telefone (83) 99999-0001,
+  email ana.martins@example.com, data de ingresso 10/03/2024 e status ativo.
+- RG 1234567 e órgão expedidor SSP/PB são informados, embora opcionais.
+- Atualização: telefone (83) 99999-0002 e email ana.atualizada@example.com.
 
-[FP] FLUXO PRINCIPAL — CRIAR, CONSULTAR, ATUALIZAR E EXCLUIR
-1. CRIAR: acessar o cadastro de cooperados; informar os campos obrigatórios
-   previstos no CA01, sem duplicar CPF; acionar "Salvar".
-   Esperado: registro salvo; mensagem "Cooperado <nome> cadastrado com sucesso";
-   vínculo automático com a cooperativa cadastrada (CA04).
-2. CONSULTAR: abrir a listagem de cooperados e localizar o registro recém-criado
-   pelo nome/CPF; acessar seus dados.
-   Esperado: o registro aparece na lista e pode ser identificado por nome,
-   CPF/CNPJ e status, conforme US #23945 e #25841.
-3. ATUALIZAR: abrir o registro, modificar nome e e-mail preservando os demais
-   campos obrigatórios e salvar.
-   Esperado: alterações persistem; data da última atualização e usuário
-   responsável são registrados (CA05 e CA06 de 1.2.3).
-4. EXCLUIR: solicitar a exclusão do registro cadastrado.
-   Esperado: **PENDENTE DE VALIDAÇÃO**. As RFs 1.2.1–1.2.3 não estabelecem se
-   exclusão é permitida, a quem, de que modo, nem a pós-condição observável.
-   Não simular sucesso, remoção, confirmação nem substituir exclusão por inativação.
+[FP] FLUXO PRINCIPAL
+1. O ator acessa o cadastro, informa os dados do Cooperado A e confirma.
+   Esperado: o sistema cadastra o cooperado com todos os dados informados.
+2. O ator pesquisa o Cooperado A pelo nome ou CPF e abre seu cadastro.
+   Esperado: o sistema localiza e apresenta os dados do cooperado.
+3. O ator altera o telefone e o email para os valores de atualização e salva.
+   Esperado: o sistema valida e mantém os novos dados no cadastro consultado.
+4. O ator solicita a exclusão do Cooperado A.
+   Esperado: o sistema realiza a exclusão lógica; o registro deixa de aparecer
+   nas consultas usuais, mas permanece armazenado.
 
-[FA1] CADASTRO COM DADOS OBRIGATÓRIOS AUSENTES (alternativo ao passo 1)
-- Deixar um campo obrigatório sem preenchimento e tentar salvar.
-- Esperado: cadastro impedido, erro exibido e campos ausentes destacados (CA02).
+[FA1] CAMPO OBRIGATÓRIO AUSENTE
+- No passo 1 ou 3, omitir um dos dados obrigatórios e confirmar.
+- Esperado: o sistema rejeita a operação e não grava dados incompletos.
 
-[FA2] CADASTRO COM CPF JÁ CADASTRADO (alternativo ao passo 1)
-- Utilizar <cpf_ja_cadastrado> e tentar salvar.
-- Esperado: registro não criado; mensagem "CPF já usado." (US #23899).
+[FA2] CPF OU EMAIL DUPLICADO
+- No passo 1 ou 3, informar CPF ou email já usado por outro cooperado.
+- Esperado: o sistema rejeita a operação e preserva os cadastros existentes.
 
-[FA3] ATUALIZAÇÃO INVÁLIDA (alternativo ao passo 3)
-- Deixar campo obrigatório vazio ou informar CPF/CNPJ já utilizado por outro
-  cooperado e salvar.
-- Esperado: atualização não persistida e mensagem de erro conforme US #23988:
-  "Campos obrigatórios não preenchidos" ou
-  "CPF ou CNPJ já utilizado por outro cooperado".
+[FA3] DATA DE NASCIMENTO FUTURA
+- No passo 1 ou 3, informar uma data de nascimento posterior à data atual.
+- Esperado: o sistema rejeita a operação.
+
+[FA4] CEP INVÁLIDO
+- No passo 1 ou 3, informar um CEP inválido no endereço.
+- Esperado: o sistema rejeita a operação.
 
 [RN] REGRAS DE NEGÓCIO
-RN1. Os campos obrigatórios e opcionais são os do CA01/CA05 de 1.2.1.
-RN2. Não é permitido cadastrar CPF duplicado (CA03 de 1.2.1).
-RN3. A inclusão associa o cooperado à cooperativa cadastrada (CA04 de 1.2.1).
-RN4. Atualização não pode invalidar os campos obrigatórios nem duplicar
-     CPF/CNPJ e deve registrar data e responsável (CA02–CA06 de 1.2.3).
+RN1. Nome, data de nascimento, nacionalidade, estado civil, CPF, profissão,
+     endereço completo, cota, telefone, email, data de ingresso e status são
+     obrigatórios; RG e órgão expedidor são opcionais.
+RN2. CPF e email não podem estar duplicados; a data de nascimento não pode
+     ser futura e o CEP deve ser válido.
+RN3. A exclusão é lógica e não apaga fisicamente o registro.
 
 RESULTADOS ESPERADOS
-- Cadastro, consulta e atualização verificáveis pelos dados listados e salvos.
-- Exclusão: resultado indefinido; cenário CRUD apenas parcialmente especificado.
-
-DÚVIDAS PARA STAKEHOLDERS
-- A exclusão existe? É física ou lógica? Quais condições, efeitos e permissão?
-- Qual perfil pode criar, consultar, editar e excluir cooperados?
-- Significado e formato de "cota"; conflito entre campos do PDF e do código;
-  uso de CPF versus CPF/CNPJ e forma de verificar auditoria e vínculo.
-Estado: PARCIALMENTE ESPECIFICADO (exclusão e itens acima pendentes).
+- O cooperado válido é cadastrado, localizado e atualizado com os dados novos.
+- Entradas inválidas não são persistidas.
+- Após a exclusão lógica, o cooperado não aparece nas consultas usuais e seu
+  registro permanece armazenado.
 """

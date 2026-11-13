@@ -1,48 +1,41 @@
 """
-CT002 — Alteração de status de cooperado
+CT002 — Ativação e inativação de cooperados
 Autor: Andrew Sander Felix de Aragão Pinheiro
-Objetivo: Verificar a alteração entre ativo e inativo e o impedimento de
-         selecionar cooperado inativo em novos vínculos.
-Requisito: RF 1.2.4 (#23992).
-Referências: CA01–CA04 (#23998, #24000, #24001, #24007);
-             US #24006 e #25845.
-Ator: Usuário autenticado com autorização (perfil não identificado no PDF).
-Pré-condições: Cooperado A cadastrado e inicialmente ativo;
-                usuário com acesso à edição de status.
+Objetivo: Verificar as alterações de status de um cooperado e a preservação
+          dos vínculos já existentes.
+Requisito relacionado: RF001 — Gestão de cooperados.
+Ator: Administrador do sistema ou Gestor.
+Pré-condições: Ator autenticado; Cooperado A cadastrado e ativo; Cooperado A
+               possui ao menos um vínculo existente identificável.
 
 DADOS DE TESTE
-- Cooperado A existente; <usuario_responsavel>; status destino "inativo";
-  status posterior "ativo".
+- Cooperado A: status inicial ativo.
+- Vínculo V1: vínculo existente do Cooperado A.
+- Estados de destino: inativo e ativo.
 
 [FP] FLUXO PRINCIPAL
-1. Acessar a edição do status do cooperado A.
-   Esperado: registro selecionado para alteração.
-2. Selecionar "inativo" e acionar "Salvar".
-   Esperado: status passa a inativo; sistema registra data e usuário
-   responsável (CA01, CA03, CA04).
-3. Iniciar a criação de um novo vínculo/associação e tentar selecionar
-   o cooperado A, agora inativo.
-   Esperado: cooperado A não pode ser selecionado (CA02).
-4. Retornar à edição de status e selecionar "ativo"; salvar.
-   Esperado: status volta a ativo e o evento registra data e responsável.
+1. O ator consulta o Cooperado A e solicita sua inativação.
+   Esperado: o sistema altera o status do cooperado para inativo.
+2. O ator consulta o Cooperado A e o vínculo V1.
+   Esperado: o status inativo é apresentado e o vínculo V1 permanece existente.
+3. O ator solicita a ativação do Cooperado A.
+   Esperado: o sistema altera o status do cooperado para ativo.
+4. O ator consulta novamente o Cooperado A e o vínculo V1.
+   Esperado: o status ativo é apresentado e o vínculo V1 permanece existente.
 
-[FA1] COOPERADO INATIVO EM NOVO VÍNCULO (alternativo ao passo 3)
-- Se a interface exibir o cooperado inativo como opção, tentar confirmá-lo.
-- Esperado: não permitir sua seleção para novo vínculo; a forma de bloqueio
-  (ocultar, desabilitar, mensagem) não foi definida.
+[FA1] COOPERADO JÁ INATIVO
+- Solicitar a inativação quando o Cooperado A já estiver inativo.
+- Esperado: o sistema mantém o estado inativo sem alterar o vínculo V1.
+
+[FA2] COOPERADO JÁ ATIVO
+- Solicitar a ativação quando o Cooperado A já estiver ativo.
+- Esperado: o sistema mantém o estado ativo sem alterar o vínculo V1.
 
 [RN] REGRAS DE NEGÓCIO
-RN1. Status permitido no requisito: ativo ou inativo (CA01).
-RN2. Inativos não podem ser selecionados em novos vínculos (CA02).
-RN3. Cada alteração registra data e usuário responsável (CA03/CA04).
+RN1. O status do cooperado pode ser ativo ou inativo.
+RN2. A inativação não encerra automaticamente vínculos existentes.
 
 RESULTADOS ESPERADOS
-- Status refletido após salvar; cooperado inativo indisponível para novos
-  vínculos; registros de data e responsável existentes.
-
-DÚVIDAS PARA STAKEHOLDERS
-- Quais vínculos específicos são abrangidos pelo CA02?
-- O que acontece com vínculos previamente existentes? Não presumir exclusão.
-- Qual perfil pode alterar o status e onde consultar os metadados de auditoria?
-Estado: PARCIALMENTE ESPECIFICADO (permissões e efeitos de vínculos anteriores).
+- As mudanças entre ativo e inativo ficam refletidas na consulta do cooperado.
+- O vínculo V1 é preservado durante a inativação e a posterior ativação.
 """

@@ -1,50 +1,52 @@
 """
-CT003 — Atribuição e alteração de cargos de um cooperado
+CT003 — Atribuição, substituição e consulta de cargos de cooperados
 Autor: Andrew Sander Felix de Aragão Pinheiro
-Objetivo: Descrever as operações anunciadas nas histórias de usuário de
-         associação de cargos e indicar o que falta para torná-las testáveis.
-Requisito: RF 1.2.5 (#25943).
-Referências: US #25950 (atribuir), #25951 (alterar), #28373 (visualização).
-Ator: Usuário responsável pela gestão de cargos (perfil a definir).
-Pré-condições: Cooperado A existente; cargo corporativo C existente;
-                permissões de acesso ainda não especificadas.
+Objetivo: Verificar a atribuição de cargo a um cooperado, sua substituição,
+          a consulta do vínculo ativo e o histórico de atribuições.
+Requisito relacionado: RF002 — Atribuição de cargos a cooperados.
+Ator: Administrador do sistema ou Gestor.
+Pré-condições: Ator autenticado; Cooperado A cadastrado; cargos Analista e
+               Supervisor previamente cadastrados.
 
 DADOS DE TESTE
-- <cooperado_existente>, <cargo_existente>, <outro_cargo_existente>.
-- Valores usados apenas para descrever entradas possíveis, sem fixar
-  cardinalidade, cargo elegível nem vigência não documentadas.
+- Cooperado A: Ana Martins.
+- Cargo inicial: Analista.
+- Cargo substituto: Supervisor.
+- Data de desatribuição: data em que a substituição for confirmada.
 
-[FP] FLUXO PRINCIPAL — ETAPAS A ESPECIFICAR
-1. Selecionar um cooperado existente na funcionalidade de atribuição.
-   Esperado: possibilidade de identificar o cooperado; interface exata pendente.
-2. Indicar um cargo e solicitar sua atribuição (US #25950).
-   Esperado: **PENDENTE**. Não há critérios que determinem validações,
-   sucesso, persistência ou se múltiplos cargos são permitidos.
-3. Solicitar alteração do cargo atribuído (US #25951).
-   Esperado: **PENDENTE**. Não está definido se substitui, adiciona,
-   encerra ou preserva vínculo anterior.
-4. Consultar o resultado pela visualização de cargos (US #28373).
-   Esperado: **PENDENTE**. Os campos de saída não constam no PDF.
+[FP] FLUXO PRINCIPAL
+1. O ator seleciona o Cooperado A, escolhe o cargo Analista e confirma.
+   Esperado: o sistema cria o vínculo ativo entre o cooperado e o cargo.
+2. O ator consulta os cargos atribuídos ao Cooperado A.
+   Esperado: o cargo Analista é apresentado como ativo.
+3. O ator substitui o cargo Analista pelo cargo Supervisor.
+   Esperado: o sistema desativa o vínculo com Analista, registra sua data de
+   desatribuição e cria o vínculo ativo com Supervisor.
+4. O ator consulta o cargo atual e o histórico do Cooperado A.
+   Esperado: Supervisor aparece como cargo ativo; Analista aparece no histórico
+   como desativado, com a respectiva data de desatribuição.
 
-[FA1] TENTATIVA DE ATRIBUIÇÃO REPETIDA (alternativo ao passo 2)
-- Solicitar novamente o mesmo vínculo cooperado/cargo.
-- Esperado: comportamento não especificado; registrar para validação.
+[FA1] REPETIÇÃO DO CARGO ATIVO
+- Enquanto Supervisor estiver ativo, tentar atribuir Supervisor novamente ao
+  Cooperado A.
+- Esperado: o sistema rejeita a nova atribuição e mantém um único vínculo ativo
+  desse cargo para o cooperado.
 
-[FA2] ALTERAÇÃO PARA CARGO INATIVO (alternativo ao passo 3)
-- Solicitar associação a um cargo considerado inativo, se esse estado existir.
-- Esperado: comportamento não especificado; não pressupor bloqueio.
+[FA2] CARGO INEXISTENTE
+- Tentar atribuir um cargo que não esteja cadastrado.
+- Esperado: a atribuição não é realizada, pois somente cargo existente pode
+  ser atribuído.
 
 [RN] REGRAS DE NEGÓCIO
-RN1. As histórias #25950/#25951 preveem atribuir e alterar cargos.
-RN2. A história #28373 prevê apresentação visual do vínculo.
-RN3. Não há CA no PDF que determine cardinalidade ou efeito da alteração.
+RN1. Somente um cargo corporativo existente pode ser atribuído.
+RN2. A substituição desativa o vínculo anterior e registra sua data de
+     desatribuição.
+RN3. O mesmo cargo já ativo não pode ser novamente atribuído ao cooperado.
+RN4. A consulta deve apresentar o cargo ativo e o histórico de atribuições.
 
 RESULTADOS ESPERADOS
-- Não é possível determinar um oráculo de teste definitivo para a criação,
-  alteração ou exibição do vínculo antes da validação dos stakeholders.
-
-DÚVIDAS PARA STAKEHOLDERS
-- Quem pode atribuir? Quantos cargos por cooperado? Quais estados e vigência?
-- Como tratar cargo repetido, inativo e cargo anterior? Quais dados aparecem?
-Estado: PARCIALMENTE ESPECIFICADO (US apenas com títulos no PDF).
+- O primeiro cargo é atribuído e consultável.
+- A substituição mantém Supervisor ativo e registra Analista no histórico com
+  sua data de desatribuição.
+- A tentativa de repetir um cargo já ativo é rejeitada.
 """

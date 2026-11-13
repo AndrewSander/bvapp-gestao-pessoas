@@ -1,41 +1,42 @@
 """
-CT010 — Alteração de status de cargo corporativo
+CT010 — Ativação e inativação de cargos corporativos
 Autor: Andrew Sander Felix de Aragão Pinheiro
-Objetivo: Especificar a funcionalidade anunciada para alteração de status
-         de cargo e registrar o que falta para determinar seu resultado.
-Requisito: RF 1.10.4 (#25942).
-Referência: US #25949 (Alteração de status ao Cargo).
-Ator: Usuário com permissão de gerenciamento de cargos (perfil indefinido).
-Pré-condições: Cargo C cadastrado; estados válidos e permissões pendentes.
+Objetivo: Verificar as alterações de status de um cargo corporativo e a
+          preservação dos vínculos existentes.
+Requisito relacionado: RF004 — Gestão de cargos corporativos.
+Ator: Administrador do sistema ou Gestor.
+Pré-condições: Ator autenticado; cargo Analista cadastrado e ativo; cargo
+               associado à cooperada Ana Martins por vínculo V1.
 
 DADOS DE TESTE
-- <cargo_existente>, <status_atual>, <novo_status_autorizado>.
-- Os valores "ativo/inativo" NÃO são exigidos aqui porque não foram
-  definidos para cargos no PDF (embora existam para outras entidades).
+- Cargo: Analista.
+- Status inicial: ativo.
+- Vínculo existente: V1 com Ana Martins.
+- Estados de destino: inativo e ativo.
 
-[FP] FLUXO PRINCIPAL — PROPOSTA PARA REFINAMENTO
-1. Localizar o cargo e acessar a função de alteração de status (US #25949).
-   Esperado: acesso e interface ainda não especificados.
-2. Selecionar um estado de destino que venha a ser definido em requisito.
-   Esperado: **PENDENTE**; domínio de estados e transições indefinido.
-3. Confirmar a alteração de status.
-   Esperado: **PENDENTE**; persistência, mensagem e efeitos não documentados.
-4. Reabrir o registro e examinar o status.
-   Esperado: **PENDENTE**; critério verificável não foi homologado.
+[FP] FLUXO PRINCIPAL
+1. O ator consulta o cargo Analista e solicita sua inativação.
+   Esperado: o sistema altera o status do cargo para inativo.
+2. O ator consulta o cargo e o vínculo V1.
+   Esperado: o status inativo é apresentado e V1 permanece ativo.
+3. O ator solicita a ativação do cargo Analista.
+   Esperado: o sistema altera o status do cargo para ativo.
+4. O ator consulta novamente o cargo e o vínculo V1.
+   Esperado: o status ativo é apresentado e V1 permanece ativo.
 
-[FA1] ALTERAÇÃO NÃO PERMITIDA
-- Solicitar uma transição que a regra futura venha a vedar.
-- Esperado: não especificado; não inventar bloqueio nem texto de erro.
+[FA1] CARGO JÁ INATIVO
+- Solicitar a inativação quando o cargo já estiver inativo.
+- Esperado: o sistema mantém o estado inativo sem encerrar V1.
+
+[FA2] CARGO JÁ ATIVO
+- Solicitar a ativação quando o cargo já estiver ativo.
+- Esperado: o sistema mantém o estado ativo sem alterar V1.
 
 [RN] REGRAS DE NEGÓCIO
-RN1. A Feature 1.10.4 e a US #25949 registram a existência da operação.
-RN2. Estados aceitos, autorização e efeito sobre vínculos não constam no PDF.
+RN1. O status do cargo pode ser ativo ou inativo.
+RN2. A alteração de status não encerra automaticamente vínculos existentes.
 
 RESULTADOS ESPERADOS
-- Resultado funcional definitivo pendente de decisão dos stakeholders.
-
-DÚVIDAS PARA STAKEHOLDERS
-- Quais estados e transições são permitidos? Quem altera?
-- Cargos já atribuídos a cooperados são afetados? Como exibir êxito e erros?
-Estado: PARCIALMENTE ESPECIFICADO (falta detalhamento de CA e US).
+- As mudanças entre ativo e inativo ficam refletidas na consulta do cargo.
+- V1 permanece ativo durante a inativação e a posterior ativação do cargo.
 """

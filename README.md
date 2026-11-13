@@ -6,58 +6,58 @@
 
 ## Objetivo
 
-Organizar ** 10 cenários de teste** para as EPICs do OpenProject
-**Cadastro de Cooperados (#23541), Cadastro de Usinas (#23545) e
-Cadastro de Cargos Corporativos (#25938)**. Cada arquivo `.py` contém somente
-uma docstring com objetivo, requisitos, ator, dados, fluxo principal, fluxos
-alternativos, regras de negócio, resultados esperados, pendências e autoria.
+Documentar 10 cenários de teste para os quatro requisitos funcionais
+simplificados do BVapp — Gestão de Pessoas. Cada arquivo Python contém apenas
+uma docstring com a especificação textual do cenário: objetivo, requisito,
+ator, pré-condições, dados, fluxos, regras de negócio e resultados esperados.
 
-O formato foi inspirado no exemplo **UC001 — Manter produtos** da Aula 06:
-https://raw.githubusercontent.com/maxwellamaral/maxwellamaral.github.io/refs/heads/main/specs/tests/products/UCS001-manter-produtos.py
+O formato segue a organização apresentada no exemplo
+[UC001 — Manter produtos](https://raw.githubusercontent.com/maxwellamaral/maxwellamaral.github.io/refs/heads/main/specs/tests/products/UCS001-manter-produtos.py).
+
+Os cenários de manutenção agrupam operações comuns de uma mesma entidade. Os
+demais cenários destacam mudanças de status, regras de atribuição ou consultas
+relevantes, sem tratá-las como novos CRUDs independentes.
 
 ## Índice de cenários
 
-| Cenário | Tema | Feature(s) OpenProject |
+| Cenário | Requisito | Conteúdo |
 |---|---|---|
-| [CT001](functional_tests/cooperados/ct001_manutencao_cooperados_crud.py) | Manutenção de cooperados (CRUD no mesmo cenário) | 1.2.1, 1.2.2, 1.2.3 |
-| [CT002](functional_tests/cooperados/ct002_status_cooperado.py) | Alteração de status de cooperado | 1.2.4 |
-| [CT003](functional_tests/cooperados/ct003_atribuicao_cargos_cooperado.py) | Atribuição e alteração de cargos ao cooperado | 1.2.5 |
-| [CT004](functional_tests/usinas/ct004_cadastro_usina.py) | Inclusão de usina e duplicidade | 1.6.1 |
-| [CT005](functional_tests/usinas/ct005_consulta_usinas.py) | Consulta, busca e filtro de usinas | 1.6.2 |
-| [CT006](functional_tests/usinas/ct006_atualizacao_usina.py) | Atualização cadastral de usina | 1.6.3 |
-| [CT007](functional_tests/usinas/ct007_status_usina.py) | Ativação e inativação de usina | 1.6.4 |
-| [CT008](functional_tests/cargos_corporativos/ct008_inclusao_cargo.py) | Inclusão de cargo corporativo | 1.10.1 |
-| [CT009](functional_tests/cargos_corporativos/ct009_consulta_atualizacao_cargo.py) | Consulta e atualização de cargo | 1.10.2, 1.10.3 |
-| [CT010](functional_tests/cargos_corporativos/ct010_status_cargo.py) | Alteração de status de cargo | 1.10.4 |
+| [CT001](functional_tests/cooperados/ct001_manutencao_cooperados_crud.py) | RF001 | Manutenção de cooperados: criar, consultar, atualizar e excluir logicamente |
+| [CT002](functional_tests/cooperados/ct002_status_cooperado.py) | RF001 | Ativação e inativação de cooperados |
+| [CT003](functional_tests/cooperados/ct003_atribuicao_cargos_cooperado.py) | RF002 | Atribuição, substituição e consulta de cargos de cooperados |
+| [CT004](functional_tests/usinas/ct004_gestao_usinas.py) | RF003 | Manutenção de usinas: cadastrar, consultar e atualizar |
+| [CT005](functional_tests/usinas/ct005_consulta_usinas.py) | RF003 | Pesquisa e filtragem de usinas |
+| [CT006](functional_tests/usinas/ct006_consulta_rateios_usina.py) | RF003 | Consulta de rateios associados a uma usina |
+| [CT007](functional_tests/usinas/ct007_status_usina.py) | RF003 | Ativação e inativação de usinas |
+| [CT008](functional_tests/cargos_corporativos/ct008_gestao_cargos_corporativos.py) | RF004 | Manutenção de cargos corporativos: cadastrar, consultar e atualizar |
+| [CT009](functional_tests/cargos_corporativos/ct009_historico_atribuicoes_cargos.py) | RF004 | Consulta do cargo associado e histórico de atribuições |
+| [CT010](functional_tests/cargos_corporativos/ct010_status_cargo.py) | RF004 | Ativação e inativação de cargos corporativos |
 
-**Cobertura:** as 13 Features distribuídas nas três EPICs aparecem em ao
-menos um dos 10 cenários. As quatro Features não CRUD (1.2.4, 1.2.5, 1.6.4
-e 1.10.4) possuem cenário próprio. Para cumprir o limite de 10 cenários,
-consulta e atualização de cargos foram tratadas juntas no CT009.
+## Rastreabilidade
 
-**Ressalva quanto ao CRUD:** somente CT001 é um cenário de CRUD completo:
-contém criação, consulta, atualização e exclusão no mesmo fluxo. A exclusão,
-porém, **não está especificada nos requisitos do OpenProject**
-
+| Requisito funcional | Escopo | Cenários |
+|---|---|---|
+| RF001 — Gestão de cooperados | Cadastro, consulta, atualização, exclusão lógica e status | CT001, CT002 |
+| RF002 — Atribuição de cargos a cooperados | Atribuição, substituição, consulta e histórico | CT003 |
+| RF003 — Gestão de usinas | Manutenção, pesquisa, rateios associados e status | CT004, CT005, CT006, CT007 |
+| RF004 — Gestão de cargos corporativos | Manutenção, associação, histórico e status | CT008, CT009, CT010 |
 
 ## Organização
 
 ```text
 bvapp_vvts_cenarios_andrew/
-├── manage.py                # entrada padrão Django, não utilizada na entrega
-├── pyproject.toml            # metadados mínimos, sem necessidade de instalar
-├── config/                   # settings, urls, asgi e wsgi: esqueleto Django
-├── cooperados/               # app do domínio (sem implementação)
-├── usinas/                   # app do domínio (sem implementação)
-├── cargos_corporativos/      # app do domínio (sem implementação)
-└── functional_tests/         # 10 especificações em docstrings Python
-    ├── cooperados/           # CT001–CT003
-    ├── usinas/               # CT004–CT007
-    └── cargos_corporativos/  # CT008–CT010
+├── manage.py
+├── pyproject.toml
+├── config/
+├── cooperados/
+├── usinas/
+├── cargos_corporativos/
+└── functional_tests/            # 10 especificações em docstrings Python
+    ├── cooperados/               # CT001–CT003
+    ├── usinas/                   # CT004–CT007
+    └── cargos_corporativos/      # CT008–CT010
 ```
 
-Os módulos `tests.py` dos apps são **reservas vazias do padrão Django**.
-Não foram feitos modelos, banco de dados funcional, templates, views,
-endpoints, scripts de automação, testes executáveis nem execução de testes.
-**Para avaliar a atividade, basta abrir o README e ler as docstrings**;
-não é necessário instalar Django nem executar `manage.py`.
+Esta entrega não contém testes executáveis, classes, fixtures, modelos, banco
+de dados funcional, views, endpoints ou interfaces. Para avaliar os cenários,
+basta consultar este README e as docstrings em `functional_tests/`.
