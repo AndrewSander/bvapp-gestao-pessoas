@@ -3,6 +3,7 @@
 As operações permanecem deliberadamente sem implementação nesta etapa RED.
 """
 
+import json
 from pathlib import Path
 
 
@@ -18,7 +19,11 @@ class JsonStorage:
         return self.directory / self.filename
 
     def read_all(self) -> list[dict]:
-        raise NotImplementedError
+        if not self.path.exists():
+            return []
+        with self.path.open("r", encoding="utf-8") as arquivo:
+            dados = json.load(arquivo)
+        return dados
 
     def write_all(self, records: list[dict]) -> None:
         raise NotImplementedError
