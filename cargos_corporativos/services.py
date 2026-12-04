@@ -55,7 +55,9 @@ class CargoService:
         return self.storage.replace(atual["id"], atualizado)
 
     def alterar_status(self, cargo_id: int | str, status: str) -> dict:
-        raise NotImplementedError
+        if status not in {"ativo", "inativo"}:
+            raise ValidacaoCargoError("Status inválido")
+        return self.atualizar(cargo_id, {"status": status})
 
     def associados(self, cargo_id: int | str) -> list[dict]:
         raise NotImplementedError
