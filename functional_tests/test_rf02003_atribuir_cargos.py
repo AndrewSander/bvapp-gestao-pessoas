@@ -1,61 +1,188 @@
-"""
-CT002 — Atribuição de Cargos a Cooperados
-Autor: Andrew Sander Felix de Aragão Pinheiro
-Objetivo: Verificar atribuição, consulta e substituição do cargo ativo de um
-          cooperado, incluindo o histórico dos vínculos.
-Requisito funcional relacionado: RF002 — Atribuição de Cargos a Cooperados.
-Atores: Administrador do sistema e Gestor.
-Pré-condições: Ator autenticado; Cooperado A cadastrado; cargos Analista e
-               Supervisor previamente cadastrados.
+'''
+UC002 - Atribuir cargos a cooperados
 
-DADOS DE TESTE
-- Cooperado A: Ana Martins.
-- Cargo inicial: Analista.
-- Cargo substituto: Supervisor.
-- Data de desatribuição: data em que a substituição for confirmada.
+Objetivo: Permitir a atribuição, a consulta e a substituição de cargos de cooperados.
 
-[FP1] ATRIBUIÇÃO E CONSULTA DO CARGO
-1. O ator seleciona o Cooperado A e o cargo existente Analista.
-   Esperado: o sistema identifica o cooperado e o cargo selecionados.
-2. O ator confirma a atribuição.
-   Esperado: o sistema cria o vínculo ativo entre o Cooperado A e Analista.
-3. O ator consulta os cargos atribuídos ao Cooperado A.
-   Esperado: Analista é apresentado como cargo ativo.
+Requisitos:
+- RF02003
 
-[FP2] SUBSTITUIÇÃO DO CARGO ATIVO
-1. O ator seleciona o vínculo ativo com Analista e solicita sua substituição
-   pelo cargo Supervisor.
-   Esperado: o sistema permite selecionar o outro cargo existente.
-2. O ator confirma a substituição.
-   Esperado: o sistema desativa o vínculo com Analista, registra a data de
-   desatribuição e cria o vínculo ativo com Supervisor.
-3. O ator consulta novamente o cargo atual do Cooperado A.
-   Esperado: Supervisor é apresentado como cargo ativo.
+Atores:
+- Administrador do sistema
+- Gestor
 
-[FP3] CONSULTA DO HISTÓRICO DE ATRIBUIÇÕES
-1. O ator acessa o histórico de cargos após a substituição.
-   Esperado: o sistema apresenta Analista como desativado, com a data de
-   desatribuição, e Supervisor como vínculo ativo.
+Responsável pela elaboração: Andrew Sander Felix de Aragão Pinheiro
+'''
 
-[FA1] ATRIBUIÇÃO REPETIDA — FP1 E FP2
-- Enquanto Supervisor estiver ativo, tentar atribuí-lo novamente ao Cooperado A.
-- Esperado: o sistema rejeita a nova atribuição e mantém um único vínculo ativo
-  desse cargo para o cooperado.
+# 🟢 [FP] - FLUXO PRINCIPAL
+# ---------------------------------------------------------------
 
-[FA2] CARGO INEXISTENTE — FP1 E FP2
-- Tentar atribuir ao Cooperado A um cargo que não esteja cadastrado.
-- Esperado: o sistema não realiza a atribuição.
+# Como pré-condições, a cooperada "Ana Martins" está cadastrada, não possui
+# cargo ativo e o cargo corporativo "Analista" existe.
 
-[RN] REGRAS DE NEGÓCIO
-RN1. Somente um cargo corporativo existente pode ser atribuído.
-RN2. A substituição desativa o vínculo anterior e registra sua data de
-     desatribuição.
-RN3. O mesmo cargo já ativo não pode ser novamente atribuído ao cooperado.
-RN4. A consulta apresenta o cargo ativo e o histórico de atribuições.
+# O Administrador do sistema ou o Gestor acessa diretamente a página
+# "Atribuição de cargos".
 
-RESULTADOS ESPERADOS
-- O cargo existente é atribuído e apresentado como ativo.
-- A substituição mantém Supervisor ativo e registra Analista como desativado,
-  com sua data de desatribuição.
-- O histórico representa os vínculos e a tentativa de repetição é rejeitada.
-"""
+# O ator informa "Ana Martins" no campo de pesquisa e seleciona "Pesquisar".
+
+# O sistema apresenta "Ana Martins" na listagem.
+
+# O ator seleciona "Atribuir cargo" no registro da cooperada.
+
+# O sistema exibe a página "Atribuir cargo" contendo:
+# - Cooperado: "Ana Martins"
+# - Campo de seleção pesquisável "Cargo corporativo"
+# - Opções
+# -- Botão "Confirmar atribuição"
+# -- Botão "Cancelar"
+
+# O ator pesquisa e seleciona o cargo "Analista". [E2]
+
+# O ator seleciona "Confirmar atribuição". [A4][E1]
+
+# O sistema valida a atribuição. [RN1][RN3]
+
+# O sistema cria o vínculo ativo e exibe a mensagem
+# "Cargo atribuído com sucesso".
+
+# O ator seleciona "Cargos atribuídos" no registro de "Ana Martins".
+
+# O sistema apresenta "Analista" com o status "Ativo". [A1][A2][A3]
+
+
+# 🟠 [A1] - CONSULTAR OS CARGOS ATRIBUÍDOS
+# ---------------------------------------------------------------
+
+# Como pré-condição, "Ana Martins" está cadastrada e seus vínculos foram
+# preparados previamente no estado esperado pela execução independente deste
+# fluxo.
+
+# O Administrador do sistema ou o Gestor acessa a página
+# "Atribuição de cargos", pesquisa "Ana Martins" e seleciona
+# "Cargos atribuídos".
+
+# O sistema exibe a página "Cargos de Ana Martins" com os cargos atribuídos,
+# seus status e as datas de atribuição e desatribuição disponíveis.
+
+# O ator verifica que os vínculos, seus status e suas datas correspondem
+# exatamente ao estado preparado para esta execução. [RN4]
+
+
+# 🟠 [A2] - SUBSTITUIR O CARGO ATIVO
+# ---------------------------------------------------------------
+
+# Como pré-condições, "Ana Martins" possui vínculo ativo com "Analista" e o
+# cargo corporativo "Supervisor" existe.
+
+# O ator executa [A1].
+
+# O ator seleciona "Substituir" no vínculo ativo com "Analista".
+
+# O sistema exibe a página "Substituir cargo" com o campo de seleção
+# pesquisável "Novo cargo" e os botões "Confirmar substituição" e "Cancelar".
+
+# O ator pesquisa e seleciona "Supervisor". [E2]
+
+# O ator seleciona "Confirmar substituição". [A4][E1]
+
+# O sistema desativa o vínculo com "Analista", registra a data de
+# desatribuição e cria o vínculo ativo com "Supervisor". [RN2][RN3]
+
+# O sistema exibe a mensagem "Cargo substituído com sucesso".
+
+# O ator consulta os cargos atribuídos e verifica:
+# - "Supervisor" com o status "Ativo"
+# - "Analista" com o status "Inativo"
+# - Data de desatribuição registrada no vínculo com "Analista"
+# - Um único vínculo ativo com "Supervisor", sem duplicação
+
+
+# 🟠 [A3] - VERIFICAR O VÍNCULO ANTERIOR
+# ---------------------------------------------------------------
+
+# Como pré-condição independente, os dados de "Ana Martins" foram preparados
+# diretamente com o vínculo "Analista" inativo, data de desatribuição
+# "11/08/2025", e o vínculo "Supervisor" ativo.
+
+# O ator executa [A1].
+
+# O ator seleciona "Histórico de atribuições".
+
+# O sistema apresenta o vínculo com "Analista" como "Inativo", acompanhado da
+# data de desatribuição "11/08/2025", e o vínculo com "Supervisor" como
+# "Ativo". [RN2][RN4]
+
+
+# 🟠 [A4] - CANCELAR A ATRIBUIÇÃO OU SUBSTITUIÇÃO
+# ---------------------------------------------------------------
+
+# O ator abre a página "Atribuir cargo" ou "Substituir cargo" e seleciona um
+# cargo.
+
+# O ator seleciona "Cancelar" antes da confirmação.
+
+# O sistema retorna à consulta dos cargos sem criar, desativar ou alterar
+# vínculos.
+
+
+# 🔴 [E1] - CARGO JÁ ATIVO
+# ---------------------------------------------------------------
+
+# Como pré-condição, "Ana Martins" possui vínculo ativo com "Analista".
+
+# Em uma tentativa independente, o ator abre a atribuição, seleciona novamente
+# "Analista" e seleciona "Confirmar atribuição".
+
+# Em outra tentativa independente com a mesma pré-condição, o ator seleciona
+# "Substituir" no vínculo com "Analista", escolhe "Analista" como novo cargo e
+# seleciona "Confirmar substituição".
+
+# Em cada tentativa, o sistema informa
+# "Este cargo já está ativo para o cooperado", não cria outro vínculo, não
+# registra desatribuição e preserva o vínculo ativo existente. [RN3]
+
+
+# 🔴 [E2] - CARGO INEXISTENTE
+# ---------------------------------------------------------------
+
+# Na página de atribuição ou substituição, o ator informa
+# "Cargo Inexistente" no campo de seleção pesquisável.
+
+# O sistema informa "Nenhum cargo encontrado", não permite selecionar nem
+# confirmar o cargo e não altera os vínculos existentes. [RN1]
+
+
+# 🟣 [RN1] - EXISTÊNCIA DO CARGO CORPORATIVO
+# ---------------------------------------------------------------
+
+# Somente um cargo corporativo existente pode ser selecionado para atribuição
+# ou substituição.
+
+
+# 🟣 [RN2] - SUBSTITUIÇÃO DO VÍNCULO
+# ---------------------------------------------------------------
+
+# A substituição desativa o vínculo anterior, registra a data de
+# desatribuição e cria o novo vínculo ativo.
+
+
+# 🟣 [RN3] - IMPEDIMENTO DE ATRIBUIÇÃO REPETIDA
+# ---------------------------------------------------------------
+
+# Um cargo que já esteja ativo para o cooperado não pode ser atribuído
+# novamente ao mesmo cooperado.
+
+
+# 🟣 [RN4] - CONSULTA DOS CARGOS ATRIBUÍDOS
+# ---------------------------------------------------------------
+
+# A consulta apresenta os cargos atribuídos, a situação dos vínculos e as
+# datas de atribuição e desatribuição disponíveis.
+
+
+# 🔵 [DR] - DADOS E RESULTADOS ESPERADOS
+# ---------------------------------------------------------------
+
+# Entrada principal: cooperada "Ana Martins" e cargo existente "Analista".
+# Saída principal: vínculo com "Analista" criado e apresentado como "Ativo".
+# Saída da substituição: "Supervisor" ativo e vínculo anterior com "Analista"
+# inativo, com a data de desatribuição registrada.
