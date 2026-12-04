@@ -32,4 +32,11 @@ class JsonStorage:
             arquivo.write("\n")
 
     def replace(self, record_id: int | str, values: dict) -> dict:
-        raise NotImplementedError
+        records = self.read_all()
+        for indice, record in enumerate(records):
+            if record.get("id") == record_id:
+                atualizado = {**record, **values, "id": record["id"]}
+                records[indice] = atualizado
+                self.write_all(records)
+                return atualizado
+        raise KeyError(record_id)
