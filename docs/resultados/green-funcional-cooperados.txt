@@ -1,0 +1,19 @@
+COMANDO: python -m uv run python manage.py test functional_tests.test_rf02002_manter_cooperados --verbosity 1
+INICIO: 2026-12-03T23:28:34.387197-03:00
+TERMINO: 2026-12-03T23:29:46.346862-03:00
+CODIGO DE SAIDA: 0
+
+SAIDA REAL COMBINADA (stdout/stderr):
+=====================================
+Creating test database for alias 'default'...
+
+..............[03/Dec/2026 23:29:43,729] - Broken pipe from ('127.0.0.1', 63137)
+
+----------------------------------------------------------------------
+Ran 14 tests in 70.474s
+
+OK
+Destroying test database for alias 'default'...
+
+Found 14 test(s).
+System check identified no issues (0 silenced).
