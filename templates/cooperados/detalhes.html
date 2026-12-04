@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Detalhes do cooperado{% endblock %}
+{% block content %}
+<h1>Detalhes do cooperado</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem">{{ mensagem }}</div>{% endif %}
+<dl>
+<dt>Nome</dt><dd>{{ registro.nome }}</dd><dt>CPF</dt><dd>{{ registro.cpf }}</dd>
+<dt>RG</dt><dd>{{ registro.rg }}</dd><dt>Órgão expedidor</dt><dd>{{ registro.orgao_expedidor }}</dd>
+<dt>Profissão</dt><dd>{{ registro.profissao }}</dd><dt>Logradouro</dt><dd>{{ registro.logradouro }}</dd>
+<dt>Número</dt><dd>{{ registro.numero }}</dd><dt>Complemento</dt><dd>{{ registro.complemento }}</dd>
+<dt>Bairro</dt><dd>{{ registro.bairro }}</dd><dt>Município</dt><dd>{{ registro.municipio }}</dd>
+<dt>Estado</dt><dd>{{ registro.estado }}</dd><dt>CEP</dt><dd>{{ registro.cep }}</dd>
+<dt>Telefone</dt><dd>{{ registro.telefone }}</dd><dt>Email</dt><dd>{{ registro.email }}</dd>
+<dt>Status</dt><dd>{% if registro.status == 'ativo' %}Ativo{% else %}Inativo{% endif %}</dd>
+</dl>
+<h2>Vínculos</h2>
+{% for vinculo in vinculos %}<div data-testid="vinculo">{{ vinculo.id }} {{ vinculo.cargo_nome }}</div>{% empty %}<div>Nenhum vínculo</div>{% endfor %}
+<a href="{% url 'cooperados-lista' %}">Voltar</a>
+{% endblock %}

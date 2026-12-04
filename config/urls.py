@@ -1,2 +1,6 @@
-"""Sem rotas: esta atividade não requer interface nem endpoints."""
-urlpatterns = []
+"""Rotas da aplicação acadêmica."""
+
+from django.urls import include, path
+
+
+urlpatterns = [path("cooperados/", include("cooperados.urls"))]

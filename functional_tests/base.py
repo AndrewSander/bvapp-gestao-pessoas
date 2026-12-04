@@ -11,6 +11,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class FunctionalTestCase(StaticLiveServerTestCase):
@@ -89,6 +90,11 @@ class FunctionalTestCase(StaticLiveServerTestCase):
         """Abre uma rota e valida imediatamente seu título principal."""
 
         self.browser.get(f"{self.server_url}{caminho}")
+        self.wait.until(
+            lambda navegador: navegador.execute_script(
+                "return document.readyState"
+            ) == "complete"
+        )
         cabecalho = self.browser.find_element(By.TAG_NAME, "h1")
         self.assertEqual(cabecalho.text, titulo)
 
@@ -107,13 +113,28 @@ class FunctionalTestCase(StaticLiveServerTestCase):
     def clicar(self, element_id):
         """Seleciona um controle estável pelo ID."""
 
-        self.browser.find_element(By.ID, element_id).click()
+        element = self.browser.find_element(By.ID, element_id)
+        element.click()
+        try:
+            self.wait.until(EC.staleness_of(element))
+        except Exception:
+            pass
+        self.wait.until(
+            lambda navegador: navegador.execute_script(
+                "return document.readyState"
+            ) == "complete"
+        )
 
     def pesquisar(self, termo):
         """Executa a pesquisa padrão das páginas de listagem."""
 
         self.preencher_campos({"pesquisa": termo})
         self.clicar("pesquisar")
+        self.wait.until(
+            lambda navegador: navegador.execute_script(
+                "return document.readyState"
+            ) == "complete"
+        )
 
     def registro(self, registro_id):
         """Retorna uma linha de registro identificada de forma estável."""

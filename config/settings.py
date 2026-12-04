@@ -15,7 +15,9 @@ INSTALLED_APPS = [
     "cargos_corporativos.apps.CargosCorporativosConfig",
 ]
 
-MIDDLEWARE = []
+MIDDLEWARE = [
+    "django.middleware.csrf.CsrfViewMiddleware",
+]
 ROOT_URLCONF = "config.urls"
 
 TEMPLATES = [

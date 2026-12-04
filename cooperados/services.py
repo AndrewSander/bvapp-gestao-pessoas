@@ -77,7 +77,7 @@ class CooperadoService:
     CAMPOS_OBRIGATORIOS = (
         "nome", "data_nascimento", "nacionalidade", "estado_civil", "cpf",
         "profissao", "logradouro", "numero", "bairro", "municipio", "estado",
-        "cep", "cota", "telefone", "email", "data_ingresso",
+        "cep", "cota", "telefone", "email", "data_ingresso", "status",
     )
     CEPS_VALIDOS = {"58000-000", "58322-000", "58280-000", "58700-000"}
 

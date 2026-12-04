@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Cooperados{% endblock %}
+{% block content %}
+<h1>Cooperados</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem">{{ mensagem }}</div>{% endif %}
+<form method="get">
+    <label for="pesquisa">Pesquisa</label>
+    <input id="pesquisa" name="pesquisa" value="{{ pesquisa }}">
+    <button id="pesquisar" type="submit">Pesquisar</button>
+</form>
+{% if pode_gerenciar %}<a id="cadastrar-cooperado" class="botao" href="{% url 'cooperados-novo' %}">Cadastrar cooperado</a>{% endif %}
+<table>
+    <thead><tr><th>Nome</th><th>CPF</th><th>Status</th><th>Opções</th></tr></thead>
+    <tbody>
+    {% for item in registros %}
+    <tr data-testid="registro" data-id="{{ item.id }}">
+        <td>{{ item.nome }}</td><td>{{ item.cpf }}</td><td>{% if item.status == 'ativo' %}Ativo{% else %}Inativo{% endif %}</td>
+        <td>
+            <a data-testid="detalhes" data-id="{{ item.id }}" href="{% url 'cooperados-detalhes' item.id %}">Detalhes</a>
+            {% if pode_gerenciar %}
+            <a data-testid="editar" data-id="{{ item.id }}" href="{% url 'cooperados-editar' item.id %}">Editar</a>
+            <a data-testid="excluir" data-id="{{ item.id }}" href="{% url 'cooperados-excluir' item.id %}">Excluir</a>
+            {% if item.status == 'ativo' %}<a data-testid="inativar" data-id="{{ item.id }}" href="{% url 'cooperados-status' item.id %}">Inativar</a>{% else %}<a data-testid="ativar" data-id="{{ item.id }}" href="{% url 'cooperados-status' item.id %}">Ativar</a>{% endif %}
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

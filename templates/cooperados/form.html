@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<h1>{{ titulo }}</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem erro">{{ mensagem }}</div>{% endif %}
+<form method="post">
+{% csrf_token %}
+<label>Nome<input name="nome" value="{{ registro.nome }}"></label>
+<label>Data de nascimento<input type="text" name="data_nascimento" value="{{ registro.data_nascimento }}"></label>
+<label>Nacionalidade<input name="nacionalidade" value="{{ registro.nacionalidade }}"></label>
+<label>Estado civil<input name="estado_civil" value="{{ registro.estado_civil }}"></label>
+<label>CPF<input name="cpf" value="{{ registro.cpf }}"></label>
+<label>RG<input name="rg" value="{{ registro.rg }}"></label>
+<label>Órgão expedidor<input name="orgao_expedidor" value="{{ registro.orgao_expedidor }}"></label>
+<label>Profissão<input name="profissao" value="{{ registro.profissao }}"></label>
+<label>Logradouro<input name="logradouro" value="{{ registro.logradouro }}"></label>
+<label>Número<input name="numero" value="{{ registro.numero }}"></label>
+<label>Complemento<input name="complemento" value="{{ registro.complemento }}"></label>
+<label>Bairro<input name="bairro" value="{{ registro.bairro }}"></label>
+<label>Município<input name="municipio" value="{{ registro.municipio }}"></label>
+<label>Estado<input name="estado" value="{{ registro.estado }}"></label>
+<label>CEP<input name="cep" value="{{ registro.cep }}"></label>
+<label>Cota<input name="cota" value="{{ registro.cota }}"></label>
+<label>Telefone<input name="telefone" value="{{ registro.telefone }}"></label>
+<label>Email<input type="email" name="email" value="{{ registro.email }}"></label>
+<label>Data de ingresso<input type="text" name="data_ingresso" value="{{ registro.data_ingresso }}"></label>
+<label>Status<select name="status"><option value="" {% if not registro.status %}selected{% endif %}></option><option value="ativo" {% if registro.status == 'ativo' %}selected{% endif %}>Ativo</option><option value="inativo" {% if registro.status == 'inativo' %}selected{% endif %}>Inativo</option></select></label>
+<button id="salvar" type="submit">Salvar</button>
+<a id="cancelar" class="botao" href="{% url 'cooperados-lista' %}">Cancelar</a>
+</form>
+{% endblock %}

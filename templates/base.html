@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}BVapp{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem auto; max-width: 1100px; color: #233; }
+        label { display: block; margin-top: .65rem; font-weight: 600; }
+        input, select { width: 100%; max-width: 520px; padding: .45rem; box-sizing: border-box; }
+        button, a.botao { margin: 1rem .4rem 1rem 0; padding: .55rem .9rem; }
+        .mensagem { padding: .7rem; background: #e8f5e9; border: 1px solid #81c784; }
+        .erro { background: #ffebee; border-color: #e57373; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccd; padding: .5rem; text-align: left; }
+    </style>
+</head>
+<body>
+{% block content %}{% endblock %}
+</body>
+</html>
