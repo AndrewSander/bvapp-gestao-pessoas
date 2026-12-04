@@ -60,10 +60,32 @@ class CargoService:
         return self.atualizar(cargo_id, {"status": status})
 
     def associados(self, cargo_id: int | str) -> list[dict]:
-        raise NotImplementedError
+        atribuicoes = self.atribuicoes_storage.read_all()
+        cooperados = {
+            item["id"]: item
+            for item in self.cooperados_storage.read_all()
+        }
+        resultado = []
+        for vinculo in atribuicoes:
+            if str(vinculo.get("cargo_id")) != str(cargo_id) or not vinculo.get("ativo"):
+                continue
+            cooperado = cooperados.get(vinculo.get("cooperado_id"), {})
+            resultado.append({**vinculo, "nome": cooperado.get("nome", "")})
+        return resultado
 
     def historico(self, cargo_id: int | str) -> list[dict]:
-        raise NotImplementedError
+        atribuicoes = self.atribuicoes_storage.read_all()
+        cooperados = {
+            item["id"]: item
+            for item in self.cooperados_storage.read_all()
+        }
+        resultado = []
+        for vinculo in atribuicoes:
+            if str(vinculo.get("cargo_id")) != str(cargo_id):
+                continue
+            cooperado = cooperados.get(vinculo.get("cooperado_id"), {})
+            resultado.append({**vinculo, "nome": cooperado.get("nome", "")})
+        return resultado
 
     @staticmethod
     def _validar_dados(dados):
