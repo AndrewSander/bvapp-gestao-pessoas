@@ -1,0 +1,158 @@
+COMANDO: python -m uv run python manage.py test cargos_corporativos.tests --verbosity 2
+INICIO: 2026-12-03T23:35:58.543928-03:00
+TERMINO: 2026-12-03T23:35:59.666448-03:00
+CODIGO DE SAIDA: 1
+
+SAIDA REAL COMBINADA (stdout/stderr):
+=====================================
+test_altera_status_sem_encerrar_vinculos (cargos_corporativos.tests.CargoServiceTest.test_altera_status_sem_encerrar_vinculos) ... ERROR
+test_atualiza_nome_descricao_e_preserva_o_proprio_nome (cargos_corporativos.tests.CargoServiceTest.test_atualiza_nome_descricao_e_preserva_o_proprio_nome) ... ERROR
+test_cadastra_cargo_com_status_ativo_por_padrao (cargos_corporativos.tests.CargoServiceTest.test_cadastra_cargo_com_status_ativo_por_padrao) ... ERROR
+test_cargo_sem_associacao_ou_historico_retorna_listas_vazias (cargos_corporativos.tests.CargoServiceTest.test_cargo_sem_associacao_ou_historico_retorna_listas_vazias) ... ERROR
+test_consulta_cargo_inexistente_gera_erro (cargos_corporativos.tests.CargoServiceTest.test_consulta_cargo_inexistente_gera_erro) ... ERROR
+test_consulta_historico_de_atribuicoes_e_desatribuicoes (cargos_corporativos.tests.CargoServiceTest.test_consulta_historico_de_atribuicoes_e_desatribuicoes) ... ERROR
+test_consulta_multiplos_associados_ao_mesmo_cargo (cargos_corporativos.tests.CargoServiceTest.test_consulta_multiplos_associados_ao_mesmo_cargo) ... ERROR
+test_lista_pesquisa_e_consulta_detalhada (cargos_corporativos.tests.CargoServiceTest.test_lista_pesquisa_e_consulta_detalhada) ... ERROR
+test_rejeita_atualizacao_para_nome_de_outro_cargo (cargos_corporativos.tests.CargoServiceTest.test_rejeita_atualizacao_para_nome_de_outro_cargo) ... ERROR
+test_rejeita_nome_duplicado (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_duplicado) ... ERROR
+test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados) ... 
+  test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados) (campo='nome') ... ERROR
+  test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados) (campo='descricao') ... ERROR
+
+======================================================================
+ERROR: test_altera_status_sem_encerrar_vinculos (cargos_corporativos.tests.CargoServiceTest.test_altera_status_sem_encerrar_vinculos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 87, in test_altera_status_sem_encerrar_vinculos
+    self.service.alterar_status(2, "inativo")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 38, in alterar_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_atualiza_nome_descricao_e_preserva_o_proprio_nome (cargos_corporativos.tests.CargoServiceTest.test_atualiza_nome_descricao_e_preserva_o_proprio_nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 75, in test_atualiza_nome_descricao_e_preserva_o_proprio_nome
+    atualizado = self.service.atualizar(1, {"nome": "Analista de Operações", "descricao": "Acompanha operações"})
+                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 35, in atualizar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cadastra_cargo_com_status_ativo_por_padrao (cargos_corporativos.tests.CargoServiceTest.test_cadastra_cargo_com_status_ativo_por_padrao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 47, in test_cadastra_cargo_com_status_ativo_por_padrao
+    cargo = self.service.cadastrar({"nome": "Analista de Operações", "descricao": "Analisa as operações"})
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 23, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cargo_sem_associacao_ou_historico_retorna_listas_vazias (cargos_corporativos.tests.CargoServiceTest.test_cargo_sem_associacao_ou_historico_retorna_listas_vazias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 116, in test_cargo_sem_associacao_ou_historico_retorna_listas_vazias
+    self.assertEqual(self.service.associados(3), [])
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 41, in associados
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_consulta_cargo_inexistente_gera_erro (cargos_corporativos.tests.CargoServiceTest.test_consulta_cargo_inexistente_gera_erro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 122, in test_consulta_cargo_inexistente_gera_erro
+    self.service.obter(999)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 32, in obter
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_consulta_historico_de_atribuicoes_e_desatribuicoes (cargos_corporativos.tests.CargoServiceTest.test_consulta_historico_de_atribuicoes_e_desatribuicoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 109, in test_consulta_historico_de_atribuicoes_e_desatribuicoes
+    historico = self.service.historico(2)
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 44, in historico
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_consulta_multiplos_associados_ao_mesmo_cargo (cargos_corporativos.tests.CargoServiceTest.test_consulta_multiplos_associados_ao_mesmo_cargo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 100, in test_consulta_multiplos_associados_ao_mesmo_cargo
+    associados = self.service.associados(2)
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 41, in associados
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_lista_pesquisa_e_consulta_detalhada (cargos_corporativos.tests.CargoServiceTest.test_lista_pesquisa_e_consulta_detalhada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 69, in test_lista_pesquisa_e_consulta_detalhada
+    self.assertEqual(self.service.listar(), [CARGO_ANALISTA, CARGO_SUPERVISOR])
+                     ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 26, in listar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_atualizacao_para_nome_de_outro_cargo (cargos_corporativos.tests.CargoServiceTest.test_rejeita_atualizacao_para_nome_de_outro_cargo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 82, in test_rejeita_atualizacao_para_nome_de_outro_cargo
+    self.service.atualizar(1, {"nome": "Supervisor"})
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 35, in atualizar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_nome_duplicado (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_duplicado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 64, in test_rejeita_nome_duplicado
+    self.service.cadastrar({"nome": "Supervisor", "descricao": "Outro"})
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 23, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados) (campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 58, in test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 23, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados) (campo='descricao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\tests.py", line 58, in test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cargos_corporativos\services.py", line 23, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.036s
+
+FAILED (errors=12)
+Found 11 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).
