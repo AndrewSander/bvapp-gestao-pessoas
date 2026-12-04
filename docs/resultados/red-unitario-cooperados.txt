@@ -1,0 +1,364 @@
+COMANDO: python -m uv run python manage.py test core.tests cooperados.tests --verbosity 2
+INICIO: 2026-12-03T22:55:30.059933-03:00
+TERMINO: 2026-12-03T22:55:31.395395-03:00
+CODIGO DE SAIDA: 1
+
+SAIDA REAL COMBINADA (stdout/stderr):
+=====================================
+test_arquivo_inexistente_retorna_lista_vazia (core.tests.JsonStorageTest.test_arquivo_inexistente_retorna_lista_vazia) ... ERROR
+test_escreve_e_recupera_registros (core.tests.JsonStorageTest.test_escreve_e_recupera_registros) ... ERROR
+test_grava_utf8_com_ensure_ascii_desativado (core.tests.JsonStorageTest.test_grava_utf8_com_ensure_ascii_desativado) ... ERROR
+test_le_como_lista_um_arquivo_json_existente (core.tests.JsonStorageTest.test_le_como_lista_um_arquivo_json_existente) ... ERROR
+test_preserva_acentos_sem_mojibake (core.tests.JsonStorageTest.test_preserva_acentos_sem_mojibake) ... ERROR
+test_respeita_o_diretorio_configurado (core.tests.JsonStorageTest.test_respeita_o_diretorio_configurado) ... ERROR
+test_substitui_um_registro_sem_perder_os_demais (core.tests.JsonStorageTest.test_substitui_um_registro_sem_perder_os_demais) ... ERROR
+test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro (cooperados.tests.CooperadoServiceTest.test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro) ... 
+  test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro (cooperados.tests.CooperadoServiceTest.test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro) (campo='cpf') ... ERROR
+  test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro (cooperados.tests.CooperadoServiceTest.test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro) (campo='email') ... ERROR
+test_cadastra_cooperado_valido_com_opcionais (cooperados.tests.CooperadoServiceTest.test_cadastra_cooperado_valido_com_opcionais) ... ERROR
+test_cadastra_sem_rg_orgao_ou_complemento (cooperados.tests.CooperadoServiceTest.test_cadastra_sem_rg_orgao_ou_complemento) ... ERROR
+test_consulta_pesquisa_e_atualizacao_valida (cooperados.tests.CooperadoServiceTest.test_consulta_pesquisa_e_atualizacao_valida) ... ERROR
+test_exclusao_logica_oculta_consulta_mas_preserva_registro_fisico (cooperados.tests.CooperadoServiceTest.test_exclusao_logica_oculta_consulta_mas_preserva_registro_fisico) ... ERROR
+test_inativa_e_reativa_sem_encerrar_vinculos (cooperados.tests.CooperadoServiceTest.test_inativa_e_reativa_sem_encerrar_vinculos) ... ERROR
+test_obter_cooperado_inexistente_gera_erro_de_dominio (cooperados.tests.CooperadoServiceTest.test_obter_cooperado_inexistente_gera_erro_de_dominio) ... ERROR
+test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) ... 
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='nome') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='cpf') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='email') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='logradouro') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='numero') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='bairro') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='municipio') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='estado') ... ERROR
+  test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='cep') ... ERROR
+test_rejeita_cpf_duplicado (cooperados.tests.CooperadoServiceTest.test_rejeita_cpf_duplicado) ... ERROR
+test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) ... 
+  test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) (campo='data_nascimento', valor='2090-01-01') ... ERROR
+  test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) (campo='cep', valor='58000000') ... ERROR
+  test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) (campo='cep', valor='99999-999') ... ERROR
+test_rejeita_email_duplicado (cooperados.tests.CooperadoServiceTest.test_rejeita_email_duplicado) ... ERROR
+
+======================================================================
+ERROR: test_arquivo_inexistente_retorna_lista_vazia (core.tests.JsonStorageTest.test_arquivo_inexistente_retorna_lista_vazia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\tests.py", line 39, in test_arquivo_inexistente_retorna_lista_vazia
+    self.assertEqual(self.storage.read_all(), [])
+                     ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\storage.py", line 21, in read_all
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_escreve_e_recupera_registros (core.tests.JsonStorageTest.test_escreve_e_recupera_registros)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\tests.py", line 34, in test_escreve_e_recupera_registros
+    self.storage.write_all(registros)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\storage.py", line 24, in write_all
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_grava_utf8_com_ensure_ascii_desativado (core.tests.JsonStorageTest.test_grava_utf8_com_ensure_ascii_desativado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\tests.py", line 78, in test_grava_utf8_com_ensure_ascii_desativado
+    self.storage.write_all([{"id": 1, "nome": "Coração"}])
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\storage.py", line 24, in write_all
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_le_como_lista_um_arquivo_json_existente (core.tests.JsonStorageTest.test_le_como_lista_um_arquivo_json_existente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\tests.py", line 29, in test_le_como_lista_um_arquivo_json_existente
+    self.assertEqual(self.storage.read_all(), [{"id": 1, "nome": "Ana Martins"}])
+                     ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\storage.py", line 21, in read_all
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_preserva_acentos_sem_mojibake (core.tests.JsonStorageTest.test_preserva_acentos_sem_mojibake)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\tests.py", line 44, in test_preserva_acentos_sem_mojibake
+    self.storage.write_all(registros)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\storage.py", line 24, in write_all
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_respeita_o_diretorio_configurado (core.tests.JsonStorageTest.test_respeita_o_diretorio_configurado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\tests.py", line 72, in test_respeita_o_diretorio_configurado
+    storage.write_all([{"id": 7, "nome": "Cooperado Configurado"}])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\storage.py", line 24, in write_all
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_substitui_um_registro_sem_perder_os_demais (core.tests.JsonStorageTest.test_substitui_um_registro_sem_perder_os_demais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\tests.py", line 56, in test_substitui_um_registro_sem_perder_os_demais
+    self.storage.write_all(registros)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\core\storage.py", line 24, in write_all
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro (cooperados.tests.CooperadoServiceTest.test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro) (campo='cpf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 126, in test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro
+    self.service.atualizar(2, {campo: valor})
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 36, in atualizar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro (cooperados.tests.CooperadoServiceTest.test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro) (campo='email')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 126, in test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro
+    self.service.atualizar(2, {campo: valor})
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 36, in atualizar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cadastra_cooperado_valido_com_opcionais (cooperados.tests.CooperadoServiceTest.test_cadastra_cooperado_valido_com_opcionais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 49, in test_cadastra_cooperado_valido_com_opcionais
+    criado = self.service.cadastrar(dict(COOPERADO_ANA))
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cadastra_sem_rg_orgao_ou_complemento (cooperados.tests.CooperadoServiceTest.test_cadastra_sem_rg_orgao_ou_complemento)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 58, in test_cadastra_sem_rg_orgao_ou_complemento
+    criado = self.service.cadastrar(dados)
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_consulta_pesquisa_e_atualizacao_valida (cooperados.tests.CooperadoServiceTest.test_consulta_pesquisa_e_atualizacao_valida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 109, in test_consulta_pesquisa_e_atualizacao_valida
+    self.assertEqual(len(self.service.listar()), 2)
+                         ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 27, in listar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_exclusao_logica_oculta_consulta_mas_preserva_registro_fisico (cooperados.tests.CooperadoServiceTest.test_exclusao_logica_oculta_consulta_mas_preserva_registro_fisico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 142, in test_exclusao_logica_oculta_consulta_mas_preserva_registro_fisico
+    self.service.excluir_logicamente(1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 42, in excluir_logicamente
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_inativa_e_reativa_sem_encerrar_vinculos (cooperados.tests.CooperadoServiceTest.test_inativa_e_reativa_sem_encerrar_vinculos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 132, in test_inativa_e_reativa_sem_encerrar_vinculos
+    self.service.alterar_status(1, "inativo")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 39, in alterar_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_obter_cooperado_inexistente_gera_erro_de_dominio (cooperados.tests.CooperadoServiceTest.test_obter_cooperado_inexistente_gera_erro_de_dominio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 153, in test_obter_cooperado_inexistente_gera_erro_de_dominio
+    self.service.obter(999)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 33, in obter
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='cpf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='email')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='logradouro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='numero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='bairro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='municipio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='estado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) (campo='cep')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 73, in test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_cpf_duplicado (cooperados.tests.CooperadoServiceTest.test_rejeita_cpf_duplicado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 80, in test_rejeita_cpf_duplicado
+    self.service.cadastrar(copia(COOPERADO_BRUNO, cpf=COOPERADO_ANA["cpf"]))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) (campo='data_nascimento', valor='2090-01-01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 103, in test_rejeita_data_futura_e_ceps_invalidos
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) (campo='cep', valor='58000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 103, in test_rejeita_data_futura_e_ceps_invalidos
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) (campo='cep', valor='99999-999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 103, in test_rejeita_data_futura_e_ceps_invalidos
+    self.service.cadastrar(dados)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejeita_email_duplicado (cooperados.tests.CooperadoServiceTest.test_rejeita_email_duplicado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\tests.py", line 88, in test_rejeita_email_duplicado
+    self.service.cadastrar(copia(COOPERADO_BRUNO, email=COOPERADO_ANA["email"]))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\cooperados\services.py", line 24, in cadastrar
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.044s
+
+FAILED (errors=29)
+Found 18 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).
