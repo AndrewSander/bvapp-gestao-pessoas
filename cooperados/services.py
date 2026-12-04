@@ -1,4 +1,7 @@
-"""Contrato mínimo do serviço de cooperados para o ciclo TDD."""
+"""Serviço de gestão de cooperados."""
+
+from datetime import date
+import re
 
 
 class CooperadoError(Exception):
@@ -21,7 +24,14 @@ class CooperadoService:
         self.vinculos_storage = vinculos_storage
 
     def cadastrar(self, dados: dict) -> dict:
-        raise NotImplementedError
+        registro = self._validar_novo(dados)
+        registros = self.storage.read_all()
+        registro["id"] = registro.get("id") or self._proximo_id(registros)
+        registro.setdefault("status", "ativo")
+        registro.setdefault("excluido", False)
+        registros.append(registro)
+        self.storage.write_all(registros)
+        return registro
 
     def listar(self, *, incluir_excluidos: bool = False) -> list[dict]:
         raise NotImplementedError
@@ -30,7 +40,10 @@ class CooperadoService:
         raise NotImplementedError
 
     def obter(self, cooperado_id: int | str) -> dict:
-        raise NotImplementedError
+        for registro in self.storage.read_all():
+            if str(registro.get("id")) == str(cooperado_id):
+                return registro
+        raise CooperadoError(f"Cooperado inexistente: {cooperado_id}")
 
     def atualizar(self, cooperado_id: int | str, dados: dict) -> dict:
         raise NotImplementedError
@@ -40,3 +53,47 @@ class CooperadoService:
 
     def excluir_logicamente(self, cooperado_id: int | str) -> dict:
         raise NotImplementedError
+
+    CAMPOS_OBRIGATORIOS = (
+        "nome", "data_nascimento", "nacionalidade", "estado_civil", "cpf",
+        "profissao", "logradouro", "numero", "bairro", "municipio", "estado",
+        "cep", "cota", "telefone", "email", "data_ingresso",
+    )
+    CEPS_VALIDOS = {"58000-000", "58322-000", "58280-000", "58700-000"}
+
+    def _validar_novo(self, dados):
+        for campo in self.CAMPOS_OBRIGATORIOS:
+            if dados.get(campo) in (None, ""):
+                raise ValidacaoCooperadoError(f"Campo obrigatório: {campo}")
+        self._validar_data_e_cep(dados)
+        registros = self.storage.read_all()
+        self._verificar_unicidade(dados, registros)
+        return dict(dados)
+
+    @classmethod
+    def _validar_data_e_cep(cls, dados):
+        try:
+            nascimento = date.fromisoformat(str(dados["data_nascimento"]))
+        except (TypeError, ValueError) as exc:
+            raise ValidacaoCooperadoError("Data de nascimento inválida") from exc
+        if nascimento > date.today():
+            raise ValidacaoCooperadoError("Data de nascimento futura")
+        cep = str(dados.get("cep", ""))
+        if not re.fullmatch(r"\d{5}-\d{3}", cep):
+            raise ValidacaoCooperadoError("CEP inválido")
+        if cep not in cls.CEPS_VALIDOS:
+            raise ValidacaoCooperadoError("CEP fora do catálogo local")
+
+    @staticmethod
+    def _verificar_unicidade(dados, registros, proprio_id=None):
+        for registro in registros:
+            if proprio_id is not None and registro.get("id") == proprio_id:
+                continue
+            if registro.get("cpf") == dados.get("cpf"):
+                raise DuplicidadeCooperadoError("CPF já cadastrado")
+            if registro.get("email") == dados.get("email"):
+                raise DuplicidadeCooperadoError("Email já cadastrado")
+
+    @staticmethod
+    def _proximo_id(registros):
+        return max((int(registro.get("id", 0)) for registro in registros), default=0) + 1
