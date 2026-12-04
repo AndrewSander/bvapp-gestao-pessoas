@@ -34,11 +34,10 @@ class AtribuicaoService:
         registros = self.atribuicoes_storage.read_all()
         if any(
             self._mesmo(vinculo.get("cooperado_id"), cooperado_id)
-            and self._mesmo(vinculo.get("cargo_id"), cargo_id)
             and vinculo.get("ativo")
             for vinculo in registros
         ):
-            raise AtribuicaoDuplicadaError("Cargo já está ativo para o cooperado")
+            raise AtribuicaoDuplicadaError("O cooperado já possui cargo ativo")
         vinculo = {
             "id": self._proximo_id(registros),
             "cooperado_id": cooperado_id,
