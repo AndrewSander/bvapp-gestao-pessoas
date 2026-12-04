@@ -81,7 +81,7 @@ class UsinaServiceTest(unittest.TestCase):
         with self.assertRaises(DuplicidadeNomeError):
             self.service.cadastrar(copia(USINA_HORIZONTE, nome="Usina Aurora"))
         with self.assertRaises(DuplicidadeEnderecoError):
-            self.service.cadastrar(copia(USINA_HORIZONTE, nome="Outra usina", logradouro=USINA_AURORA["logradouro"], numero=USINA_AURORA["numero"], bairro=USINA_AURORA["bairro"], municipio=USINA_AURORA["municipio"], estado=USINA_AURORA["estado"], cep=USINA_AURORA["cep"]))
+            self.service.cadastrar(copia(USINA_HORIZONTE, nome="Outra usina", logradouro=USINA_AURORA["logradouro"], numero=USINA_AURORA["numero"], complemento=USINA_AURORA["complemento"], bairro=USINA_AURORA["bairro"], municipio=USINA_AURORA["municipio"], estado=USINA_AURORA["estado"], cep=USINA_AURORA["cep"]))
         self.assertEqual(self.storage.read_all(), [USINA_AURORA])
 
     def test_lista_pesquisa_consulta_e_rateios(self):
@@ -105,7 +105,7 @@ class UsinaServiceTest(unittest.TestCase):
         with self.assertRaises(DuplicidadeNomeError):
             self.service.atualizar(2, {"nome": "Usina Aurora"})
         with self.assertRaises(DuplicidadeEnderecoError):
-            self.service.atualizar(2, {"logradouro": USINA_AURORA["logradouro"], "numero": USINA_AURORA["numero"], "bairro": USINA_AURORA["bairro"], "municipio": USINA_AURORA["municipio"], "estado": USINA_AURORA["estado"], "cep": USINA_AURORA["cep"]})
+            self.service.atualizar(2, {"logradouro": USINA_AURORA["logradouro"], "numero": USINA_AURORA["numero"], "complemento": USINA_AURORA["complemento"], "bairro": USINA_AURORA["bairro"], "municipio": USINA_AURORA["municipio"], "estado": USINA_AURORA["estado"], "cep": USINA_AURORA["cep"]})
         self.assertEqual(self.storage.read_all(), antes)
 
     def test_altera_status_preservando_rateios_e_associacoes(self):
@@ -114,4 +114,3 @@ class UsinaServiceTest(unittest.TestCase):
         self.service.alterar_status(1, "ativo")
         self.assertEqual(self.rateios.read_all(), [RATEIO_R1])
         self.assertEqual(self.associacoes.read_all(), [ASSOCIACAO_A1])
-
