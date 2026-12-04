@@ -34,7 +34,7 @@ class JsonStorage:
     def replace(self, record_id: int | str, values: dict) -> dict:
         records = self.read_all()
         for indice, record in enumerate(records):
-            if record.get("id") == record_id:
+            if str(record.get("id")) == str(record_id):
                 atualizado = {**record, **values, "id": record["id"]}
                 records[indice] = atualizado
                 self.write_all(records)
