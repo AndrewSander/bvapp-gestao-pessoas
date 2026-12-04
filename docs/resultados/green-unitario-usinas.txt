@@ -1,0 +1,4 @@
+Comando: python -m uv run python manage.py test usinas.tests --verbosity 2
+Data: 2026-12-03
+Resultado: OK — 8 testes aprovados, 0 falhas, 0 erros.
+Commit: d9334cba7492231e45b80a035c009c6a6b65333d

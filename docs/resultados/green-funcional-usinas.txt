@@ -1,0 +1,4 @@
+Comando: python -m uv run python manage.py test functional_tests.test_rf02015_manter_usinas --verbosity 1
+Data: 2026-12-03
+Resultado: OK — 16 testes aprovados, 0 falhas, 0 erros.
+Commit: 669ab1e6f466adc1bec2524f0f53b7cafe80d325
