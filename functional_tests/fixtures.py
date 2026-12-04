@@ -121,17 +121,17 @@ ATRIBUICAO_BRUNO_INATIVA = {
 USINA_AURORA = {
     "id": 1,
     "nome": "Usina Aurora",
-    "logradouro": "Rodovia PB-008",
-    "numero": "10",
-    "complemento": "km 10",
-    "bairro": "Zona Rural",
+    "logradouro": "Rua das Acácias",
+    "numero": "120",
+    "complemento": "Galpão A",
+    "bairro": "Centro",
     "municipio": "Conde",
     "estado": "PB",
     "cep": "58322-000",
-    "potencia_instalada": 500,
+    "potencia_instalada": 75.5,
     "status": "ativo",
-    "descricao": "Unidade de geração solar",
-    "data_instalacao": "2024-06-20",
+    "descricao": "Unidade solar de referência",
+    "data_instalacao": "2024-03-15",
 }
 
 USINA_HORIZONTE = {

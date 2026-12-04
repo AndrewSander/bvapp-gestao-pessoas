@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Associações de {{ usina.nome }}</h1>{% for item in associacoes %}<div data-testid="associacao">{{ item.id }}</div>{% empty %}<div data-testid="mensagem">Nenhuma associação encontrada.</div>{% endfor %}{% endblock %}

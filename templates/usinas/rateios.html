@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Rateios de {{ usina.nome }}</h1>{% for item in rateios %}<div data-testid="rateio">{{ item.id }} {{ item.descricao }} {{ associado_nome }}</div>{% empty %}<div data-testid="mensagem">Nenhum rateio associado.</div>{% endfor %}<a href="{% url 'usinas-detalhes' usina.id %}">Voltar</a>{% endblock %}
