@@ -88,6 +88,15 @@ class AtribuicaoServiceTest(unittest.TestCase):
             with self.assertRaises(AtribuicaoDuplicadaError):
                 self.service.atribuir(1, 1, data_atribuicao="2025-09-03")
             self.assertEqual(self.atribuicoes.read_all(), antes)
+
+    def test_rejeita_nova_atribuicao_com_outro_cargo_enquanto_ha_ativo(self):
+        self.preparar(atribuicoes=[ATRIBUICAO_ANALISTA_ATIVA])
+        antes = self.atribuicoes.read_all()
+
+        with self.assertRaises(AtribuicaoDuplicadaError):
+            self.service.atribuir(1, 2, data_atribuicao="2025-09-03")
+
+        self.assertEqual(self.atribuicoes.read_all(), antes)
         with self.subTest(operacao="substituição pelo mesmo cargo"):
             with self.assertRaises(AtribuicaoDuplicadaError):
                 self.service.substituir(1, 1, data_atribuicao="2025-09-03")
@@ -114,4 +123,3 @@ class AtribuicaoServiceTest(unittest.TestCase):
 
         self.assertNotEqual(ana["id"], bruno["id"])
         self.assertEqual(len(self.atribuicoes.read_all()), 2)
-
