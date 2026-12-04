@@ -1,0 +1,4 @@
+Comando: python -m uv run python manage.py test functional_tests.test_rf02003_atribuir_cargos --verbosity 2
+Data: 2026-12-03
+Resultado: OK — 8 testes aprovados, 0 falhas, 0 erros.
+Commit de implementação: a8c8a171ea9c4dffd63ba4a4d77418c7770896ce

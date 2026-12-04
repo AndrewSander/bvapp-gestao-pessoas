@@ -1,0 +1,4 @@
+Comando: python -m uv run python manage.py test cooperados.test_atribuicoes --verbosity 2
+Data: 2026-12-03
+Resultado: OK — 6 testes aprovados, 0 falhas, 0 erros.
+Commit de implementação: 1f830ebb9890f45a47e7829a868911ae572c1c92

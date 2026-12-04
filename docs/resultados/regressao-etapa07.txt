@@ -1,0 +1,4 @@
+Comando: python -m uv run python manage.py test functional_tests.test_rf02002_manter_cooperados functional_tests.test_rf02018_manter_cargos --verbosity 2
+Data: 2026-12-03
+Resultado: OK — 27 testes aprovados, 0 falhas, 0 erros.
+Observação: a suíte combinada com atribuições também foi executada, totalizando 35 testes aprovados.
