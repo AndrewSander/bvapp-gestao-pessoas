@@ -1,0 +1,9 @@
+Comando: python -m uv run python manage.py test usinas.tests --verbosity 2
+Data: 2026-12-03
+Testes descobertos: 8
+Resultado: FAIL (20 erros)
+Código de saída: 1
+
+Os testes foram descobertos e executados sem erros de importação, sintaxe ou
+ambiente. As falhas foram NotImplementedError nas assinaturas provisórias de
+UsinaService.
