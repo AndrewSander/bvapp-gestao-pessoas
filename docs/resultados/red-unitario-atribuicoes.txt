@@ -1,0 +1,9 @@
+Comando: python -m uv run python manage.py test cooperados.test_atribuicoes --verbosity 2
+Data: 2026-12-03
+Testes descobertos: 6
+Resultado: FAIL (8 erros)
+Código de saída: 1
+
+Os testes foram descobertos e executados. Os 8 erros foram NotImplementedError
+nas assinaturas provisórias de AtribuicaoService; não houve erro de importação,
+sintaxe ou configuração.
