@@ -1,14 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Cooperados{% endblock %}
 {% block content %}
-<h1>Cooperados</h1>
+<div class="page-heading"><div><span class="eyebrow">RF02002 · Gestão cadastral</span><h1>Cooperados</h1><p class="page-description">Consulte e mantenha os cooperados da organização.</p></div>{% if pode_gerenciar %}<a id="cadastrar-cooperado" class="botao" href="{% url 'cooperados-novo' %}">Cadastrar cooperado</a>{% endif %}</div>
 {% if mensagem %}<div data-testid="mensagem" class="mensagem">{{ mensagem }}</div>{% endif %}
 <form method="get">
     <label for="pesquisa">Pesquisa</label>
     <input id="pesquisa" name="pesquisa" value="{{ pesquisa }}">
     <button id="pesquisar" type="submit">Pesquisar</button>
 </form>
-{% if pode_gerenciar %}<a id="cadastrar-cooperado" class="botao" href="{% url 'cooperados-novo' %}">Cadastrar cooperado</a>{% endif %}
 <table>
     <thead><tr><th>Nome</th><th>CPF</th><th>Status</th><th>Opções</th></tr></thead>
     <tbody>

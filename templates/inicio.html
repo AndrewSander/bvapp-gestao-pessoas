@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Visão geral{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Visão geral</span><h1>Gestão de Pessoas</h1><p class="page-description">Acesse os recursos administrativos do BVapp.</p></div></div>
+<section class="module-grid" aria-label="Módulos disponíveis">
+    {% if perfil_atual == 'administrador' or perfil_atual == 'financeiro' or perfil_atual == 'tecnico' %}<a class="module-card" href="{% url 'cooperados-lista' %}"><span class="module-symbol">◈</span><span><strong>Cooperados</strong><small>Consultar e manter cooperados</small></span><span class="arrow">→</span></a>{% endif %}
+    {% if perfil_atual == 'administrador' or perfil_atual == 'gestor' or perfil_atual == 'financeiro' %}<a class="module-card" href="{% url 'cargos-lista' %}"><span class="module-symbol">▦</span><span><strong>Cargos corporativos</strong><small>Organizar cargos e vínculos</small></span><span class="arrow">→</span></a>{% endif %}
+    {% if perfil_atual == 'administrador' or perfil_atual == 'gestor' %}<a class="module-card" href="{% url 'atribuicoes-lista' %}"><span class="module-symbol">⇄</span><span><strong>Atribuição de cargos</strong><small>Gerenciar vínculos ativos</small></span><span class="arrow">→</span></a>{% endif %}
+    {% if perfil_atual == 'administrador' or perfil_atual == 'financeiro' or perfil_atual == 'cooperado' %}<a class="module-card" href="{% url 'usinas-lista' %}"><span class="module-symbol">☼</span><span><strong>Usinas</strong><small>Consultar unidades geradoras</small></span><span class="arrow">→</span></a>{% endif %}
+</section>
+{% endblock %}

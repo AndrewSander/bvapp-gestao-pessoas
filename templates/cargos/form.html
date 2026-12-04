@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block title %}{{ titulo }}{% endblock %}
 {% block content %}
-<h1>{{ titulo }}</h1>
+<div class="page-heading"><div><span class="eyebrow">Catálogo corporativo</span><h1>{{ titulo }}</h1><p class="page-description">Defina o nome e a descrição do cargo.</p></div></div>
 {% if mensagem %}<div data-testid="mensagem" class="mensagem erro">{{ mensagem }}</div>{% endif %}
-<form method="post">{% csrf_token %}
+<form method="post" class="entity-form">{% csrf_token %}
+<fieldset><legend>Dados do cargo</legend>
 <label>Nome<input name="nome" value="{{ valores.nome }}"></label>
 <label>Descrição<input name="descricao" value="{{ valores.descricao }}"></label>
+</fieldset>
 <button id="salvar" type="submit">Salvar</button>
 <a id="cancelar" class="botao" href="{% url 'cargos-lista' %}">Cancelar</a>
 </form>

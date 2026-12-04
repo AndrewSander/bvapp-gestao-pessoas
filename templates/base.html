@@ -1,20 +1,54 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}BVapp{% endblock %}</title>
-    <style>
-        body { font-family: sans-serif; margin: 2rem auto; max-width: 1100px; color: #233; }
-        label { display: block; margin-top: .65rem; font-weight: 600; }
-        input, select { width: 100%; max-width: 520px; padding: .45rem; box-sizing: border-box; }
-        button, a.botao { margin: 1rem .4rem 1rem 0; padding: .55rem .9rem; }
-        .mensagem { padding: .7rem; background: #e8f5e9; border: 1px solid #81c784; }
-        .erro { background: #ffebee; border-color: #e57373; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ccd; padding: .5rem; text-align: left; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}BVapp{% endblock %} · Gestão de Pessoas</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body>
-{% block content %}{% endblock %}
+<div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="{% url 'inicio' %}">
+            <span class="brand-mark" aria-hidden="true">BV</span>
+            <span><strong>BVapp</strong><small>Gestão de Pessoas</small></span>
+        </a>
+        <nav class="nav-menu">
+            <span class="nav-caption">Módulo administrativo</span>
+            {% if perfil_atual == 'administrador' or perfil_atual == 'financeiro' or perfil_atual == 'tecnico' %}
+            <a class="nav-link {% if '/cooperados' in caminho_atual %}is-active{% endif %}" href="{% url 'cooperados-lista' %}"><span class="nav-icon">◈</span>Cooperados</a>
+            {% endif %}
+            {% if perfil_atual == 'administrador' or perfil_atual == 'gestor' or perfil_atual == 'financeiro' %}
+            <a class="nav-link {% if '/cargos' in caminho_atual %}is-active{% endif %}" href="{% url 'cargos-lista' %}"><span class="nav-icon">▦</span>Cargos corporativos</a>
+            {% endif %}
+            {% if perfil_atual == 'administrador' or perfil_atual == 'gestor' %}
+            <a class="nav-link {% if '/atribuicoes' in caminho_atual %}is-active{% endif %}" href="{% url 'atribuicoes-lista' %}"><span class="nav-icon">⇄</span>Atribuição de cargos</a>
+            {% endif %}
+            {% if perfil_atual == 'administrador' or perfil_atual == 'financeiro' or perfil_atual == 'cooperado' %}
+            <a class="nav-link {% if '/usinas' in caminho_atual %}is-active{% endif %}" href="{% url 'usinas-lista' %}"><span class="nav-icon">☼</span>Usinas</a>
+            {% endif %}
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span> Ambiente acadêmico</div>
+    </aside>
+    <div class="workspace">
+        <header class="topbar">
+            <div><span class="eyebrow">BVapp / Gestão de Pessoas</span><span class="topbar-title">Painel administrativo</span></div>
+            <form class="profile-switcher" method="get" action="{% url 'selecionar-perfil' %}">
+                <label for="perfil">Perfil didático</label>
+                <select id="perfil" name="perfil" onchange="this.form.submit()">
+                    <option value="administrador" {% if perfil_atual == 'administrador' %}selected{% endif %}>Administrador</option>
+                    <option value="gestor" {% if perfil_atual == 'gestor' %}selected{% endif %}>Gestor</option>
+                    <option value="financeiro" {% if perfil_atual == 'financeiro' %}selected{% endif %}>Financeiro</option>
+                    <option value="tecnico" {% if perfil_atual == 'tecnico' %}selected{% endif %}>Técnico</option>
+                    <option value="cooperado" {% if perfil_atual == 'cooperado' %}selected{% endif %}>Cooperado</option>
+                </select>
+            </form>
+        </header>
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
 </body>
 </html>

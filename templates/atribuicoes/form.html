@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{% if substituir %}Substituir cargo{% else %}Atribuir cargo{% endif %}{% endblock %}
 {% block content %}
-<h1>{% if substituir %}Substituir cargo{% else %}Atribuir cargo{% endif %}</h1>
+<div class="page-heading"><div><span class="eyebrow">Vínculos corporativos</span><h1>{% if substituir %}Substituir cargo{% else %}Atribuir cargo{% endif %}</h1><p class="page-description">Cooperada: {{ cooperado.nome }}</p></div></div>
 {% if mensagem %}<div data-testid="mensagem" class="mensagem erro">{{ mensagem }}</div>{% endif %}
 <form method="get"><label>Pesquisar cargo<input name="pesquisa_cargo"></label><button id="pesquisar-cargo" type="submit">Pesquisar</button></form>
 <form method="post">{% csrf_token %}<label>Cargo<select name="cargo" {% if not cargos %}disabled{% endif %}>{% for cargo in cargos %}<option value="{{ cargo.id }}">{{ cargo.nome }}</option>{% endfor %}</select></label><button id="confirmar" type="submit" {% if not cargos %}disabled{% endif %}>Confirmar</button><a id="cancelar" href="{% url 'atribuicoes-detalhes' cooperado.id %}">Cancelar</a></form>

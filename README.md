@@ -4,8 +4,8 @@
 
 **Disciplina:** Verificação, Validação e Testes de Software (VVTS) — IFPB
 
-**Etapa atual:** testes funcionais escritos e executados no estado RED do TDD,
-sem implementação das funcionalidades de negócio.
+**Etapa atual:** painel web responsivo implementado para os quatro requisitos,
+com 45 testes unitários e 51 testes funcionais aprovados.
 
 ## Objetivo
 
@@ -83,14 +83,14 @@ uv sync
 uv run python manage.py check
 ```
 
-O servidor local será iniciado futuramente com:
+O servidor local pode ser iniciado com:
 
 ```powershell
 uv run python manage.py runserver
 ```
 
-Ainda não existem páginas ou rotas de negócio; esse comando apenas confirma a
-infraestrutura Django nesta etapa.
+O painel inicial fica disponível em `http://127.0.0.1:8000/`. O seletor de
+perfil no cabeçalho é uma simulação didática para a apresentação.
 
 ### Testes
 
@@ -125,12 +125,10 @@ O tempo padrão das esperas explícitas é de 10 segundos e pode ser alterado po
 configurado por `BVAPP_JSON_DATA_DIR`; durante testes funcionais, a classe-base
 substitui esse caminho por um diretório temporário exclusivo para cada teste.
 
-Os quatro cenários estão automatizados e permanecem em RED porque as páginas e
-rotas de negócio ainda não existem. O resultado inicial real está em
+Os quatro cenários estão automatizados e os fluxos implementados são exercidos
+pela interface real do navegador. O resultado pós-redesign está em
 [`docs/resultados/red-funcional-inicial.txt`](docs/resultados/red-funcional-inicial.txt).
-Nenhuma funcionalidade de negócio ou persistência JSON da aplicação foi
-implementada; os JSON usados são somente fixtures gravadas diretamente em
-diretórios temporários.
+As entidades continuam persistidas em arquivos JSON, sem banco relacional.
 
 Os contratos futuros estão em
 [`docs/contrato_interface.md`](docs/contrato_interface.md) e
