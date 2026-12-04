@@ -1,0 +1,41 @@
+COMANDO: python -m uv run python manage.py test functional_tests.test_rf02002_manter_cooperados --verbosity 2
+INICIO: 2026-12-03T23:38:46.554155-03:00
+TERMINO: 2026-12-03T23:39:55.674247-03:00
+CODIGO DE SAIDA: 0
+
+SAIDA REAL COMBINADA (stdout/stderr):
+=====================================
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) ... ok
+test_cadastrar_cooperado_com_todos_os_campos (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cadastrar_cooperado_com_todos_os_campos) ... ok
+test_cadastrar_cooperado_sem_campos_opcionais (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cadastrar_cooperado_sem_campos_opcionais) ... ok
+test_cancelar_cadastro_e_edicao_sem_persistir (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cancelar_cadastro_e_edicao_sem_persistir) ... ok
+test_consultar_detalhes_do_cooperado (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_consultar_detalhes_do_cooperado) ... ok
+test_editar_cooperado_e_preservar_os_demais_campos (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_editar_cooperado_e_preservar_os_demais_campos) ... ok
+test_excluir_logicamente_e_ocultar_das_consultas_usuais (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_excluir_logicamente_e_ocultar_das_consultas_usuais) ... ok
+test_inativar_e_reativar_preservando_vinculo_existente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_inativar_e_reativar_preservando_vinculo_existente) ... ok
+test_pesquisar_cooperado_sem_correspondencia (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_pesquisar_cooperado_sem_correspondencia) ... ok
+test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) ... ok
+test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) ... ok
+test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf) ... ok
+test_rejeitar_data_de_nascimento_futura (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_data_de_nascimento_futura) ... ok
+test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email) ... ok
+[03/Dec/2026 23:39:53,104] - Broken pipe from ('127.0.0.1', 50534)
+
+----------------------------------------------------------------------
+Ran 14 tests in 67.660s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 14 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: cargos_corporativos, cooperados, staticfiles, usinas
+  Apply all migrations: (none)
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
+System check identified no issues (0 silenced).
