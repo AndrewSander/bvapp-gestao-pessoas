@@ -56,6 +56,79 @@ de CEPs de referência. Uma sequência com oito dígitos não será considerada
 automaticamente existente. Nesta etapa, essa estratégia está apenas
 especificada; nenhuma validação foi implementada.
 
+## Ambiente de desenvolvimento
+
+### Pré-requisitos
+
+- Python 3.11 ou superior.
+- [uv](https://docs.astral.sh/uv/) para criar o ambiente e instalar as
+  dependências.
+- Google Chrome. O Selenium Manager é utilizado para localizar e gerenciar o
+  driver compatível.
+
+Caso `uv` ainda não esteja disponível no Windows, ele pode ser instalado no
+escopo do usuário e conferido com:
+
+```powershell
+python -m pip install --user uv
+uv --version
+```
+
+Se o diretório de scripts do Python ainda não estiver no `PATH` da sessão,
+`python -m uv` pode substituir `uv` nos comandos abaixo.
+
+### Instalação e verificações
+
+```powershell
+uv sync
+uv run python manage.py check
+```
+
+O futuro servidor local será iniciado com:
+
+```powershell
+uv run python manage.py runserver
+```
+
+Ainda não existem páginas ou rotas de negócio; esse comando apenas confirma a
+infraestrutura Django nesta etapa.
+
+### Testes
+
+Os futuros testes funcionais serão executados com:
+
+```powershell
+uv run python manage.py test functional_tests
+```
+
+A suíte completa será executada com:
+
+```powershell
+uv run python manage.py test
+```
+
+O navegador usa modo headless por padrão. Para acompanhar a execução com a
+interface gráfica, defina a variável antes de iniciar os testes:
+
+```powershell
+$env:BVAPP_HEADLESS = "0"
+uv run python manage.py test functional_tests
+```
+
+Para restaurar explicitamente o modo headless:
+
+```powershell
+$env:BVAPP_HEADLESS = "1"
+```
+
+O tempo padrão das esperas explícitas é de 10 segundos e pode ser alterado por
+`BVAPP_SELENIUM_TIMEOUT`. O caminho padrão dos futuros arquivos JSON pode ser
+configurado por `BVAPP_JSON_DATA_DIR`; durante testes funcionais, a classe-base
+substitui esse caminho por um diretório temporário exclusivo para cada teste.
+
+Os quatro cenários ainda aguardam automação. Nenhuma funcionalidade de negócio,
+persistência JSON ou teste de requisito foi implementado.
+
 ## Organização
 
 ```text
@@ -67,6 +140,7 @@ bvapp-gestao-pessoas/
 │   ├── asgi.py
 │   └── wsgi.py
 ├── functional_tests/
+│   ├── base.py
 │   ├── __init__.py
 │   ├── test_rf02002_manter_cooperados.py
 │   ├── test_rf02003_atribuir_cargos.py
@@ -84,13 +158,19 @@ bvapp-gestao-pessoas/
 │   ├── __init__.py
 │   ├── apps.py
 │   └── tests.py
+├── static/
+│   └── .gitkeep
+├── templates/
+│   └── .gitkeep
 ├── .editorconfig
 ├── .gitignore
 ├── manage.py
 ├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
 
-Esta entrega não contém testes executáveis, classes, fixtures, modelos, banco
-de dados funcional, views, endpoints ou interfaces. Para avaliar os cenários,
-basta consultar este README e as especificações em `functional_tests/`.
+Esta entrega contém apenas a infraestrutura executável de testes, sem testes de
+requisito, modelos de negócio, views, endpoints ou interfaces. Para avaliar os
+cenários, basta consultar este README e as especificações em
+`functional_tests/`.
