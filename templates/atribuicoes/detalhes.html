@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Cargos de {{ cooperado.nome }}{% endblock %}
+{% block content %}
+<h1>Cargos de {{ cooperado.nome }}</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem">{{ mensagem }}</div>{% endif %}
+{% for item in vinculos %}<div data-testid="vinculo" data-cargo-id="{{ item.cargo_id }}" data-ativo="{{ item.ativo|yesno:'true,false' }}"><strong>{{ item.cargo_nome }}</strong> — {% if item.ativo %}Ativo{% else %}Inativo{% endif %}{% if item.data_desatribuicao_display %} <span data-testid="data-desatribuicao">{{ item.data_desatribuicao_display }}</span>{% endif %}</div>{% empty %}<div data-testid="mensagem">Nenhum cargo atribuído.</div>{% endfor %}
+<a id="atribuir-cargo" href="{% url 'atribuicoes-novo' cooperado.id %}">Atribuir cargo</a>
+<a id="substituir-cargo" href="{% url 'atribuicoes-substituir' cooperado.id %}">Substituir cargo</a>
+<a id="consultar-historico" href="{% url 'atribuicoes-historico' cooperado.id %}">Consultar histórico</a>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Atribuição de cargos{% endblock %}
+{% block content %}
+<h1>Atribuição de cargos</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem erro">{{ mensagem }}</div>{% endif %}
+<form method="get"><label>Pesquisa<input name="pesquisa" value="{{ pesquisa }}"></label><button id="pesquisar" type="submit">Pesquisar</button></form>
+<table><tbody>{% for item in registros %}<tr data-testid="registro" data-id="{{ item.id }}"><td>{{ item.nome }}</td><td><a data-testid="atribuir-cargo" data-id="{{ item.id }}" href="{% url 'atribuicoes-novo' item.id %}">Atribuir cargo</a><a href="{% url 'atribuicoes-detalhes' item.id %}">Consultar</a></td></tr>{% endfor %}</tbody></table>
+{% endblock %}

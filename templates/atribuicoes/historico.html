@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Histórico de cargos de {{ cooperado.nome }}{% endblock %}
+{% block content %}<h1>Histórico de cargos de {{ cooperado.nome }}</h1>{% for item in vinculos %}<div>{{ item.cargo_nome }} — {% if item.ativo %}Ativo{% else %}Inativo{% endif %} {{ item.data_desatribuicao_display }}</div>{% empty %}<div>Nenhum histórico de cargos.</div>{% endfor %}<a href="{% url 'atribuicoes-detalhes' cooperado.id %}">Voltar</a>{% endblock %}
