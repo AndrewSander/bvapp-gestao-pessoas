@@ -1,0 +1,2268 @@
+COMANDO: python -m uv run python manage.py test functional_tests --verbosity 2
+INICIO: 2026-12-03T22:40:15.597954-03:00
+TERMINO: 2026-12-03T22:40:40.544849-03:00
+CODIGO DE SAIDA: 1
+
+SAIDA REAL COMBINADA (stdout/stderr):
+=====================================
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) ... 
+  test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) (perfil='administrador') ... FAIL
+  test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) (perfil='financeiro') ... FAIL
+  test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) (perfil='tecnico') ... FAIL
+test_cadastrar_cooperado_com_todos_os_campos (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cadastrar_cooperado_com_todos_os_campos) ... FAIL
+test_cadastrar_cooperado_sem_campos_opcionais (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cadastrar_cooperado_sem_campos_opcionais) ... FAIL
+test_cancelar_cadastro_e_edicao_sem_persistir (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cancelar_cadastro_e_edicao_sem_persistir) ... 
+  test_cancelar_cadastro_e_edicao_sem_persistir (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cancelar_cadastro_e_edicao_sem_persistir) (operacao='cadastro') ... FAIL
+  test_cancelar_cadastro_e_edicao_sem_persistir (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cancelar_cadastro_e_edicao_sem_persistir) (operacao='edicao') ... FAIL
+test_consultar_detalhes_do_cooperado (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_consultar_detalhes_do_cooperado) ... FAIL
+test_editar_cooperado_e_preservar_os_demais_campos (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_editar_cooperado_e_preservar_os_demais_campos) ... FAIL
+test_excluir_logicamente_e_ocultar_das_consultas_usuais (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_excluir_logicamente_e_ocultar_das_consultas_usuais) ... FAIL
+test_inativar_e_reativar_preservando_vinculo_existente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_inativar_e_reativar_preservando_vinculo_existente) ... FAIL
+test_pesquisar_cooperado_sem_correspondencia (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_pesquisar_cooperado_sem_correspondencia) ... FAIL
+test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) ... 
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='nome') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='data_nascimento') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='nacionalidade') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='estado_civil') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='cpf') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='profissao') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='logradouro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='numero') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='bairro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='municipio') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='estado') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='cep') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='cota') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='telefone') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='email') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='data_ingresso') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='status') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='nome') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='data_nascimento') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='nacionalidade') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='estado_civil') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='cpf') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='profissao') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='logradouro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='numero') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='bairro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='municipio') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='estado') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='cep') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='cota') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='telefone') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='email') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='data_ingresso') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='status') ... FAIL
+test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) ... 
+  test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='cadastro', cep='5800-00') ... FAIL
+  test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='cadastro', cep='99999-999') ... FAIL
+  test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='edicao', cep='5800-00') ... FAIL
+  test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='edicao', cep='99999-999') ... FAIL
+test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf) ... 
+  test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf) (operacao='cadastro') ... FAIL
+  test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf) (operacao='edicao') ... FAIL
+test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf) ... FAIL
+test_rejeitar_data_de_nascimento_futura (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_data_de_nascimento_futura) ... 
+  test_rejeitar_data_de_nascimento_futura (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_data_de_nascimento_futura) (operacao='cadastro') ... FAIL
+  test_rejeitar_data_de_nascimento_futura (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_data_de_nascimento_futura) (operacao='edicao') ... FAIL
+test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email) ... 
+  test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email) (operacao='cadastro') ... FAIL
+  test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email) (operacao='edicao') ... FAIL
+test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email) ... FAIL
+[03/Dec/2026 22:40:21,914] - Broken pipe from ('127.0.0.1', 63522)
+test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo) ... 
+  test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo) (perfil='administrador') ... FAIL
+  test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo) (perfil='gestor') ... FAIL
+test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos) ... 
+  test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos) (operacao='atribuição') ... FAIL
+  test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos) (operacao='substituição') ... FAIL
+test_consultar_historico_de_atribuicoes_e_desatribuicoes (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_consultar_historico_de_atribuicoes_e_desatribuicoes) ... FAIL
+test_consultar_vinculos_conforme_estado_preparado (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_consultar_vinculos_conforme_estado_preparado) ... FAIL
+test_gestor_nao_recebe_permissao_de_manter_cooperados (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_gestor_nao_recebe_permissao_de_manter_cooperados) ... FAIL
+test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo) ... 
+  test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo) (operacao='atribuição repetida') ... FAIL
+  test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo) (operacao='substituição pelo mesmo cargo') ... FAIL
+test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao) ... 
+  test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao) (operacao='atribuição') ... FAIL
+  test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao) (operacao='substituição') ... FAIL
+test_substituir_cargo_e_desativar_vinculo_anterior (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_substituir_cargo_e_desativar_vinculo_anterior) ... 
+  test_substituir_cargo_e_desativar_vinculo_anterior (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_substituir_cargo_e_desativar_vinculo_anterior) (perfil='administrador') ... FAIL
+  test_substituir_cargo_e_desativar_vinculo_anterior (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_substituir_cargo_e_desativar_vinculo_anterior) (perfil='gestor') ... FAIL
+[03/Dec/2026 22:40:26,571] - Broken pipe from ('127.0.0.1', 62242)
+test_buscar_usina_nos_perfis_de_consulta (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_buscar_usina_nos_perfis_de_consulta) ... 
+  test_buscar_usina_nos_perfis_de_consulta (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_buscar_usina_nos_perfis_de_consulta) (perfil='administrador') ... FAIL
+  test_buscar_usina_nos_perfis_de_consulta (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_buscar_usina_nos_perfis_de_consulta) (perfil='financeiro') ... FAIL
+  test_buscar_usina_nos_perfis_de_consulta (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_buscar_usina_nos_perfis_de_consulta) (perfil='cooperado') ... FAIL
+test_cadastrar_sem_complemento_descricao_e_data_de_instalacao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cadastrar_sem_complemento_descricao_e_data_de_instalacao) ... FAIL
+test_cadastrar_usina_com_todos_os_campos (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cadastrar_usina_com_todos_os_campos) ... FAIL
+test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) ... 
+  test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='cadastro') ... FAIL
+  test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='edição') ... FAIL
+test_consultar_detalhes_da_usina (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_consultar_detalhes_da_usina) ... FAIL
+test_consultar_rateios_de_referencia_associados (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_consultar_rateios_de_referencia_associados) ... FAIL
+test_consultar_usina_sem_rateios (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_consultar_usina_sem_rateios) ... FAIL
+test_editar_usina_mantendo_o_proprio_nome_e_endereco (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_editar_usina_mantendo_o_proprio_nome_e_endereco) ... FAIL
+test_inativar_e_reativar_preservando_rateios_e_associacoes (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_inativar_e_reativar_preservando_rateios_e_associacoes) ... FAIL
+test_pesquisar_usina_sem_correspondencia (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_pesquisar_usina_sem_correspondencia) ... FAIL
+test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) ... 
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='nome') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='logradouro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='numero') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='bairro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='municipio') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='estado') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='cep') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='potencia_instalada') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='status') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='nome') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='logradouro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='numero') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='bairro') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='municipio') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='estado') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='cep') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='potencia_instalada') ... FAIL
+  test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='status') ... FAIL
+test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) ... 
+  test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='cadastro', cep='58322000') ... FAIL
+  test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='cadastro', cep='99999-999') ... FAIL
+  test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='edição', cep='58322000') ... FAIL
+  test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='edição', cep='99999-999') ... FAIL
+test_rejeitar_endereco_duplicado_com_nome_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_endereco_duplicado_com_nome_diferente) ... 
+  test_rejeitar_endereco_duplicado_com_nome_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_endereco_duplicado_com_nome_diferente) (operacao='cadastro') ... FAIL
+  test_rejeitar_endereco_duplicado_com_nome_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_endereco_duplicado_com_nome_diferente) (operacao='edição') ... FAIL
+test_rejeitar_nome_duplicado_com_endereco_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_nome_duplicado_com_endereco_diferente) ... 
+  test_rejeitar_nome_duplicado_com_endereco_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_nome_duplicado_com_endereco_diferente) (operacao='cadastro') ... FAIL
+  test_rejeitar_nome_duplicado_com_endereco_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_nome_duplicado_com_endereco_diferente) (operacao='edição') ... FAIL
+test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao) ... 
+  test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao) (operacao='cadastro', potencia='0') ... FAIL
+  test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao) (operacao='edição', potencia='0') ... FAIL
+test_rejeitar_potencia_negativa_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_negativa_no_cadastro_e_edicao) ... 
+  test_rejeitar_potencia_negativa_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_negativa_no_cadastro_e_edicao) (operacao='cadastro', potencia='-1') ... FAIL
+  test_rejeitar_potencia_negativa_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_negativa_no_cadastro_e_edicao) (operacao='edição', potencia='-1') ... FAIL
+test_buscar_cargo_pelo_nome_nos_perfis_de_consulta (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_buscar_cargo_pelo_nome_nos_perfis_de_consulta) ... 
+  test_buscar_cargo_pelo_nome_nos_perfis_de_consulta (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_buscar_cargo_pelo_nome_nos_perfis_de_consulta) (perfil='administrador') ... FAIL
+  test_buscar_cargo_pelo_nome_nos_perfis_de_consulta (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_buscar_cargo_pelo_nome_nos_perfis_de_consulta) (perfil='gestor') ... FAIL
+  test_buscar_cargo_pelo_nome_nos_perfis_de_consulta (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_buscar_cargo_pelo_nome_nos_perfis_de_consulta) (perfil='financeiro') ... FAIL
+test_cadastrar_cargo_com_status_ativo_por_padrao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cadastrar_cargo_com_status_ativo_por_padrao) ... 
+  test_cadastrar_cargo_com_status_ativo_por_padrao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cadastrar_cargo_com_status_ativo_por_padrao) (perfil='administrador') ... FAIL
+  test_cadastrar_cargo_com_status_ativo_por_padrao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cadastrar_cargo_com_status_ativo_por_padrao) (perfil='gestor') ... FAIL
+test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) ... 
+  test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='cadastro') ... FAIL
+  test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='edição') ... FAIL
+test_consultar_cargo_sem_associacao_ou_historico (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_cargo_sem_associacao_ou_historico) ... FAIL
+test_consultar_detalhes_do_cargo (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_detalhes_do_cargo) ... FAIL
+test_consultar_historico_de_atribuicoes_e_desatribuicoes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_historico_de_atribuicoes_e_desatribuicoes) ... FAIL
+test_consultar_multiplos_cooperados_associados_ao_mesmo_cargo (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_multiplos_cooperados_associados_ao_mesmo_cargo) ... FAIL
+test_editar_descricao_mantendo_nome_e_editar_nome_validamente (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_editar_descricao_mantendo_nome_e_editar_nome_validamente) ... 
+  test_editar_descricao_mantendo_nome_e_editar_nome_validamente (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_editar_descricao_mantendo_nome_e_editar_nome_validamente) (alteracao='descrição') ... FAIL
+  test_editar_descricao_mantendo_nome_e_editar_nome_validamente (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_editar_descricao_mantendo_nome_e_editar_nome_validamente) (alteracao='nome') ... FAIL
+test_inativar_e_reativar_preservando_vinculos_existentes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_inativar_e_reativar_preservando_vinculos_existentes) ... 
+  test_inativar_e_reativar_preservando_vinculos_existentes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_inativar_e_reativar_preservando_vinculos_existentes) (perfil='administrador') ... FAIL
+  test_inativar_e_reativar_preservando_vinculos_existentes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_inativar_e_reativar_preservando_vinculos_existentes) (perfil='gestor') ... FAIL
+test_pesquisar_cargo_sem_correspondencia (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_pesquisar_cargo_sem_correspondencia) ... FAIL
+test_rejeitar_descricao_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_descricao_ausente_no_cadastro_e_edicao) ... 
+  test_rejeitar_descricao_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_descricao_ausente_no_cadastro_e_edicao) (operacao='cadastro', campo='descricao') ... FAIL
+  test_rejeitar_descricao_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_descricao_ausente_no_cadastro_e_edicao) (operacao='edição', campo='descricao') ... FAIL
+test_rejeitar_nome_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_ausente_no_cadastro_e_edicao) ... 
+  test_rejeitar_nome_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_ausente_no_cadastro_e_edicao) (operacao='cadastro', campo='nome') ... FAIL
+  test_rejeitar_nome_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_ausente_no_cadastro_e_edicao) (operacao='edição', campo='nome') ... FAIL
+test_rejeitar_nome_duplicado_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_duplicado_no_cadastro_e_edicao) ... 
+  test_rejeitar_nome_duplicado_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_duplicado_no_cadastro_e_edicao) (operacao='cadastro') ... FAIL
+  test_rejeitar_nome_duplicado_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_duplicado_no_cadastro_e_edicao) (operacao='edição') ... FAIL
+[03/Dec/2026 22:40:37,976] - Broken pipe from ('127.0.0.1', 62815)
+
+======================================================================
+FAIL: test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) (perfil='administrador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 128, in test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta
+    self.abrir_lista(perfil)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) (perfil='financeiro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 128, in test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta
+    self.abrir_lista(perfil)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta) (perfil='tecnico')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 128, in test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta
+    self.abrir_lista(perfil)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_cadastrar_cooperado_com_todos_os_campos (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cadastrar_cooperado_com_todos_os_campos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 94, in test_cadastrar_cooperado_com_todos_os_campos
+    self.abrir_lista()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_cadastrar_cooperado_sem_campos_opcionais (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cadastrar_cooperado_sem_campos_opcionais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 287, in test_cadastrar_cooperado_sem_campos_opcionais
+    self.abrir_pagina("/cooperados/novo/", "Cadastrar cooperado")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_cancelar_cadastro_e_edicao_sem_persistir (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cancelar_cadastro_e_edicao_sem_persistir) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 266, in test_cancelar_cadastro_e_edicao_sem_persistir
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_cancelar_cadastro_e_edicao_sem_persistir (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_cancelar_cadastro_e_edicao_sem_persistir) (operacao='edicao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 266, in test_cancelar_cadastro_e_edicao_sem_persistir
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_consultar_detalhes_do_cooperado (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_consultar_detalhes_do_cooperado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 144, in test_consultar_detalhes_do_cooperado
+    self.abrir_lista("financeiro")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_editar_cooperado_e_preservar_os_demais_campos (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_editar_cooperado_e_preservar_os_demais_campos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 171, in test_editar_cooperado_e_preservar_os_demais_campos
+    self.abrir_lista()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_excluir_logicamente_e_ocultar_das_consultas_usuais (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_excluir_logicamente_e_ocultar_das_consultas_usuais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 205, in test_excluir_logicamente_e_ocultar_das_consultas_usuais
+    self.abrir_lista()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_inativar_e_reativar_preservando_vinculo_existente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_inativar_e_reativar_preservando_vinculo_existente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 233, in test_inativar_e_reativar_preservando_vinculo_existente
+    self.abrir_lista()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_pesquisar_cooperado_sem_correspondencia (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_pesquisar_cooperado_sem_correspondencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 314, in test_pesquisar_cooperado_sem_correspondencia
+    self.abrir_lista("tecnico")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 86, in abrir_lista
+    self.abrir_pagina("/cooperados/", "Cooperados")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cooperados'
+- Not Found
++ Cooperados
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='data_nascimento')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='nacionalidade')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='estado_civil')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='cpf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='profissao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='logradouro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='numero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='bairro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='municipio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='estado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='cep')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='cota')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='telefone')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='email')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='data_ingresso')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='cadastro', campo='status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='data_nascimento')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='nacionalidade')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='estado_civil')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='cpf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='profissao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='logradouro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='numero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='bairro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='municipio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='estado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='cep')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='cota')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='telefone')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='email')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='data_ingresso')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_ausente (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cada_campo_obrigatorio_ausente) (operacao='edicao', campo='status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 339, in test_rejeitar_cada_campo_obrigatorio_ausente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='cadastro', cep='5800-00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 436, in test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='cadastro', cep='99999-999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 436, in test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='edicao', cep='5800-00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 436, in test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo) (operacao='edicao', cep='99999-999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 436, in test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 364, in test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf) (operacao='edicao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 364, in test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 374, in test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf
+    self.abrir_pagina("/cooperados/2/editar/", "Editar cooperado")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_data_de_nascimento_futura (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_data_de_nascimento_futura) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 418, in test_rejeitar_data_de_nascimento_futura
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_data_de_nascimento_futura (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_data_de_nascimento_futura) (operacao='edicao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 418, in test_rejeitar_data_de_nascimento_futura
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 391, in test_rejeitar_email_duplicado_e_aceitar_o_proprio_email
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cooperado'
+- Not Found
++ Cadastrar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email) (operacao='edicao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 391, in test_rejeitar_email_duplicado_e_aceitar_o_proprio_email
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_rejeitar_email_duplicado_e_aceitar_o_proprio_email (functional_tests.test_rf02002_manter_cooperados.ManterCooperadosTest.test_rejeitar_email_duplicado_e_aceitar_o_proprio_email)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02002_manter_cooperados.py", line 401, in test_rejeitar_email_duplicado_e_aceitar_o_proprio_email
+    self.abrir_pagina("/cooperados/2/editar/", "Editar cooperado")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cooperado'
+- Not Found
++ Editar cooperado
+
+
+======================================================================
+FAIL: test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo) (perfil='administrador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 52, in test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo
+    self.abrir_pagina("/atribuicoes/", "Atribuição de cargos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Atribuição de cargos'
+- Not Found
++ Atribuição de cargos
+
+
+======================================================================
+FAIL: test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo) (perfil='gestor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 52, in test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo
+    self.abrir_pagina("/atribuicoes/", "Atribuição de cargos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Atribuição de cargos'
+- Not Found
++ Atribuição de cargos
+
+
+======================================================================
+FAIL: test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos) (operacao='atribuição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 213, in test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Atribuir cargo'
+- Not Found
++ Atribuir cargo
+
+
+======================================================================
+FAIL: test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos) (operacao='substituição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 213, in test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Substituir cargo'
+- Not Found
++ Substituir cargo
+
+
+======================================================================
+FAIL: test_consultar_historico_de_atribuicoes_e_desatribuicoes (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_consultar_historico_de_atribuicoes_e_desatribuicoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 179, in test_consultar_historico_de_atribuicoes_e_desatribuicoes
+    self.abrir_pagina("/atribuicoes/1/", "Cargos de Ana Martins")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos de Ana Martins'
+- Not Found
++ Cargos de Ana Martins
+
+
+======================================================================
+FAIL: test_consultar_vinculos_conforme_estado_preparado (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_consultar_vinculos_conforme_estado_preparado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 99, in test_consultar_vinculos_conforme_estado_preparado
+    self.abrir_pagina("/atribuicoes/1/", "Cargos de Ana Martins")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos de Ana Martins'
+- Not Found
++ Cargos de Ana Martins
+
+
+======================================================================
+FAIL: test_gestor_nao_recebe_permissao_de_manter_cooperados (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_gestor_nao_recebe_permissao_de_manter_cooperados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 302, in test_gestor_nao_recebe_permissao_de_manter_cooperados
+    self.abrir_pagina("/cooperados/novo/", "Acesso negado")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Acesso negado'
+- Not Found
++ Acesso negado
+
+
+======================================================================
+FAIL: test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo) (operacao='atribuição repetida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 250, in test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Atribuir cargo'
+- Not Found
++ Atribuir cargo
+
+
+======================================================================
+FAIL: test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo) (operacao='substituição pelo mesmo cargo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 250, in test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Substituir cargo'
+- Not Found
++ Substituir cargo
+
+
+======================================================================
+FAIL: test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao) (operacao='atribuição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 287, in test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Atribuir cargo'
+- Not Found
++ Atribuir cargo
+
+
+======================================================================
+FAIL: test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao) (operacao='substituição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 287, in test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Substituir cargo'
+- Not Found
++ Substituir cargo
+
+
+======================================================================
+FAIL: test_substituir_cargo_e_desativar_vinculo_anterior (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_substituir_cargo_e_desativar_vinculo_anterior) (perfil='administrador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 134, in test_substituir_cargo_e_desativar_vinculo_anterior
+    self.abrir_pagina(
+    ~~~~~~~~~~~~~~~~~^
+        "/atribuicoes/1/substituir/", "Substituir cargo"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Substituir cargo'
+- Not Found
++ Substituir cargo
+
+
+======================================================================
+FAIL: test_substituir_cargo_e_desativar_vinculo_anterior (functional_tests.test_rf02003_atribuir_cargos.AtribuirCargosTest.test_substituir_cargo_e_desativar_vinculo_anterior) (perfil='gestor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02003_atribuir_cargos.py", line 134, in test_substituir_cargo_e_desativar_vinculo_anterior
+    self.abrir_pagina(
+    ~~~~~~~~~~~~~~~~~^
+        "/atribuicoes/1/substituir/", "Substituir cargo"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Substituir cargo'
+- Not Found
++ Substituir cargo
+
+
+======================================================================
+FAIL: test_buscar_usina_nos_perfis_de_consulta (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_buscar_usina_nos_perfis_de_consulta) (perfil='administrador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 121, in test_buscar_usina_nos_perfis_de_consulta
+    self.abrir_pagina("/usinas/", "Usinas")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usinas'
+- Not Found
++ Usinas
+
+
+======================================================================
+FAIL: test_buscar_usina_nos_perfis_de_consulta (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_buscar_usina_nos_perfis_de_consulta) (perfil='financeiro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 121, in test_buscar_usina_nos_perfis_de_consulta
+    self.abrir_pagina("/usinas/", "Usinas")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usinas'
+- Not Found
++ Usinas
+
+
+======================================================================
+FAIL: test_buscar_usina_nos_perfis_de_consulta (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_buscar_usina_nos_perfis_de_consulta) (perfil='cooperado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 121, in test_buscar_usina_nos_perfis_de_consulta
+    self.abrir_pagina("/usinas/", "Usinas")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usinas'
+- Not Found
++ Usinas
+
+
+======================================================================
+FAIL: test_cadastrar_sem_complemento_descricao_e_data_de_instalacao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cadastrar_sem_complemento_descricao_e_data_de_instalacao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 301, in test_cadastrar_sem_complemento_descricao_e_data_de_instalacao
+    self.abrir_pagina("/usinas/nova/", "Cadastrar usina")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_cadastrar_usina_com_todos_os_campos (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cadastrar_usina_com_todos_os_campos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 83, in test_cadastrar_usina_com_todos_os_campos
+    self.abrir_pagina("/usinas/", "Usinas")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usinas'
+- Not Found
++ Usinas
+
+
+======================================================================
+FAIL: test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 275, in test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='edição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 275, in test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_consultar_detalhes_da_usina (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_consultar_detalhes_da_usina)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 136, in test_consultar_detalhes_da_usina
+    self.abrir_pagina("/usinas/", "Usinas")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usinas'
+- Not Found
++ Usinas
+
+
+======================================================================
+FAIL: test_consultar_rateios_de_referencia_associados (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_consultar_rateios_de_referencia_associados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 198, in test_consultar_rateios_de_referencia_associados
+    self.abrir_pagina("/usinas/1/", "Usina Aurora")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usina Aurora'
+- Not Found
++ Usina Aurora
+
+
+======================================================================
+FAIL: test_consultar_usina_sem_rateios (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_consultar_usina_sem_rateios)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 218, in test_consultar_usina_sem_rateios
+    self.abrir_pagina("/usinas/3/rateios/", "Rateios de Usina Nascente")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Rateios de Usina Nascente'
+- Not Found
++ Rateios de Usina Nascente
+
+
+======================================================================
+FAIL: test_editar_usina_mantendo_o_proprio_nome_e_endereco (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_editar_usina_mantendo_o_proprio_nome_e_endereco)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 160, in test_editar_usina_mantendo_o_proprio_nome_e_endereco
+    self.abrir_pagina("/usinas/1/editar/", "Editar usina")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_inativar_e_reativar_preservando_rateios_e_associacoes (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_inativar_e_reativar_preservando_rateios_e_associacoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 239, in test_inativar_e_reativar_preservando_rateios_e_associacoes
+    self.abrir_pagina("/usinas/", "Usinas")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usinas'
+- Not Found
++ Usinas
+
+
+======================================================================
+FAIL: test_pesquisar_usina_sem_correspondencia (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_pesquisar_usina_sem_correspondencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 317, in test_pesquisar_usina_sem_correspondencia
+    self.abrir_pagina("/usinas/", "Usinas")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Usinas'
+- Not Found
++ Usinas
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='logradouro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='numero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='bairro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='municipio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='estado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='cep')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='potencia_instalada')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='cadastro', campo='status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='logradouro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='numero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='bairro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='municipio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='estado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='cep')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='potencia_instalada')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao) (operacao='edição', campo='status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 353, in test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='cadastro', cep='58322000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 439, in test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='cadastro', cep='99999-999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 439, in test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='edição', cep='58322000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 439, in test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo) (operacao='edição', cep='99999-999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 439, in test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_endereco_duplicado_com_nome_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_endereco_duplicado_com_nome_diferente) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 412, in test_rejeitar_endereco_duplicado_com_nome_diferente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_endereco_duplicado_com_nome_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_endereco_duplicado_com_nome_diferente) (operacao='edição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 412, in test_rejeitar_endereco_duplicado_com_nome_diferente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_nome_duplicado_com_endereco_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_nome_duplicado_com_endereco_diferente) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 380, in test_rejeitar_nome_duplicado_com_endereco_diferente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_nome_duplicado_com_endereco_diferente (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_nome_duplicado_com_endereco_diferente) (operacao='edição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 380, in test_rejeitar_nome_duplicado_com_endereco_diferente
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao) (operacao='cadastro', potencia='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 469, in _verificar_potencia_invalida
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao) (operacao='edição', potencia='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 469, in _verificar_potencia_invalida
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_rejeitar_potencia_negativa_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_negativa_no_cadastro_e_edicao) (operacao='cadastro', potencia='-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 469, in _verificar_potencia_invalida
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar usina'
+- Not Found
++ Cadastrar usina
+
+
+======================================================================
+FAIL: test_rejeitar_potencia_negativa_no_cadastro_e_edicao (functional_tests.test_rf02015_manter_usinas.ManterUsinasTest.test_rejeitar_potencia_negativa_no_cadastro_e_edicao) (operacao='edição', potencia='-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02015_manter_usinas.py", line 469, in _verificar_potencia_invalida
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar usina'
+- Not Found
++ Editar usina
+
+
+======================================================================
+FAIL: test_buscar_cargo_pelo_nome_nos_perfis_de_consulta (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_buscar_cargo_pelo_nome_nos_perfis_de_consulta) (perfil='administrador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 90, in test_buscar_cargo_pelo_nome_nos_perfis_de_consulta
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_buscar_cargo_pelo_nome_nos_perfis_de_consulta (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_buscar_cargo_pelo_nome_nos_perfis_de_consulta) (perfil='gestor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 90, in test_buscar_cargo_pelo_nome_nos_perfis_de_consulta
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_buscar_cargo_pelo_nome_nos_perfis_de_consulta (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_buscar_cargo_pelo_nome_nos_perfis_de_consulta) (perfil='financeiro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 90, in test_buscar_cargo_pelo_nome_nos_perfis_de_consulta
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_cadastrar_cargo_com_status_ativo_por_padrao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cadastrar_cargo_com_status_ativo_por_padrao) (perfil='administrador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 52, in test_cadastrar_cargo_com_status_ativo_por_padrao
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_cadastrar_cargo_com_status_ativo_por_padrao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cadastrar_cargo_com_status_ativo_por_padrao) (perfil='gestor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 52, in test_cadastrar_cargo_com_status_ativo_por_padrao
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 287, in test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cargo corporativo'
+- Not Found
++ Cadastrar cargo corporativo
+
+
+======================================================================
+FAIL: test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes) (operacao='edição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 287, in test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cargo corporativo'
+- Not Found
++ Editar cargo corporativo
+
+
+======================================================================
+FAIL: test_consultar_cargo_sem_associacao_ou_historico (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_cargo_sem_associacao_ou_historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 210, in test_consultar_cargo_sem_associacao_ou_historico
+    self.abrir_pagina("/cargos/3/", "Detalhes do cargo corporativo")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Detalhes do cargo corporativo'
+- Not Found
++ Detalhes do cargo corporativo
+
+
+======================================================================
+FAIL: test_consultar_detalhes_do_cargo (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_detalhes_do_cargo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 105, in test_consultar_detalhes_do_cargo
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_consultar_historico_de_atribuicoes_e_desatribuicoes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_historico_de_atribuicoes_e_desatribuicoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 189, in test_consultar_historico_de_atribuicoes_e_desatribuicoes
+    self.abrir_pagina("/cargos/2/", "Detalhes do cargo corporativo")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Detalhes do cargo corporativo'
+- Not Found
++ Detalhes do cargo corporativo
+
+
+======================================================================
+FAIL: test_consultar_multiplos_cooperados_associados_ao_mesmo_cargo (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_consultar_multiplos_cooperados_associados_ao_mesmo_cargo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 166, in test_consultar_multiplos_cooperados_associados_ao_mesmo_cargo
+    self.abrir_pagina("/cargos/2/", "Detalhes do cargo corporativo")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Detalhes do cargo corporativo'
+- Not Found
++ Detalhes do cargo corporativo
+
+
+======================================================================
+FAIL: test_editar_descricao_mantendo_nome_e_editar_nome_validamente (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_editar_descricao_mantendo_nome_e_editar_nome_validamente) (alteracao='descrição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 139, in test_editar_descricao_mantendo_nome_e_editar_nome_validamente
+    self.abrir_pagina("/cargos/1/editar/", "Editar cargo corporativo")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cargo corporativo'
+- Not Found
++ Editar cargo corporativo
+
+
+======================================================================
+FAIL: test_editar_descricao_mantendo_nome_e_editar_nome_validamente (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_editar_descricao_mantendo_nome_e_editar_nome_validamente) (alteracao='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 139, in test_editar_descricao_mantendo_nome_e_editar_nome_validamente
+    self.abrir_pagina("/cargos/1/editar/", "Editar cargo corporativo")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cargo corporativo'
+- Not Found
++ Editar cargo corporativo
+
+
+======================================================================
+FAIL: test_inativar_e_reativar_preservando_vinculos_existentes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_inativar_e_reativar_preservando_vinculos_existentes) (perfil='administrador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 234, in test_inativar_e_reativar_preservando_vinculos_existentes
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_inativar_e_reativar_preservando_vinculos_existentes (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_inativar_e_reativar_preservando_vinculos_existentes) (perfil='gestor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 234, in test_inativar_e_reativar_preservando_vinculos_existentes
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_pesquisar_cargo_sem_correspondencia (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_pesquisar_cargo_sem_correspondencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 310, in test_pesquisar_cargo_sem_correspondencia
+    self.abrir_pagina("/cargos/", "Cargos corporativos")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cargos corporativos'
+- Not Found
++ Cargos corporativos
+
+
+======================================================================
+FAIL: test_rejeitar_descricao_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_descricao_ausente_no_cadastro_e_edicao) (operacao='cadastro', campo='descricao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 347, in _verificar_campo_obrigatorio
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cargo corporativo'
+- Not Found
++ Cadastrar cargo corporativo
+
+
+======================================================================
+FAIL: test_rejeitar_descricao_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_descricao_ausente_no_cadastro_e_edicao) (operacao='edição', campo='descricao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 347, in _verificar_campo_obrigatorio
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cargo corporativo'
+- Not Found
++ Editar cargo corporativo
+
+
+======================================================================
+FAIL: test_rejeitar_nome_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_ausente_no_cadastro_e_edicao) (operacao='cadastro', campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 347, in _verificar_campo_obrigatorio
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cargo corporativo'
+- Not Found
++ Cadastrar cargo corporativo
+
+
+======================================================================
+FAIL: test_rejeitar_nome_ausente_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_ausente_no_cadastro_e_edicao) (operacao='edição', campo='nome')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 347, in _verificar_campo_obrigatorio
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cargo corporativo'
+- Not Found
++ Editar cargo corporativo
+
+
+======================================================================
+FAIL: test_rejeitar_nome_duplicado_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_duplicado_no_cadastro_e_edicao) (operacao='cadastro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 374, in test_rejeitar_nome_duplicado_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Cadastrar cargo corporativo'
+- Not Found
++ Cadastrar cargo corporativo
+
+
+======================================================================
+FAIL: test_rejeitar_nome_duplicado_no_cadastro_e_edicao (functional_tests.test_rf02018_manter_cargos.ManterCargosCorporativosTest.test_rejeitar_nome_duplicado_no_cadastro_e_edicao) (operacao='edição')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\test_rf02018_manter_cargos.py", line 374, in test_rejeitar_nome_duplicado_no_cadastro_e_edicao
+    self.abrir_pagina(rota, titulo)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\andre\Desktop\geral\projetos\bvapp-gestao-pessoas\functional_tests\base.py", line 93, in abrir_pagina
+    self.assertEqual(cabecalho.text, titulo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not Found' != 'Editar cargo corporativo'
+- Not Found
++ Editar cargo corporativo
+
+
+----------------------------------------------------------------------
+Ran 51 tests in 23.609s
+
+FAILED (failures=136)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 51 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: cargos_corporativos, cooperados, staticfiles, usinas
+  Apply all migrations: (none)
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
+System check identified no issues (0 silenced).

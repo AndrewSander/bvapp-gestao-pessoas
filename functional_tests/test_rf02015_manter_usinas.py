@@ -1,7 +1,7 @@
 '''
 UC003 - Manter usinas
 
-Objetivo: Permitir a manutenção dos dados cadastrais e do status de usinas.
+Objetivo: Permitir a manutenção de usinas.
 
 Requisitos:
 - RF02015
@@ -14,356 +14,482 @@ Atores:
 Responsável pela elaboração: Andrew Sander Felix de Aragão Pinheiro
 '''
 
-# 🟢 [FP] - FLUXO PRINCIPAL
-# ---------------------------------------------------------------
-
-# O Administrador do sistema acessa a página "Usinas".
-
-# O sistema exibe a listagem de usinas, o campo de pesquisa e as opções:
-# - Botão "Pesquisar"
-# - Botão "Cadastrar usina"
-
-# O ator seleciona "Cadastrar usina".
-
-# O sistema exibe a página "Cadastrar usina" contendo os campos:
-# - Nome
-# - Logradouro
-# - Número
-# - Complemento (opcional)
-# - Bairro
-# - Município
-# - Estado
-# - CEP
-# - Potência instalada em kW
-# - Status, com as opções "Ativo" e "Inativo"
-# - Descrição (opcional)
-# - Data de instalação (opcional)
-# - Opções
-# -- Botão "Salvar"
-# -- Botão "Cancelar"
-
-# O ator informa:
-# - Nome: "Usina Solar Aurora"
-# - Logradouro: "Rodovia PB-008"
-# - Número: "10"
-# - Complemento: "km 10"
-# - Bairro: "Zona Rural"
-# - Município: "Conde"
-# - Estado: "PB"
-# - CEP: "58322-000"
-# - Potência instalada em kW: "500"
-# - Status: "Ativo"
-# - Descrição: "Unidade de geração solar"
-# - Data de instalação: "20/06/2024"
-
-# O ator seleciona "Salvar". [A7][E1][E2][E3][E4][E5][E6]
-
-# O sistema valida os dados informados. [RN1][RN2][RN3]
-
-# O sistema cadastra a usina e exibe a mensagem
-# "Usina cadastrada com sucesso".
-
-# O sistema retorna à página "Usinas".
-
-# O ator verifica "Usina Solar Aurora", a potência "500 kW" e o status
-# "Ativo" na listagem. [A1][A2][A3][A4][A5][A6][A8][A9]
-
-
-# 🟠 [A1] - BUSCAR USINA
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Aurora" está cadastrada.
-
-# O Administrador do sistema, o Financeiro ou o Cooperado acessa a página
-# "Usinas", conforme as permissões de consulta de seu perfil.
-
-# O ator informa "Aurora" no campo de pesquisa e seleciona "Pesquisar".
-
-# O sistema apresenta "Usina Solar Aurora" entre os resultados.
-
-
-# 🟠 [A2] - CONSULTAR DETALHES DA USINA
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Aurora" está cadastrada.
-
-# O ator executa [A1].
-
-# O ator seleciona "Detalhes" no resultado da usina.
-
-# O sistema exibe a página "Detalhes da usina" com todos os dados cadastrados,
-# inclusive descrição, data de instalação e status "Ativo".
-
-
-# 🟠 [A3] - EDITAR USINA
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Aurora" está cadastrada com os dados do
-# fluxo principal.
-
-# O Administrador do sistema executa [A1].
-
-# O ator seleciona "Editar" no resultado da usina.
-
-# O sistema exibe a página "Editar usina" com os dados atuais e os botões
-# "Salvar" e "Cancelar".
-
-# O ator altera a potência instalada para "550" e a descrição para
-# "Unidade solar ampliada".
-
-# O ator mantém o nome e todos os campos de endereço do próprio cadastro.
-
-# O ator seleciona "Salvar". [A7][E1][E2][E3][E4][E5][E6]
-
-# O sistema valida e atualiza os dados. [RN1][RN2][RN3]
-
-# O sistema exibe a mensagem "Usina atualizada com sucesso".
-
-# O ator executa [A2] e verifica "550 kW", a descrição atualizada e a
-# preservação dos demais dados.
-
-
-# 🟠 [A4] - CONSULTAR OS RATEIOS ASSOCIADOS
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Horizonte" está cadastrada e possui os dados
-# de referência previamente preparados:
-# - Rateio "R1 - Cota residencial Ana Martins"
-# - Rateio "R2 - Cota comercial Cooperativa Sol"
-
-# O ator pesquisa "Usina Solar Horizonte" e seleciona "Detalhes".
-
-# O sistema exibe a página "Detalhes da usina".
-
-# O ator seleciona "Rateios associados".
-
-# O sistema apresenta "R1 - Cota residencial Ana Martins" e
-# "R2 - Cota comercial Cooperativa Sol" como rateios associados à usina, sem
-# criar, calcular ou alterar rateios.
-
-# O ator retorna aos detalhes e verifica que os dados da usina permanecem
-# inalterados.
-
-
-# 🟠 [A5] - CONSULTAR USINA SEM RATEIOS
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Nascente" está cadastrada sem rateios
-# associados.
-
-# O ator pesquisa a usina, abre seus detalhes e seleciona
-# "Rateios associados".
-
-# O sistema exibe a mensagem "Nenhum rateio associado" e não apresenta
-# registros na lista de rateios.
-
-
-# 🟠 [A6] - INATIVAR E REATIVAR A USINA
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Horizonte" está "Ativa" e possui os dados de
-# referência previamente preparados:
-# - Rateio "R1 - Cota residencial Ana Martins"
-# - Rateio "R2 - Cota comercial Cooperativa Sol"
-# - Associação "A1 - Ana Martins"
-
-# O Administrador do sistema pesquisa a usina e seleciona "Inativar".
-
-# O sistema solicita confirmação, e o ator seleciona "Confirmar".
-
-# O sistema altera o status para "Inativo" e exibe a mensagem
-# "Status da usina atualizado com sucesso". [RN4]
-
-# O ator consulta os detalhes, os rateios e as associações da usina.
-
-# O sistema apresenta o status "Inativo", os rateios "R1 - Cota residencial
-# Ana Martins" e "R2 - Cota comercial Cooperativa Sol" e a associação
-# "A1 - Ana Martins" preservados. [RN4]
-
-# O ator retorna à listagem, pesquisa a usina e seleciona "Ativar".
-
-# O sistema solicita confirmação, e o ator seleciona "Confirmar".
-
-# O sistema altera o status para "Ativo". [RN4]
-
-# O ator consulta novamente os detalhes e verifica o status "Ativo", os mesmos
-# rateios e a associação "A1 - Ana Martins" preservados.
-
-
-# 🟠 [A7] - CANCELAR UMA OPERAÇÃO
-# ---------------------------------------------------------------
-
-# O Administrador do sistema abre a página de cadastro ou edição de usina.
-
-# O ator altera um ou mais campos e seleciona "Cancelar" antes de salvar.
-
-# O sistema retorna à página "Usinas" sem cadastrar um novo registro nem
-# persistir as alterações feitas no formulário.
-
-
-# 🟠 [A8] - CADASTRAR SEM OS CAMPOS OPCIONAIS
-# ---------------------------------------------------------------
-
-# O Administrador do sistema abre a página "Cadastrar usina".
-
-# O ator informa nome, logradouro, número, bairro, município, estado, CEP,
-# potência instalada positiva e status com valores válidos e distintos dos
-# cadastros existentes, deixa complemento, descrição e data de instalação
-# vazios e seleciona "Salvar".
-
-# O sistema valida e cadastra a usina. [RN1][RN2][RN3]
-
-# O ator consulta os detalhes e verifica que complemento, descrição e data de
-# instalação não foram informados.
-
-
-# 🟠 [A9] - PESQUISAR SEM CORRESPONDÊNCIA
-# ---------------------------------------------------------------
-
-# O ator acessa a página "Usinas", informa "Usina Inexistente" no campo de
-# pesquisa e seleciona "Pesquisar".
-
-# O sistema apresenta a mensagem "Nenhuma usina encontrada" e não exibe
-# registros na lista de resultados.
-
-
-# 🔴 [E1] - CAMPO OBRIGATÓRIO NÃO PREENCHIDO
-# ---------------------------------------------------------------
-
-# Em tentativas independentes de cadastro e, quando o campo for editável, de
-# edição, o Administrador do sistema omite individualmente cada um dos campos:
-# - Nome
-# - Logradouro
-# - Número
-# - Bairro
-# - Município
-# - Estado
-# - CEP
-# - Potência instalada em kW
-# - Status
-
-# Em cada tentativa, o ator seleciona "Salvar".
-
-# O sistema identifica o campo omitido, informa que ele é obrigatório, não
-# conclui a operação e preserva os dados existentes. [RN1]
-
-
-# 🔴 [E2] - NOME DUPLICADO COM ENDEREÇO DIFERENTE
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Horizonte" está cadastrada com:
-# - Logradouro: "Rodovia PB-101"
-# - Número: "20"
-# - Complemento: "km 20"
-# - Bairro: "Zona Rural"
-# - Município: "Mamanguape"
-# - Estado: "PB"
-# - CEP: "58280-000"
-
-# No cadastro ou na edição de outra usina, o Administrador do sistema informa
-# o nome "Usina Solar Horizonte" e o endereço diferente:
-# - Logradouro: "Rua do Sol"
-# - Número: "50"
-# - Complemento: vazio
-# - Bairro: "Centro"
-# - Município: "Patos"
-# - Estado: "PB"
-# - CEP: "58700-000"
-
-# O ator seleciona "Salvar".
-
-# O sistema informa "Nome de usina já cadastrado", não conclui a operação e
-# preserva os cadastros existentes. [RN3]
-
-
-# 🔴 [E3] - ENDEREÇO DUPLICADO COM NOME DIFERENTE
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Usina Solar Horizonte" está cadastrada com os campos de
-# endereço "Rodovia PB-101", "20", "km 20", "Zona Rural", "Mamanguape",
-# "PB" e "58280-000".
-
-# No cadastro ou na edição de outra usina, o Administrador do sistema informa
-# o nome diferente "Usina Solar Poente" e os mesmos campos de endereço da
-# usina existente.
-
-# O ator seleciona "Salvar".
-
-# O sistema informa "Endereço de usina já cadastrado", não conclui a operação
-# e preserva os cadastros existentes. [RN3]
-
-
-# 🔴 [E4] - CEP INVÁLIDO
-# ---------------------------------------------------------------
-
-# Em tentativas independentes de cadastro e edição, o Administrador do sistema
-# informa "5832-00", que não possui o formato esperado, e "99999-999", que não
-# pertence ao catálogo local de CEPs de referência.
-
-# Em cada tentativa, o ator seleciona "Salvar".
-
-# O sistema informa "CEP inválido", não conclui a operação e preserva os dados
-# existentes. [RN2]
-
-
-# 🔴 [E5] - POTÊNCIA IGUAL A ZERO
-# ---------------------------------------------------------------
-
-# No cadastro ou na edição, o Administrador do sistema informa "0" no campo
-# "Potência instalada em kW" e seleciona "Salvar".
-
-# O sistema informa "Potência instalada deve ser maior que zero", não conclui
-# a operação e preserva os dados existentes. [RN2]
-
-
-# 🔴 [E6] - POTÊNCIA NEGATIVA
-# ---------------------------------------------------------------
-
-# No cadastro ou na edição, o Administrador do sistema informa "-10" no campo
-# "Potência instalada em kW" e seleciona "Salvar".
-
-# O sistema informa "Potência instalada deve ser maior que zero", não conclui
-# a operação e preserva os dados existentes. [RN2]
-
-
-# 🟣 [RN1] - CAMPOS OBRIGATÓRIOS E OPCIONAIS
-# ---------------------------------------------------------------
-
-# Nome, logradouro, número, bairro, município, estado, CEP, potência instalada
-# e status são obrigatórios. Complemento, descrição e data de instalação são
-# opcionais.
-
-
-# 🟣 [RN2] - VALIDAÇÃO DE CEP E POTÊNCIA
-# ---------------------------------------------------------------
-
-# O CEP deve seguir o formato "NNNNN-NNN" e pertencer ao catálogo local de CEPs
-# de referência da aplicação didática. Os CEPs "58322-000", "58280-000" e
-# "58700-000" são válidos nesse catálogo. A potência instalada deve ser maior
-# que zero.
-
-
-# 🟣 [RN3] - UNICIDADE DE NOME E ENDEREÇO
-# ---------------------------------------------------------------
-
-# O nome e o conjunto dos campos de endereço da usina são únicos,
-# independentemente um do outro. Na edição, o próprio registro é desconsiderado
-# na verificação de duplicidade, permitindo preservar seu nome e endereço.
-
-
-# 🟣 [RN4] - PRESERVAÇÃO DE RATEIOS E ASSOCIAÇÕES
-# ---------------------------------------------------------------
-
-# A alteração do status da usina não modifica automaticamente seus rateios nem
-# suas associações existentes.
-
-
-# 🔵 [DR] - DADOS E RESULTADOS ESPERADOS
-# ---------------------------------------------------------------
-
-# Entrada principal: "Usina Solar Aurora", potência "500 kW", CEP válido e
-# status "Ativo".
-# Saída principal: usina persistida e disponível para consulta com os dados
-# informados.
-# Saídas de validação: operações inválidas são rejeitadas sem modificar os
-# registros existentes.
+from selenium.webdriver.common.by import By
+
+from functional_tests.base import FunctionalTestCase
+from functional_tests.fixtures import (
+    ASSOCIACAO_A1,
+    RATEIO_R1,
+    RATEIO_R2,
+    USINA_AURORA,
+    USINA_HORIZONTE,
+    USINA_NASCENTE,
+    copia,
+    preparar_dados,
+)
+
+
+DADOS_AURORA = {
+    "nome": "Usina Aurora",
+    "logradouro": "Rua das Acácias",
+    "numero": "120",
+    "complemento": "Galpão A",
+    "bairro": "Centro",
+    "municipio": "Conde",
+    "estado": "PB",
+    "cep": "58322-000",
+    "potencia_instalada": "75.5",
+    "descricao": "Unidade solar de referência",
+    "data_instalacao": "2024-03-15",
+    "status": "ativo",
+}
+
+CAMPOS_OBRIGATORIOS = (
+    "nome",
+    "logradouro",
+    "numero",
+    "bairro",
+    "municipio",
+    "estado",
+    "cep",
+    "potencia_instalada",
+    "status",
+)
+
+
+class ManterUsinasTest(FunctionalTestCase):
+    def preparar(
+        self,
+        *,
+        usinas=None,
+        rateios=None,
+        associacoes=None,
+    ):
+        preparar_dados(
+            self.json_data_dir,
+            usinas=usinas or [],
+            rateios=rateios or [],
+            associacoes=associacoes or [],
+        )
+
+    # 🟢 [FP] - FLUXO PRINCIPAL
+    # ---------------------------------------------------------------
+
+    def test_cadastrar_usina_com_todos_os_campos(self):
+        self.preparar()
+        self.selecionar_perfil("administrador")
+
+        # O Administrador acessa "Usinas" e abre "Cadastrar usina".
+        self.abrir_pagina("/usinas/", "Usinas")
+        self.clicar("cadastrar-usina")
+        self.assertEqual(
+            self.browser.find_element(By.TAG_NAME, "h1").text,
+            "Cadastrar usina",
+        )
+
+        # O sistema apresenta os campos cadastrais e os botões Salvar e Cancelar.
+        for campo in DADOS_AURORA:
+            self.browser.find_element(By.NAME, campo)
+        self.browser.find_element(By.ID, "salvar")
+        self.browser.find_element(By.ID, "cancelar")
+
+        # O ator informa dados concretos e seleciona Salvar. [E1]-[E6]
+        self.preencher_campos(DADOS_AURORA)
+        self.clicar("salvar")
+
+        # O sistema confirma o cadastro e exibe a usina ativa na listagem.
+        self.assert_mensagem("Usina cadastrada com sucesso.")
+        self.assert_texto_presente("Usina Aurora")
+        self.assert_texto_presente("75,5 kW")
+        self.assert_texto_presente("Ativa")
+
+        # O ator abre os detalhes e confere os dados persistidos. [A2]
+        self.clicar_acao("detalhar", 1)
+        self.assert_texto_presente("Rua das Acácias, 120, Galpão A")
+        self.assert_texto_presente("15/03/2024")
+
+    # 🟠 [A1] - BUSCAR USINA
+    # ---------------------------------------------------------------
+
+    def test_buscar_usina_nos_perfis_de_consulta(self):
+        for perfil in ("administrador", "financeiro", "cooperado"):
+            with self.subTest(perfil=perfil):
+                self.preparar(usinas=[USINA_AURORA, USINA_HORIZONTE])
+                self.selecionar_perfil(perfil)
+
+                # O ator pesquisa pelo nome da usina.
+                self.abrir_pagina("/usinas/", "Usinas")
+                self.pesquisar("Aurora")
+
+                # O sistema apresenta somente os registros correspondentes.
+                self.assert_texto_presente("Usina Aurora")
+                self.assert_texto_ausente("Usina Horizonte")
+
+    # 🟠 [A2] - CONSULTAR DETALHES
+    # ---------------------------------------------------------------
+
+    def test_consultar_detalhes_da_usina(self):
+        self.preparar(usinas=[USINA_AURORA])
+        self.selecionar_perfil("financeiro")
+
+        # O ator abre os detalhes a partir da listagem.
+        self.abrir_pagina("/usinas/", "Usinas")
+        self.clicar_acao("detalhar", 1)
+
+        # O sistema apresenta todos os dados da usina.
+        for texto in (
+            "Usina Aurora",
+            "Rua das Acácias",
+            "Conde",
+            "58322-000",
+            "75,5 kW",
+            "Unidade solar de referência",
+            "Ativa",
+        ):
+            self.assert_texto_presente(texto)
+
+    # 🟠 [A3] - EDITAR USINA
+    # ---------------------------------------------------------------
+
+    def test_editar_usina_mantendo_o_proprio_nome_e_endereco(self):
+        self.preparar(usinas=[USINA_AURORA])
+        self.selecionar_perfil("administrador")
+
+        # O ator abre a edição; manter nome e endereço do próprio registro não
+        # deve provocar conflito de unicidade. [RN2]
+        self.abrir_pagina("/usinas/1/editar/", "Editar usina")
+        self.preencher_campos(
+            {
+                "nome": "Usina Aurora",
+                "logradouro": "Rua das Acácias",
+                "numero": "120",
+                "complemento": "Galpão A",
+                "bairro": "Centro",
+                "municipio": "Conde",
+                "estado": "PB",
+                "cep": "58322-000",
+                "potencia_instalada": "82.0",
+                "descricao": "Descrição atualizada",
+                "data_instalacao": "2024-03-15",
+                "status": "ativo",
+            }
+        )
+        self.clicar("salvar")
+
+        # O sistema atualiza os campos alterados e preserva os demais.
+        self.assert_mensagem("Usina atualizada com sucesso.")
+        self.assert_texto_presente("82 kW")
+        self.assert_texto_presente("Descrição atualizada")
+        self.assert_texto_presente("Rua das Acácias, 120, Galpão A")
+
+    # 🟠 [A4] - CONSULTAR RATEIOS ASSOCIADOS
+    # ---------------------------------------------------------------
+
+    def test_consultar_rateios_de_referencia_associados(self):
+        # Rateios identificáveis são preparados diretamente como referência;
+        # o teste não cadastra nem calcula rateios.
+        self.preparar(
+            usinas=[USINA_AURORA],
+            rateios=[RATEIO_R1, RATEIO_R2],
+        )
+        self.selecionar_perfil("cooperado")
+
+        # O ator abre os rateios da usina.
+        self.abrir_pagina("/usinas/1/", "Usina Aurora")
+        self.clicar("consultar-rateios")
+        self.assertEqual(
+            self.browser.find_element(By.TAG_NAME, "h1").text,
+            "Rateios de Usina Aurora",
+        )
+
+        # O sistema apresenta os dois dados de referência preparados.
+        self.assert_texto_presente("RAT-2025-001")
+        self.assert_texto_presente("RAT-2025-002")
+        self.assert_texto_presente("Ana Martins")
+
+    # 🟠 [A5] - CONSULTAR USINA SEM RATEIOS
+    # ---------------------------------------------------------------
+
+    def test_consultar_usina_sem_rateios(self):
+        self.preparar(usinas=[USINA_NASCENTE])
+        self.selecionar_perfil("financeiro")
+
+        # A usina foi preparada sem rateios associados.
+        self.abrir_pagina("/usinas/3/rateios/", "Rateios de Usina Nascente")
+
+        # O sistema apresenta um resultado vazio observável.
+        self.assert_mensagem("Nenhum rateio associado.")
+        self.assertEqual(
+            len(self.browser.find_elements(By.CSS_SELECTOR, '[data-testid="rateio"]')),
+            0,
+        )
+
+    # 🟠 [A6] - INATIVAR E REATIVAR
+    # ---------------------------------------------------------------
+
+    def test_inativar_e_reativar_preservando_rateios_e_associacoes(self):
+        self.preparar(
+            usinas=[USINA_AURORA],
+            rateios=[RATEIO_R1, RATEIO_R2],
+            associacoes=[ASSOCIACAO_A1],
+        )
+        self.selecionar_perfil("administrador")
+
+        # O ator inativa a usina e confirma a operação.
+        self.abrir_pagina("/usinas/", "Usinas")
+        self.clicar_acao("alterar-status", 1)
+        self.clicar("confirmar")
+        self.assert_mensagem("Usina inativada com sucesso.")
+
+        # A consulta continua disponível e preserva rateios e associações.
+        self.abrir_pagina("/usinas/1/rateios/", "Rateios de Usina Aurora")
+        self.assert_texto_presente("RAT-2025-001")
+        self.assert_texto_presente("RAT-2025-002")
+        self.abrir_pagina("/usinas/1/associacoes/", "Associações de Usina Aurora")
+        self.assert_texto_presente("ASSOC-2025-001")
+
+        # O ator reativa a usina; os mesmos vínculos permanecem consultáveis.
+        self.abrir_pagina("/usinas/", "Usinas")
+        self.clicar_acao("alterar-status", 1)
+        self.clicar("confirmar")
+        self.assert_mensagem("Usina reativada com sucesso.")
+        self.abrir_pagina("/usinas/1/rateios/", "Rateios de Usina Aurora")
+        self.assert_texto_presente("RAT-2025-001")
+        self.abrir_pagina("/usinas/1/associacoes/", "Associações de Usina Aurora")
+        self.assert_texto_presente("ASSOC-2025-001")
+
+    # 🟠 [A7] - CANCELAR CADASTRO OU EDIÇÃO
+    # ---------------------------------------------------------------
+
+    def test_cancelar_cadastro_e_edicao_sem_persistir_alteracoes(self):
+        casos = (
+            ("cadastro", [], "/usinas/nova/", "Cadastrar usina"),
+            ("edição", [USINA_AURORA], "/usinas/1/editar/", "Editar usina"),
+        )
+        for operacao, usinas, rota, titulo in casos:
+            with self.subTest(operacao=operacao):
+                self.preparar(usinas=usinas)
+                self.selecionar_perfil("administrador")
+
+                # O ator preenche ou altera o nome e seleciona Cancelar.
+                self.abrir_pagina(rota, titulo)
+                self.preencher_campos({"nome": "Usina Cancelada"})
+                self.clicar("cancelar")
+
+                # O sistema volta à listagem sem cadastrar nem alterar dados.
+                self.assertEqual(
+                    self.browser.find_element(By.TAG_NAME, "h1").text,
+                    "Usinas",
+                )
+                self.assert_texto_ausente("Usina Cancelada")
+                if operacao == "edição":
+                    self.assert_texto_presente("Usina Aurora")
+
+    # 🟠 [A8] - CADASTRAR SEM CAMPOS OPCIONAIS
+    # ---------------------------------------------------------------
+
+    def test_cadastrar_sem_complemento_descricao_e_data_de_instalacao(self):
+        self.preparar()
+        self.selecionar_perfil("administrador")
+
+        # O ator preenche somente os campos obrigatórios. [RN1]
+        dados = {
+            chave: valor
+            for chave, valor in DADOS_AURORA.items()
+            if chave not in {"complemento", "descricao", "data_instalacao"}
+        }
+        self.abrir_pagina("/usinas/nova/", "Cadastrar usina")
+        self.preencher_campos(dados)
+        self.clicar("salvar")
+
+        # O sistema aceita o cadastro sem os campos opcionais.
+        self.assert_mensagem("Usina cadastrada com sucesso.")
+        self.assert_texto_presente("Usina Aurora")
+
+    # 🟠 [A9] - PESQUISA SEM CORRESPONDÊNCIA
+    # ---------------------------------------------------------------
+
+    def test_pesquisar_usina_sem_correspondencia(self):
+        self.preparar(usinas=[USINA_AURORA])
+        self.selecionar_perfil("cooperado")
+
+        # O ator pesquisa por um nome inexistente.
+        self.abrir_pagina("/usinas/", "Usinas")
+        self.pesquisar("Usina Inexistente")
+
+        # O sistema apresenta resultado vazio e uma mensagem observável.
+        self.assert_mensagem("Nenhuma usina encontrada.")
+        self.assertEqual(
+            len(self.browser.find_elements(By.CSS_SELECTOR, '[data-testid="usina"]')),
+            0,
+        )
+
+    # 🔴 [E1] - CAMPO OBRIGATÓRIO AUSENTE
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_cada_campo_obrigatorio_omitido_no_cadastro_e_edicao(self):
+        for operacao in ("cadastro", "edição"):
+            for campo in CAMPOS_OBRIGATORIOS:
+                with self.subTest(operacao=operacao, campo=campo):
+                    # A pré-condição é restaurada para cada tentativa.
+                    self.preparar(
+                        usinas=[] if operacao == "cadastro" else [USINA_AURORA]
+                    )
+                    self.selecionar_perfil("administrador")
+                    rota = (
+                        "/usinas/nova/"
+                        if operacao == "cadastro"
+                        else "/usinas/1/editar/"
+                    )
+                    titulo = (
+                        "Cadastrar usina"
+                        if operacao == "cadastro"
+                        else "Editar usina"
+                    )
+                    dados = dict(DADOS_AURORA)
+                    dados[campo] = ""
+
+                    # O ator omite individualmente um campo e tenta salvar.
+                    self.abrir_pagina(rota, titulo)
+                    self.preencher_campos(dados)
+                    self.clicar("salvar")
+
+                    # O sistema identifica o campo e não conclui a operação.
+                    self.assert_mensagem(f"O campo {campo} é obrigatório.")
+                    self.assertEqual(
+                        self.browser.find_element(By.TAG_NAME, "h1").text,
+                        titulo,
+                    )
+
+    # 🔴 [E2] - NOME DUPLICADO
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_nome_duplicado_com_endereco_diferente(self):
+        outra = copia(USINA_HORIZONTE, id=2, nome="Usina Aurora")
+        for operacao in ("cadastro", "edição"):
+            with self.subTest(operacao=operacao):
+                usinas = [USINA_AURORA]
+                if operacao == "edição":
+                    usinas.append(USINA_HORIZONTE)
+                self.preparar(usinas=usinas)
+                self.selecionar_perfil("administrador")
+
+                # O ator tenta usar o nome existente com endereço diferente.
+                rota = "/usinas/nova/" if operacao == "cadastro" else "/usinas/2/editar/"
+                titulo = "Cadastrar usina" if operacao == "cadastro" else "Editar usina"
+                self.abrir_pagina(rota, titulo)
+                self.preencher_campos(
+                    {
+                        "nome": outra["nome"],
+                        "logradouro": outra["logradouro"],
+                        "numero": outra["numero"],
+                        "bairro": outra["bairro"],
+                        "municipio": outra["municipio"],
+                        "estado": outra["estado"],
+                        "cep": outra["cep"],
+                        "potencia_instalada": str(outra["potencia_instalada"]),
+                        "status": outra["status"],
+                    }
+                )
+                self.clicar("salvar")
+                self.assert_mensagem("Já existe uma usina com este nome.")
+
+    # 🔴 [E3] - ENDEREÇO DUPLICADO
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_endereco_duplicado_com_nome_diferente(self):
+        for operacao in ("cadastro", "edição"):
+            with self.subTest(operacao=operacao):
+                usinas = [USINA_AURORA]
+                if operacao == "edição":
+                    usinas.append(USINA_HORIZONTE)
+                self.preparar(usinas=usinas)
+                self.selecionar_perfil("administrador")
+
+                # O ator usa outro nome, mas repete todo o endereço de Aurora.
+                rota = "/usinas/nova/" if operacao == "cadastro" else "/usinas/2/editar/"
+                titulo = "Cadastrar usina" if operacao == "cadastro" else "Editar usina"
+                self.abrir_pagina(rota, titulo)
+                dados = dict(DADOS_AURORA)
+                dados["nome"] = "Usina de Nome Diferente"
+                self.preencher_campos(dados)
+                self.clicar("salvar")
+                self.assert_mensagem("Já existe uma usina neste endereço.")
+
+    # 🔴 [E4] - CEP INVÁLIDO
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_cep_com_formato_invalido_ou_fora_do_catalogo(self):
+        for operacao in ("cadastro", "edição"):
+            for cep, mensagem in (
+                ("58322000", "Informe o CEP no formato 00000-000."),
+                ("99999-999", "CEP não encontrado no catálogo local."),
+            ):
+                with self.subTest(operacao=operacao, cep=cep):
+                    self.preparar(
+                        usinas=[] if operacao == "cadastro" else [USINA_AURORA]
+                    )
+                    self.selecionar_perfil("administrador")
+                    rota = "/usinas/nova/" if operacao == "cadastro" else "/usinas/1/editar/"
+                    titulo = "Cadastrar usina" if operacao == "cadastro" else "Editar usina"
+                    dados = dict(DADOS_AURORA)
+                    dados["cep"] = cep
+
+                    # O ator tenta salvar um CEP inválido. [RN3]
+                    self.abrir_pagina(rota, titulo)
+                    self.preencher_campos(dados)
+                    self.clicar("salvar")
+                    self.assert_mensagem(mensagem)
+
+    # 🔴 [E5] - POTÊNCIA IGUAL A ZERO
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_potencia_igual_a_zero_no_cadastro_e_edicao(self):
+        self._verificar_potencia_invalida("0")
+
+    # 🔴 [E6] - POTÊNCIA NEGATIVA
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_potencia_negativa_no_cadastro_e_edicao(self):
+        self._verificar_potencia_invalida("-1")
+
+    def _verificar_potencia_invalida(self, potencia):
+        for operacao in ("cadastro", "edição"):
+            with self.subTest(operacao=operacao, potencia=potencia):
+                self.preparar(
+                    usinas=[] if operacao == "cadastro" else [USINA_AURORA]
+                )
+                self.selecionar_perfil("administrador")
+                rota = "/usinas/nova/" if operacao == "cadastro" else "/usinas/1/editar/"
+                titulo = "Cadastrar usina" if operacao == "cadastro" else "Editar usina"
+                dados = dict(DADOS_AURORA)
+                dados["potencia_instalada"] = potencia
+
+                # O ator tenta salvar uma potência que não é maior que zero.
+                self.abrir_pagina(rota, titulo)
+                self.preencher_campos(dados)
+                self.clicar("salvar")
+                self.assert_mensagem("A potência instalada deve ser maior que zero.")
+
+    # 🟣 [RN1] - CAMPOS DA USINA
+    # ---------------------------------------------------------------
+    # Nome, logradouro, número, bairro, município, estado, CEP, potência e
+    # status são obrigatórios. Complemento, descrição e data são opcionais.
+
+    # 🟣 [RN2] - UNICIDADE INDEPENDENTE
+    # ---------------------------------------------------------------
+    # Nome e endereço não se repetem, independentemente um do outro; na edição,
+    # o registro não conflita com seu próprio nome e endereço.
+
+    # 🟣 [RN3] - CEP DETERMINÍSTICO
+    # ---------------------------------------------------------------
+    # O CEP deve ter o formato 00000-000 e pertencer ao catálogo local limitado.
+
+    # 🟣 [RN4] - POTÊNCIA POSITIVA
+    # ---------------------------------------------------------------
+    # A potência instalada deve ser maior que zero.
+
+    # 🔵 [DR] - DADOS E RESULTADOS ESPERADOS
+    # ---------------------------------------------------------------
+    # Usina Aurora usa CEP 58322-000. Rateios e associações são dados de
+    # referência identificáveis, preparados diretamente nos JSON temporários.

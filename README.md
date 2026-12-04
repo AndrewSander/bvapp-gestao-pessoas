@@ -4,8 +4,8 @@
 
 **Disciplina:** Verificação, Validação e Testes de Software (VVTS) — IFPB
 
-**Etapa atual:** revisão documental dos cenários, sem implementação ou execução
-de testes.
+**Etapa atual:** testes funcionais escritos e executados no estado RED do TDD,
+sem implementação das funcionalidades de negócio.
 
 ## Objetivo
 
@@ -19,9 +19,9 @@ atualização, mudanças de status e demais comportamentos relacionados não sã
 tratados como cenários ou CRUDs separados.
 
 Em cada arquivo Python, somente o cabeçalho permanece em uma docstring. O fluxo
-principal, os fluxos alternativos, as exceções, as regras de negócio e os dados
-esperados são especificados em comentários, preparando a inclusão posterior do
-código de automação. O formato segue o exemplo
+principal, as alternativas e as exceções mantêm a narrativa em comentários
+junto ao respectivo código Selenium. As regras de negócio e os dados esperados
+permanecem documentados ao final. O formato segue o exemplo
 [UC001 — Manter produtos](https://raw.githubusercontent.com/maxwellamaral/maxwellamaral.github.io/refs/heads/main/specs/tests/products/UCS001-manter-produtos.py),
 a [Aula 06B](https://maxwellamaral.github.io/aula-eng-testes/docs/06b-automacao-testes-funcionais/)
 e o [laboratório](https://maxwellamaral.github.io/aula-eng-testes/docs/06b-automacao-testes-funcionais/laboratorio.html)
@@ -50,11 +50,10 @@ normativos do BVapp original.
 ## Simplificação didática para CEP
 
 Os cenários adotam uma validação determinística de CEP para que os testes e a
-apresentação não dependam do ViaCEP nem de outro serviço externo. A futura
-implementação deverá validar o formato `NNNNN-NNN` e consultar um catálogo local
-de CEPs de referência. Uma sequência com oito dígitos não será considerada
-automaticamente existente. Nesta etapa, essa estratégia está apenas
-especificada; nenhuma validação foi implementada.
+apresentação não dependam do ViaCEP nem de outro serviço externo. O contrato
+usa `58000-000`, `58322-000`, `58280-000` e `58700-000` como referências
+aceitas; `99999-999` representa um CEP ausente do catálogo. A validação ainda
+não foi implementada.
 
 ## Ambiente de desenvolvimento
 
@@ -84,7 +83,7 @@ uv sync
 uv run python manage.py check
 ```
 
-O futuro servidor local será iniciado com:
+O servidor local será iniciado futuramente com:
 
 ```powershell
 uv run python manage.py runserver
@@ -95,10 +94,10 @@ infraestrutura Django nesta etapa.
 
 ### Testes
 
-Os futuros testes funcionais serão executados com:
+Os testes funcionais são executados com:
 
 ```powershell
-uv run python manage.py test functional_tests
+uv run python manage.py test functional_tests --verbosity 2
 ```
 
 A suíte completa será executada com:
@@ -126,8 +125,16 @@ O tempo padrão das esperas explícitas é de 10 segundos e pode ser alterado po
 configurado por `BVAPP_JSON_DATA_DIR`; durante testes funcionais, a classe-base
 substitui esse caminho por um diretório temporário exclusivo para cada teste.
 
-Os quatro cenários ainda aguardam automação. Nenhuma funcionalidade de negócio,
-persistência JSON ou teste de requisito foi implementado.
+Os quatro cenários estão automatizados e permanecem em RED porque as páginas e
+rotas de negócio ainda não existem. O resultado inicial real está em
+[`docs/resultados/red-funcional-inicial.txt`](docs/resultados/red-funcional-inicial.txt).
+Nenhuma funcionalidade de negócio ou persistência JSON da aplicação foi
+implementada; os JSON usados são somente fixtures gravadas diretamente em
+diretórios temporários.
+
+Os contratos futuros estão em
+[`docs/contrato_interface.md`](docs/contrato_interface.md) e
+[`docs/contrato_dados.md`](docs/contrato_dados.md).
 
 ## Organização
 
@@ -141,11 +148,17 @@ bvapp-gestao-pessoas/
 │   └── wsgi.py
 ├── functional_tests/
 │   ├── base.py
+│   ├── fixtures.py
 │   ├── __init__.py
 │   ├── test_rf02002_manter_cooperados.py
 │   ├── test_rf02003_atribuir_cargos.py
 │   ├── test_rf02015_manter_usinas.py
 │   └── test_rf02018_manter_cargos.py
+├── docs/
+│   ├── contrato_dados.md
+│   ├── contrato_interface.md
+│   └── resultados/
+│       └── red-funcional-inicial.txt
 ├── cooperados/
 │   ├── __init__.py
 │   ├── apps.py
@@ -170,7 +183,5 @@ bvapp-gestao-pessoas/
 └── README.md
 ```
 
-Esta entrega contém apenas a infraestrutura executável de testes, sem testes de
-requisito, modelos de negócio, views, endpoints ou interfaces. Para avaliar os
-cenários, basta consultar este README e as especificações em
-`functional_tests/`.
+Esta entrega contém infraestrutura, fixtures e testes funcionais em RED, sem
+modelos de negócio, views, endpoints ou interfaces.

@@ -14,346 +14,454 @@ Atores:
 Responsável pela elaboração: Andrew Sander Felix de Aragão Pinheiro
 '''
 
-# 🟢 [FP] - FLUXO PRINCIPAL
-# ---------------------------------------------------------------
-
-# O Administrador do sistema acessa a página "Cooperados".
-
-# O sistema exibe a listagem de cooperados, o campo de pesquisa e as opções:
-# - Botão "Pesquisar"
-# - Botão "Cadastrar cooperado"
-
-# O ator seleciona "Cadastrar cooperado".
-
-# O sistema exibe a página "Cadastrar cooperado" contendo os campos:
-# - Nome
-# - Data de nascimento
-# - Nacionalidade
-# - Estado civil
-# - CPF
-# - RG (opcional)
-# - Órgão expedidor (opcional)
-# - Profissão
-# - Logradouro
-# - Número
-# - Complemento (opcional)
-# - Bairro
-# - Município
-# - Estado
-# - CEP
-# - Cota
-# - Telefone
-# - Email
-# - Data de ingresso
-# - Status, com as opções "Ativo" e "Inativo"
-# - Opções
-# -- Botão "Salvar"
-# -- Botão "Cancelar"
-
-# O ator informa:
-# - Nome: "Ana Martins"
-# - Data de nascimento: "15/04/1990"
-# - Nacionalidade: "brasileira"
-# - Estado civil: "solteira"
-# - CPF: "529.982.247-25"
-# - RG: "1234567"
-# - Órgão expedidor: "SSP/PB"
-# - Profissão: "engenheira"
-# - Logradouro: "Rua das Flores"
-# - Número: "100"
-# - Complemento: "Apartamento 201"
-# - Bairro: "Centro"
-# - Município: "João Pessoa"
-# - Estado: "PB"
-# - CEP: "58000-000"
-# - Cota: "10"
-# - Telefone: "(83) 99999-0001"
-# - Email: "ana.martins@example.com"
-# - Data de ingresso: "10/03/2024"
-# - Status: "Ativo"
-
-# O ator seleciona "Salvar". [A6][E1][E2][E3][E4][E5]
-
-# O sistema valida os dados informados. [RN1][RN2][RN3][RN5]
-
-# O sistema cadastra o cooperado e exibe a mensagem
-# "Cooperado cadastrado com sucesso".
-
-# O sistema retorna à página "Cooperados".
-
-# O ator verifica "Ana Martins", o CPF "529.982.247-25" e o status "Ativo"
-# na listagem. [A1][A2][A3][A4][A5][A7][A8]
-
-
-# 🟠 [A1] - BUSCAR COOPERADO
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Ana Martins" está cadastrada.
-
-# O Administrador do sistema, o Financeiro ou o Técnico acessa a página
-# "Cooperados", conforme as permissões de consulta de seu perfil.
-
-# O ator informa "Ana Martins" no campo de pesquisa e seleciona "Pesquisar".
-
-# O sistema apresenta o cadastro de "Ana Martins" entre os resultados.
-
-# O ator substitui o termo pelo CPF "529.982.247-25" e seleciona "Pesquisar".
-
-# O sistema apresenta o mesmo cadastro entre os resultados.
-
-
-# 🟠 [A2] - CONSULTAR DETALHES DO COOPERADO
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Ana Martins" está cadastrada.
-
-# O ator executa [A1].
-
-# O ator seleciona "Detalhes" no resultado de "Ana Martins".
-
-# O sistema exibe a página "Detalhes do cooperado" com todos os dados
-# cadastrados, inclusive RG, órgão expedidor e status "Ativo".
-
-
-# 🟠 [A3] - EDITAR COOPERADO
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Ana Martins" está cadastrada com os dados do fluxo
-# principal.
-
-# O Administrador do sistema executa [A1].
-
-# O ator seleciona "Editar" no resultado de "Ana Martins".
-
-# O sistema exibe a página "Editar cooperado" com os dados atuais e os botões
-# "Salvar" e "Cancelar".
-
-# O ator altera a profissão para "engenheira de operações", o telefone para
-# "(83) 99999-0002" e o email para "ana.atualizada@example.com".
-
-# O ator mantém o CPF "529.982.247-25" do próprio cadastro.
-
-# O ator seleciona "Salvar". [A6][E1][E2][E3][E4][E5]
-
-# O sistema valida e atualiza os dados. [RN1][RN2][RN3]
-
-# O sistema exibe a mensagem "Cooperado atualizado com sucesso".
-
-# O ator executa [A2] e verifica os valores atualizados e a preservação dos
-# demais dados.
-
-
-# 🟠 [A4] - EXCLUIR LOGICAMENTE O COOPERADO
-# ---------------------------------------------------------------
-
-# Como pré-condição, o cooperado "Carlos Souza", CPF "111.444.777-35", está
-# cadastrado e aparece nas consultas usuais.
-
-# O Administrador do sistema pesquisa "Carlos Souza" e seleciona "Excluir".
-
-# O sistema solicita a confirmação da exclusão.
-
-# O ator seleciona "Confirmar exclusão".
-
-# O sistema realiza a exclusão lógica e exibe a mensagem
-# "Cooperado excluído com sucesso". [RN4]
-
-# O ator pesquisa novamente por "Carlos Souza".
-
-# O sistema informa "Nenhum cooperado encontrado", e o ator verifica que o
-# registro não aparece na listagem usual. A preservação física do registro será
-# verificada pelos testes unitários do armazenamento ou serviço. [RN4]
-
-
-# 🟠 [A5] - INATIVAR E REATIVAR O COOPERADO
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Ana Martins" está cadastrada com status "Ativo".
-
-# O Administrador do sistema executa [A1] e seleciona "Inativar".
-
-# O sistema solicita confirmação, e o ator seleciona "Confirmar".
-
-# O sistema altera o status para "Inativo" e exibe a mensagem
-# "Status do cooperado atualizado com sucesso". [RN5]
-
-# O ator consulta os detalhes e verifica o status "Inativo".
-
-# O ator retorna à listagem, pesquisa "Ana Martins" e seleciona "Ativar".
-
-# O sistema solicita confirmação, e o ator seleciona "Confirmar".
-
-# O sistema altera o status para "Ativo". [RN5]
-
-# O ator consulta os detalhes e verifica o status "Ativo".
-
-
-# 🟠 [A6] - CANCELAR UMA OPERAÇÃO
-# ---------------------------------------------------------------
-
-# O Administrador do sistema abre a página de cadastro ou edição de cooperado.
-
-# O ator altera um ou mais campos e seleciona "Cancelar" antes de salvar.
-
-# O sistema retorna à página "Cooperados" sem cadastrar um novo registro nem
-# persistir as alterações feitas no formulário.
-
-
-# 🟠 [A7] - CADASTRAR SEM OS CAMPOS OPCIONAIS
-# ---------------------------------------------------------------
-
-# O Administrador do sistema abre a página "Cadastrar cooperado".
-
-# O ator preenche todos os campos obrigatórios com dados válidos e distintos
-# dos cadastros existentes, deixa complemento, RG e órgão expedidor vazios e
-# seleciona "Salvar".
-
-# O sistema valida os dados e cadastra o cooperado. [RN1][RN2][RN3]
-
-# O ator consulta os detalhes e verifica que complemento, RG e órgão expedidor
-# não foram informados.
-
-
-# 🟠 [A8] - PESQUISAR SEM CORRESPONDÊNCIA
-# ---------------------------------------------------------------
-
-# O ator acessa a página "Cooperados", informa "Pessoa Inexistente" no campo
-# de pesquisa e seleciona "Pesquisar".
-
-# O sistema apresenta a mensagem "Nenhum cooperado encontrado" e não exibe
-# registros na lista de resultados.
-
-
-# 🔴 [E1] - CAMPO OBRIGATÓRIO NÃO PREENCHIDO
-# ---------------------------------------------------------------
-
-# Em tentativas independentes de cadastro e, quando o campo for editável, de
-# edição, o Administrador do sistema omite individualmente cada um dos campos:
-# - Nome
-# - Data de nascimento
-# - Nacionalidade
-# - Estado civil
-# - CPF
-# - Profissão
-# - Logradouro
-# - Número
-# - Bairro
-# - Município
-# - Estado
-# - CEP
-# - Cota
-# - Telefone
-# - Email
-# - Data de ingresso
-# - Status
-
-# Em cada tentativa, o ator seleciona "Salvar".
-
-# O sistema identifica o campo omitido, informa que ele é obrigatório, não
-# conclui a operação e preserva os dados existentes. [RN1]
-
-
-# 🔴 [E2] - CPF DUPLICADO
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Bruno Lima" está cadastrado com o CPF
-# "987.654.321-00".
-
-# No cadastro ou na edição de outro cooperado, o Administrador do sistema
-# informa o CPF "987.654.321-00" e seleciona "Salvar".
-
-# O sistema informa "CPF já cadastrado", não conclui a operação e preserva os
-# cadastros existentes. [RN2]
-
-# Ao editar "Bruno Lima" mantendo o próprio CPF "987.654.321-00", o sistema
-# não considera o registro como duplicado e permite salvar os demais dados
-# válidos. [RN2]
-
-
-# 🔴 [E3] - EMAIL DUPLICADO
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Bruno Lima" está cadastrado com o email
-# "bruno.lima@example.com".
-
-# No cadastro ou na edição de outro cooperado, o Administrador do sistema
-# informa "bruno.lima@example.com" e seleciona "Salvar".
-
-# O sistema informa "Email já cadastrado", não conclui a operação e preserva
-# os cadastros existentes. [RN2]
-
-# Ao editar "Bruno Lima" mantendo o próprio email
-# "bruno.lima@example.com", o sistema não considera o registro como duplicado
-# e permite salvar os demais dados válidos. [RN2]
-
-
-# 🔴 [E4] - DATA DE NASCIMENTO FUTURA
-# ---------------------------------------------------------------
-
-# No cadastro ou na edição, o Administrador do sistema informa "15/04/2090"
-# no campo "Data de nascimento" e seleciona "Salvar".
-
-# O sistema informa "Data de nascimento não pode ser futura", não conclui a
-# operação e preserva os dados existentes. [RN3]
-
-
-# 🔴 [E5] - CEP INVÁLIDO
-# ---------------------------------------------------------------
-
-# Em tentativas independentes de cadastro e edição, o Administrador do sistema
-# informa "5800-00", que não possui o formato esperado, e "99999-999", que não
-# pertence ao catálogo local de CEPs de referência.
-
-# Em cada tentativa, o ator seleciona "Salvar".
-
-# O sistema informa "CEP inválido", não conclui a operação e preserva os dados
-# existentes. [RN3]
+from selenium.webdriver.common.by import By
+
+from functional_tests.base import FunctionalTestCase
+from functional_tests.fixtures import (
+    ATRIBUICAO_ANALISTA_ATIVA,
+    CARGO_ANALISTA,
+    COOPERADO_ANA,
+    COOPERADO_BRUNO,
+    COOPERADO_CARLOS,
+    copia,
+    preparar_dados,
+)
+
+
+DADOS_ANA = {
+    "nome": "Ana Martins",
+    "data_nascimento": "1990-04-15",
+    "nacionalidade": "brasileira",
+    "estado_civil": "solteira",
+    "cpf": "529.982.247-25",
+    "rg": "1234567",
+    "orgao_expedidor": "SSP/PB",
+    "profissao": "engenheira",
+    "logradouro": "Rua das Flores",
+    "numero": "100",
+    "complemento": "Apartamento 201",
+    "bairro": "Centro",
+    "municipio": "João Pessoa",
+    "estado": "PB",
+    "cep": "58000-000",
+    "cota": "10",
+    "telefone": "(83) 99999-0001",
+    "email": "ana.martins@example.com",
+    "data_ingresso": "2024-03-10",
+    "status": "ativo",
+}
+
+CAMPOS_OBRIGATORIOS = {
+    "nome": "Nome",
+    "data_nascimento": "Data de nascimento",
+    "nacionalidade": "Nacionalidade",
+    "estado_civil": "Estado civil",
+    "cpf": "CPF",
+    "profissao": "Profissão",
+    "logradouro": "Logradouro",
+    "numero": "Número",
+    "bairro": "Bairro",
+    "municipio": "Município",
+    "estado": "Estado",
+    "cep": "CEP",
+    "cota": "Cota",
+    "telefone": "Telefone",
+    "email": "Email",
+    "data_ingresso": "Data de ingresso",
+    "status": "Status",
+}
+
+
+class ManterCooperadosTest(FunctionalTestCase):
+    def preparar(self, cooperados=(), cargos=(), atribuicoes=()):
+        preparar_dados(
+            self.json_data_dir,
+            cooperados=list(cooperados),
+            cargos=list(cargos),
+            atribuicoes=list(atribuicoes),
+        )
+
+    def abrir_lista(self, perfil="administrador"):
+        self.selecionar_perfil(perfil)
+        self.abrir_pagina("/cooperados/", "Cooperados")
+
+    # 🟢 [FP] - FLUXO PRINCIPAL
+    # -----------------------------------------------------------
+
+    def test_cadastrar_cooperado_com_todos_os_campos(self):
+        # O Administrador acessa a listagem de cooperados sem dados prévios.
+        self.preparar()
+        self.abrir_lista()
+
+        # O sistema oferece pesquisa e a opção de cadastro.
+        self.browser.find_element(By.NAME, "pesquisa")
+        self.clicar("cadastrar-cooperado")
+
+        # O sistema apresenta o formulário completo.
+        self.assertEqual(
+            self.browser.find_element(By.TAG_NAME, "h1").text,
+            "Cadastrar cooperado",
+        )
+        for campo in (*DADOS_ANA, "salvar", "cancelar"):
+            seletor = By.NAME if campo in DADOS_ANA else By.ID
+            self.browser.find_element(seletor, campo)
+
+        # O ator informa todos os dados e salva. [RN1][RN2][RN3][RN5]
+        self.preencher_campos(DADOS_ANA)
+        self.clicar("salvar")
+
+        # O sistema confirma e apresenta Ana ativa na listagem. [DR]
+        self.assert_mensagem("Cooperado cadastrado com sucesso")
+        linha = self.registro(1)
+        self.assertIn("Ana Martins", linha.text)
+        self.assertIn("529.982.247-25", linha.text)
+        self.assertIn("Ativo", linha.text)
+
+    # 🟠 [A1] - BUSCAR COOPERADO
+    # -----------------------------------------------------------
+
+    def test_buscar_cooperado_por_nome_e_cpf_nos_perfis_de_consulta(self):
+        # Cada perfil inicia com Ana preparada diretamente no JSON temporário.
+        for perfil in ("administrador", "financeiro", "tecnico"):
+            with self.subTest(perfil=perfil):
+                self.preparar(cooperados=[COOPERADO_ANA])
+                self.abrir_lista(perfil)
+
+                # O ator pesquisa pelo nome e encontra Ana.
+                self.pesquisar("Ana Martins")
+                self.assertIn("Ana Martins", self.registro(1).text)
+
+                # O ator pesquisa pelo CPF e encontra o mesmo cadastro.
+                self.pesquisar("529.982.247-25")
+                self.assertIn("Ana Martins", self.registro(1).text)
+
+    # 🟠 [A2] - CONSULTAR DETALHES DO COOPERADO
+    # -----------------------------------------------------------
+
+    def test_consultar_detalhes_do_cooperado(self):
+        # Ana existe antes da execução independente.
+        self.preparar(cooperados=[COOPERADO_ANA])
+        self.abrir_lista("financeiro")
+        self.pesquisar("Ana Martins")
+
+        # O ator abre os detalhes.
+        self.clicar_acao("detalhes", 1)
+
+        # O sistema apresenta todos os dados observáveis.
+        self.assertEqual(
+            self.browser.find_element(By.TAG_NAME, "h1").text,
+            "Detalhes do cooperado",
+        )
+        for texto in (
+            "Ana Martins",
+            "1234567",
+            "SSP/PB",
+            "Rua das Flores",
+            "Apartamento 201",
+            "Ativo",
+        ):
+            self.assert_texto_presente(texto)
+
+    # 🟠 [A3] - EDITAR COOPERADO
+    # -----------------------------------------------------------
+
+    def test_editar_cooperado_e_preservar_os_demais_campos(self):
+        # Ana é preparada com os dados originais.
+        self.preparar(cooperados=[COOPERADO_ANA])
+        self.abrir_lista()
+        self.pesquisar("Ana Martins")
+        self.clicar_acao("editar", 1)
+
+        # O ator altera três campos e mantém o próprio CPF.
+        self.preencher_campos(
+            {
+                "profissao": "engenheira de operações",
+                "telefone": "(83) 99999-0002",
+                "email": "ana.atualizada@example.com",
+                "cpf": "529.982.247-25",
+            }
+        )
+        self.clicar("salvar")
+
+        # O sistema atualiza sem conflito consigo mesmo. [RN2]
+        self.assert_mensagem("Cooperado atualizado com sucesso")
+        self.abrir_pagina("/cooperados/1/", "Detalhes do cooperado")
+        for texto in (
+            "engenheira de operações",
+            "(83) 99999-0002",
+            "ana.atualizada@example.com",
+            "529.982.247-25",
+            "Rua das Flores",
+            "1234567",
+        ):
+            self.assert_texto_presente(texto)
+
+    # 🟠 [A4] - EXCLUIR LOGICAMENTE O COOPERADO
+    # -----------------------------------------------------------
+
+    def test_excluir_logicamente_e_ocultar_das_consultas_usuais(self):
+        # Carlos está visível antes da exclusão.
+        self.preparar(cooperados=[COOPERADO_CARLOS])
+        self.abrir_lista()
+        self.pesquisar("Carlos Souza")
+        self.assertIn("Carlos Souza", self.registro(3).text)
+
+        # O Administrador solicita e confirma a exclusão lógica. [RN4]
+        self.clicar_acao("excluir", 3)
+        self.assertEqual(
+            self.browser.find_element(By.TAG_NAME, "h1").text,
+            "Excluir cooperado",
+        )
+        self.clicar("confirmar")
+        self.assert_mensagem("Cooperado excluído com sucesso")
+
+        # O registro deixa de aparecer na pesquisa usual.
+        self.pesquisar("Carlos Souza")
+        self.assert_mensagem("Nenhum cooperado encontrado")
+        self.assert_texto_ausente("Carlos Souza")
+
+    # 🟠 [A5] - INATIVAR E REATIVAR O COOPERADO
+    # -----------------------------------------------------------
+
+    def test_inativar_e_reativar_preservando_vinculo_existente(self):
+        # Ana está ativa e possui o vínculo V1 com Analista.
+        self.preparar(
+            cooperados=[COOPERADO_ANA],
+            cargos=[CARGO_ANALISTA],
+            atribuicoes=[ATRIBUICAO_ANALISTA_ATIVA],
+        )
+        self.abrir_lista()
+
+        # O Administrador inativa Ana.
+        self.clicar_acao("inativar", 1)
+        self.clicar("confirmar")
+        self.assert_mensagem("Status do cooperado atualizado com sucesso")
+
+        # O status muda, mas o vínculo V1 permanece ativo.
+        self.abrir_pagina("/cooperados/1/", "Detalhes do cooperado")
+        self.assert_texto_presente("Inativo")
+        self.assert_texto_presente("V1")
+        self.assert_texto_presente("Analista")
+
+        # O Administrador reativa Ana e o vínculo continua preservado.
+        self.abrir_pagina("/cooperados/", "Cooperados")
+        self.clicar_acao("ativar", 1)
+        self.clicar("confirmar")
+        self.abrir_pagina("/cooperados/1/", "Detalhes do cooperado")
+        self.assert_texto_presente("Ativo")
+        self.assert_texto_presente("V1")
+
+    # 🟠 [A6] - CANCELAR UMA OPERAÇÃO
+    # -----------------------------------------------------------
+
+    def test_cancelar_cadastro_e_edicao_sem_persistir(self):
+        for operacao in ("cadastro", "edicao"):
+            with self.subTest(operacao=operacao):
+                self.preparar(
+                    cooperados=[] if operacao == "cadastro" else [COOPERADO_ANA]
+                )
+                self.selecionar_perfil("administrador")
+                rota = "/cooperados/novo/" if operacao == "cadastro" else "/cooperados/1/editar/"
+                titulo = "Cadastrar cooperado" if operacao == "cadastro" else "Editar cooperado"
+                self.abrir_pagina(rota, titulo)
+
+                # O ator altera o formulário e cancela.
+                campo = "nome" if operacao == "cadastro" else "profissao"
+                valor = "Cadastro cancelado" if operacao == "cadastro" else "profissão cancelada"
+                self.preencher_campos({campo: valor})
+                self.clicar("cancelar")
+
+                # A listagem reaparece sem a alteração.
+                self.assertEqual(
+                    self.browser.find_element(By.TAG_NAME, "h1").text,
+                    "Cooperados",
+                )
+                self.assert_texto_ausente(valor)
+
+    # 🟠 [A7] - CADASTRAR SEM OS CAMPOS OPCIONAIS
+    # -----------------------------------------------------------
+
+    def test_cadastrar_cooperado_sem_campos_opcionais(self):
+        self.preparar()
+        self.selecionar_perfil("administrador")
+        self.abrir_pagina("/cooperados/novo/", "Cadastrar cooperado")
+
+        # O ator informa somente os campos obrigatórios.
+        dados = {
+            **DADOS_ANA,
+            "nome": "Beatriz Alves",
+            "cpf": "123.456.789-09",
+            "email": "beatriz.alves@example.com",
+            "rg": "",
+            "orgao_expedidor": "",
+            "complemento": "",
+        }
+        self.preencher_campos(dados)
+        self.clicar("salvar")
+
+        # O cadastro é aceito e os opcionais permanecem vazios. [RN1]
+        self.assert_mensagem("Cooperado cadastrado com sucesso")
+        self.abrir_pagina("/cooperados/1/", "Detalhes do cooperado")
+        self.assert_texto_presente("Beatriz Alves")
+        self.assert_texto_ausente("Apartamento 201")
+        self.assert_texto_ausente("SSP/PB")
+
+    # 🟠 [A8] - PESQUISAR SEM CORRESPONDÊNCIA
+    # -----------------------------------------------------------
+
+    def test_pesquisar_cooperado_sem_correspondencia(self):
+        self.preparar(cooperados=[COOPERADO_ANA])
+        self.abrir_lista("tecnico")
+
+        # O ator pesquisa uma pessoa inexistente.
+        self.pesquisar("Pessoa Inexistente")
+
+        # O sistema apresenta resultado vazio observável.
+        self.assert_mensagem("Nenhum cooperado encontrado")
+        self.assertEqual(
+            self.browser.find_elements(By.CSS_SELECTOR, '[data-testid="registro"]'),
+            [],
+        )
+
+    # 🔴 [E1] - CAMPO OBRIGATÓRIO NÃO PREENCHIDO
+    # -----------------------------------------------------------
+
+    def test_rejeitar_cada_campo_obrigatorio_ausente(self):
+        for operacao in ("cadastro", "edicao"):
+            for campo, rotulo in CAMPOS_OBRIGATORIOS.items():
+                with self.subTest(operacao=operacao, campo=campo):
+                    # Cada variação restaura sua própria pré-condição.
+                    cooperados = [] if operacao == "cadastro" else [COOPERADO_ANA]
+                    self.preparar(cooperados=cooperados)
+                    self.selecionar_perfil("administrador")
+                    rota = "/cooperados/novo/" if operacao == "cadastro" else "/cooperados/1/editar/"
+                    titulo = "Cadastrar cooperado" if operacao == "cadastro" else "Editar cooperado"
+                    self.abrir_pagina(rota, titulo)
+
+                    # O ator omite exatamente um campo e salva. [RN1]
+                    dados = dict(DADOS_ANA)
+                    dados[campo] = ""
+                    self.preencher_campos(dados)
+                    self.clicar("salvar")
+
+                    # A mensagem identifica o campo sem concluir a operação.
+                    mensagem = self.browser.find_element(
+                        By.CSS_SELECTOR, '[data-testid="mensagem"]'
+                    ).text
+                    self.assertIn(rotulo, mensagem)
+                    self.assertIn("obrigat", mensagem.lower())
+
+    # 🔴 [E2] - CPF DUPLICADO
+    # -----------------------------------------------------------
+
+    def test_rejeitar_cpf_duplicado_e_aceitar_o_proprio_cpf(self):
+        for operacao in ("cadastro", "edicao"):
+            with self.subTest(operacao=operacao):
+                self.preparar(cooperados=[COOPERADO_BRUNO, COOPERADO_CARLOS])
+                self.selecionar_perfil("administrador")
+                rota = "/cooperados/novo/" if operacao == "cadastro" else "/cooperados/3/editar/"
+                titulo = "Cadastrar cooperado" if operacao == "cadastro" else "Editar cooperado"
+                self.abrir_pagina(rota, titulo)
+                dados = dict(DADOS_ANA) if operacao == "cadastro" else {}
+                dados["cpf"] = "987.654.321-00"
+                self.preencher_campos(dados)
+                self.clicar("salvar")
+                self.assert_mensagem("CPF já cadastrado")
+
+        # Editar Bruno mantendo seu próprio CPF não é duplicidade. [RN2]
+        self.preparar(cooperados=[COOPERADO_BRUNO])
+        self.selecionar_perfil("administrador")
+        self.abrir_pagina("/cooperados/2/editar/", "Editar cooperado")
+        self.preencher_campos(
+            {"cpf": "987.654.321-00", "profissao": "analista sênior"}
+        )
+        self.clicar("salvar")
+        self.assert_mensagem("Cooperado atualizado com sucesso")
+
+    # 🔴 [E3] - EMAIL DUPLICADO
+    # -----------------------------------------------------------
+
+    def test_rejeitar_email_duplicado_e_aceitar_o_proprio_email(self):
+        for operacao in ("cadastro", "edicao"):
+            with self.subTest(operacao=operacao):
+                self.preparar(cooperados=[COOPERADO_BRUNO, COOPERADO_CARLOS])
+                self.selecionar_perfil("administrador")
+                rota = "/cooperados/novo/" if operacao == "cadastro" else "/cooperados/3/editar/"
+                titulo = "Cadastrar cooperado" if operacao == "cadastro" else "Editar cooperado"
+                self.abrir_pagina(rota, titulo)
+                dados = dict(DADOS_ANA) if operacao == "cadastro" else {}
+                dados["email"] = "bruno.lima@example.com"
+                self.preencher_campos(dados)
+                self.clicar("salvar")
+                self.assert_mensagem("Email já cadastrado")
+
+        # Editar Bruno mantendo seu próprio email é permitido. [RN2]
+        self.preparar(cooperados=[COOPERADO_BRUNO])
+        self.selecionar_perfil("administrador")
+        self.abrir_pagina("/cooperados/2/editar/", "Editar cooperado")
+        self.preencher_campos(
+            {"email": "bruno.lima@example.com", "telefone": "(83) 98888-0000"}
+        )
+        self.clicar("salvar")
+        self.assert_mensagem("Cooperado atualizado com sucesso")
+
+    # 🔴 [E4] - DATA DE NASCIMENTO FUTURA
+    # -----------------------------------------------------------
+
+    def test_rejeitar_data_de_nascimento_futura(self):
+        for operacao in ("cadastro", "edicao"):
+            with self.subTest(operacao=operacao):
+                self.preparar(cooperados=[] if operacao == "cadastro" else [COOPERADO_ANA])
+                self.selecionar_perfil("administrador")
+                rota = "/cooperados/novo/" if operacao == "cadastro" else "/cooperados/1/editar/"
+                titulo = "Cadastrar cooperado" if operacao == "cadastro" else "Editar cooperado"
+                self.abrir_pagina(rota, titulo)
+                dados = dict(DADOS_ANA) if operacao == "cadastro" else {}
+                dados["data_nascimento"] = "2090-04-15"
+                self.preencher_campos(dados)
+                self.clicar("salvar")
+                self.assert_mensagem("Data de nascimento não pode ser futura")
+
+    # 🔴 [E5] - CEP INVÁLIDO
+    # -----------------------------------------------------------
+
+    def test_rejeitar_cep_com_formato_invalido_ou_ausente_do_catalogo(self):
+        for operacao in ("cadastro", "edicao"):
+            for cep in ("5800-00", "99999-999"):
+                with self.subTest(operacao=operacao, cep=cep):
+                    self.preparar(cooperados=[] if operacao == "cadastro" else [COOPERADO_ANA])
+                    self.selecionar_perfil("administrador")
+                    rota = "/cooperados/novo/" if operacao == "cadastro" else "/cooperados/1/editar/"
+                    titulo = "Cadastrar cooperado" if operacao == "cadastro" else "Editar cooperado"
+                    self.abrir_pagina(rota, titulo)
+                    dados = dict(DADOS_ANA) if operacao == "cadastro" else {}
+                    dados["cep"] = cep
+                    self.preencher_campos(dados)
+                    self.clicar("salvar")
+                    self.assert_mensagem("CEP inválido")
 
 
 # 🟣 [RN1] - CAMPOS OBRIGATÓRIOS E OPCIONAIS
-# ---------------------------------------------------------------
-
-# Nome, data de nascimento, nacionalidade, estado civil, CPF, profissão,
-# logradouro, número, bairro, município, estado, CEP, cota, telefone, email,
-# data de ingresso e status são obrigatórios. Complemento, RG e órgão expedidor
-# são opcionais.
-
+# -----------------------------------------------------------
+# Os campos obrigatórios e opcionais seguem o RF02002.
 
 # 🟣 [RN2] - UNICIDADE DE CPF E EMAIL
-# ---------------------------------------------------------------
+# -----------------------------------------------------------
+# CPF e email são únicos, desconsiderando o próprio registro na edição.
 
-# CPF e email não podem estar associados a mais de um cooperado. Na edição, o
-# próprio registro é desconsiderado na verificação de duplicidade.
-
-
-# 🟣 [RN3] - VALIDAÇÃO DE DATA E CEP
-# ---------------------------------------------------------------
-
-# A data de nascimento não pode ser futura. O CEP deve seguir o formato
-# "NNNNN-NNN" e pertencer ao catálogo local de CEPs de referência da aplicação
-# didática; "58000-000" é um CEP válido desse catálogo.
-
+# 🟣 [RN3] - DATA DE NASCIMENTO E CEP
+# -----------------------------------------------------------
+# A data de nascimento não é futura e o CEP pertence ao catálogo local.
 
 # 🟣 [RN4] - EXCLUSÃO LÓGICA
-# ---------------------------------------------------------------
+# -----------------------------------------------------------
+# A exclusão lógica é distinta da inativação.
 
-# A exclusão retira o cooperado das consultas usuais sem apagar fisicamente o
-# registro.
-
-
-# 🟣 [RN5] - STATUS DO COOPERADO
-# ---------------------------------------------------------------
-
-# O status do cooperado pode ser "Ativo" ou "Inativo" e pode ser alterado pelo
-# Administrador do sistema.
-
+# 🟣 [RN5] - PRESERVAÇÃO DE VÍNCULOS
+# -----------------------------------------------------------
+# O status pode ser ativo ou inativo sem encerrar vínculos existentes.
 
 # 🔵 [DR] - DADOS E RESULTADOS ESPERADOS
-# ---------------------------------------------------------------
-
-# Entrada principal: dados válidos de "Ana Martins", CPF "529.982.247-25" e
-# email "ana.martins@example.com".
-# Saída principal: cooperado persistido, disponível para consulta e com status
-# "Ativo".
-# Saídas de validação: operações inválidas são rejeitadas sem modificar os
-# registros existentes.
+# -----------------------------------------------------------
+# Dados válidos são persistidos e observáveis; operações inválidas preservam
+# os registros preparados para cada teste independente.

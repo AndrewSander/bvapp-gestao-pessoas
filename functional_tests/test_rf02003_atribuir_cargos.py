@@ -1,7 +1,7 @@
 '''
 UC002 - Atribuir cargos a cooperados
 
-Objetivo: Permitir a atribuição, a consulta e a substituição de cargos de cooperados.
+Objetivo: Permitir a atribuição e a substituição de cargos corporativos de cooperados.
 
 Requisitos:
 - RF02003
@@ -13,176 +13,310 @@ Atores:
 Responsável pela elaboração: Andrew Sander Felix de Aragão Pinheiro
 '''
 
-# 🟢 [FP] - FLUXO PRINCIPAL
-# ---------------------------------------------------------------
-
-# Como pré-condições, a cooperada "Ana Martins" está cadastrada, não possui
-# cargo ativo e o cargo corporativo "Analista" existe.
-
-# O Administrador do sistema ou o Gestor acessa diretamente a página
-# "Atribuição de cargos".
-
-# O ator informa "Ana Martins" no campo de pesquisa e seleciona "Pesquisar".
-
-# O sistema apresenta "Ana Martins" na listagem.
-
-# O ator seleciona "Atribuir cargo" no registro da cooperada.
-
-# O sistema exibe a página "Atribuir cargo" contendo:
-# - Cooperado: "Ana Martins"
-# - Campo de seleção pesquisável "Cargo corporativo"
-# - Opções
-# -- Botão "Confirmar atribuição"
-# -- Botão "Cancelar"
-
-# O ator pesquisa e seleciona o cargo "Analista". [E2]
-
-# O ator seleciona "Confirmar atribuição". [A4][E1]
-
-# O sistema valida a atribuição. [RN1][RN3]
-
-# O sistema cria o vínculo ativo e exibe a mensagem
-# "Cargo atribuído com sucesso".
-
-# O ator seleciona "Cargos atribuídos" no registro de "Ana Martins".
-
-# O sistema apresenta "Analista" com o status "Ativo". [A1][A2][A3]
-
-
-# 🟠 [A1] - CONSULTAR OS CARGOS ATRIBUÍDOS
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Ana Martins" está cadastrada e seus vínculos foram
-# preparados previamente no estado esperado pela execução independente deste
-# fluxo.
-
-# O Administrador do sistema ou o Gestor acessa a página
-# "Atribuição de cargos", pesquisa "Ana Martins" e seleciona
-# "Cargos atribuídos".
-
-# O sistema exibe a página "Cargos de Ana Martins" com os cargos atribuídos,
-# seus status e as datas de atribuição e desatribuição disponíveis.
-
-# O ator verifica que os vínculos, seus status e suas datas correspondem
-# exatamente ao estado preparado para esta execução. [RN4]
-
-
-# 🟠 [A2] - SUBSTITUIR O CARGO ATIVO
-# ---------------------------------------------------------------
-
-# Como pré-condições, "Ana Martins" possui vínculo ativo com "Analista" e o
-# cargo corporativo "Supervisor" existe.
-
-# O ator executa [A1].
-
-# O ator seleciona "Substituir" no vínculo ativo com "Analista".
-
-# O sistema exibe a página "Substituir cargo" com o campo de seleção
-# pesquisável "Novo cargo" e os botões "Confirmar substituição" e "Cancelar".
-
-# O ator pesquisa e seleciona "Supervisor". [E2]
-
-# O ator seleciona "Confirmar substituição". [A4][E1]
-
-# O sistema desativa o vínculo com "Analista", registra a data de
-# desatribuição e cria o vínculo ativo com "Supervisor". [RN2][RN3]
-
-# O sistema exibe a mensagem "Cargo substituído com sucesso".
-
-# O ator consulta os cargos atribuídos e verifica:
-# - "Supervisor" com o status "Ativo"
-# - "Analista" com o status "Inativo"
-# - Data de desatribuição registrada no vínculo com "Analista"
-# - Um único vínculo ativo com "Supervisor", sem duplicação
-
-
-# 🟠 [A3] - VERIFICAR O VÍNCULO ANTERIOR
-# ---------------------------------------------------------------
-
-# Como pré-condição independente, os dados de "Ana Martins" foram preparados
-# diretamente com o vínculo "Analista" inativo, data de desatribuição
-# "11/08/2025", e o vínculo "Supervisor" ativo.
-
-# O ator executa [A1].
-
-# O ator seleciona "Histórico de atribuições".
-
-# O sistema apresenta o vínculo com "Analista" como "Inativo", acompanhado da
-# data de desatribuição "11/08/2025", e o vínculo com "Supervisor" como
-# "Ativo". [RN2][RN4]
-
-
-# 🟠 [A4] - CANCELAR A ATRIBUIÇÃO OU SUBSTITUIÇÃO
-# ---------------------------------------------------------------
-
-# O ator abre a página "Atribuir cargo" ou "Substituir cargo" e seleciona um
-# cargo.
-
-# O ator seleciona "Cancelar" antes da confirmação.
-
-# O sistema retorna à consulta dos cargos sem criar, desativar ou alterar
-# vínculos.
-
-
-# 🔴 [E1] - CARGO JÁ ATIVO
-# ---------------------------------------------------------------
-
-# Como pré-condição, "Ana Martins" possui vínculo ativo com "Analista".
-
-# Em uma tentativa independente, o ator abre a atribuição, seleciona novamente
-# "Analista" e seleciona "Confirmar atribuição".
-
-# Em outra tentativa independente com a mesma pré-condição, o ator seleciona
-# "Substituir" no vínculo com "Analista", escolhe "Analista" como novo cargo e
-# seleciona "Confirmar substituição".
-
-# Em cada tentativa, o sistema informa
-# "Este cargo já está ativo para o cooperado", não cria outro vínculo, não
-# registra desatribuição e preserva o vínculo ativo existente. [RN3]
-
-
-# 🔴 [E2] - CARGO INEXISTENTE
-# ---------------------------------------------------------------
-
-# Na página de atribuição ou substituição, o ator informa
-# "Cargo Inexistente" no campo de seleção pesquisável.
-
-# O sistema informa "Nenhum cargo encontrado", não permite selecionar nem
-# confirmar o cargo e não altera os vínculos existentes. [RN1]
-
-
-# 🟣 [RN1] - EXISTÊNCIA DO CARGO CORPORATIVO
-# ---------------------------------------------------------------
-
-# Somente um cargo corporativo existente pode ser selecionado para atribuição
-# ou substituição.
-
-
-# 🟣 [RN2] - SUBSTITUIÇÃO DO VÍNCULO
-# ---------------------------------------------------------------
-
-# A substituição desativa o vínculo anterior, registra a data de
-# desatribuição e cria o novo vínculo ativo.
-
-
-# 🟣 [RN3] - IMPEDIMENTO DE ATRIBUIÇÃO REPETIDA
-# ---------------------------------------------------------------
-
-# Um cargo que já esteja ativo para o cooperado não pode ser atribuído
-# novamente ao mesmo cooperado.
-
-
-# 🟣 [RN4] - CONSULTA DOS CARGOS ATRIBUÍDOS
-# ---------------------------------------------------------------
-
-# A consulta apresenta os cargos atribuídos, a situação dos vínculos e as
-# datas de atribuição e desatribuição disponíveis.
-
-
-# 🔵 [DR] - DADOS E RESULTADOS ESPERADOS
-# ---------------------------------------------------------------
-
-# Entrada principal: cooperada "Ana Martins" e cargo existente "Analista".
-# Saída principal: vínculo com "Analista" criado e apresentado como "Ativo".
-# Saída da substituição: "Supervisor" ativo e vínculo anterior com "Analista"
-# inativo, com a data de desatribuição registrada.
+from selenium.webdriver.common.by import By
+
+from functional_tests.base import FunctionalTestCase
+from functional_tests.fixtures import (
+    ATRIBUICAO_ANALISTA_ATIVA,
+    ATRIBUICAO_ANALISTA_INATIVA,
+    ATRIBUICAO_SUPERVISOR_ATIVA,
+    CARGO_ANALISTA,
+    CARGO_SUPERVISOR,
+    COOPERADO_ANA,
+    preparar_dados,
+)
+
+
+class AtribuirCargosTest(FunctionalTestCase):
+    def preparar(self, *, atribuicoes=None):
+        preparar_dados(
+            self.json_data_dir,
+            cooperados=[COOPERADO_ANA],
+            cargos=[CARGO_ANALISTA, CARGO_SUPERVISOR],
+            atribuicoes=atribuicoes or [],
+        )
+
+    # 🟢 [FP] - FLUXO PRINCIPAL
+    # ---------------------------------------------------------------
+
+    def test_atribuir_cargo_existente_a_cooperado_sem_cargo_ativo(self):
+        # Ana Martins está cadastrada e não possui cargo ativo. Os cargos
+        # Analista e Supervisor existem. Cada perfil executa o fluxo com dados
+        # preparados novamente, sem depender da execução de outro teste.
+        for perfil in ("administrador", "gestor"):
+            with self.subTest(perfil=perfil):
+                self.preparar()
+                self.selecionar_perfil(perfil)
+
+                # O ator acessa a página "Atribuição de cargos" e pesquisa Ana.
+                self.abrir_pagina("/atribuicoes/", "Atribuição de cargos")
+                self.pesquisar("Ana Martins")
+                self.assert_texto_presente("Ana Martins")
+
+                # O ator seleciona "Atribuir cargo" e o sistema apresenta os
+                # cargos corporativos existentes.
+                self.clicar_acao("atribuir-cargo", 1)
+                self.assertEqual(
+                    self.browser.find_element(By.TAG_NAME, "h1").text,
+                    "Atribuir cargo",
+                )
+                self.assert_texto_presente("Analista")
+                self.assert_texto_presente("Supervisor")
+
+                # O ator escolhe Analista e confirma a atribuição. [E1][E2]
+                self.preencher_campos({"cargo": "1"})
+                self.clicar("confirmar")
+                self.assert_mensagem("Cargo atribuído com sucesso.")
+
+                # O ator consulta os cargos de Ana e verifica um único vínculo
+                # ativo com Analista. [A1]
+                self.abrir_pagina("/atribuicoes/1/", "Cargos de Ana Martins")
+                self.assertEqual(
+                    len(
+                        self.browser.find_elements(
+                            By.CSS_SELECTOR,
+                            '[data-testid="vinculo"][data-cargo-id="1"]'
+                            '[data-ativo="true"]',
+                        )
+                    ),
+                    1,
+                )
+
+    # 🟠 [A1] - CONSULTAR CARGOS ATRIBUÍDOS
+    # ---------------------------------------------------------------
+
+    def test_consultar_vinculos_conforme_estado_preparado(self):
+        # A pré-condição contém Analista inativo e Supervisor ativo para Ana.
+        self.preparar(
+            atribuicoes=[
+                ATRIBUICAO_ANALISTA_INATIVA,
+                ATRIBUICAO_SUPERVISOR_ATIVA,
+            ]
+        )
+        self.selecionar_perfil("administrador")
+
+        # O ator consulta os cargos atribuídos à cooperada.
+        self.abrir_pagina("/atribuicoes/1/", "Cargos de Ana Martins")
+
+        # O sistema apresenta os vínculos exatamente conforme a preparação.
+        self.assertEqual(
+            len(
+                self.browser.find_elements(
+                    By.CSS_SELECTOR,
+                    '[data-testid="vinculo"][data-cargo-id="1"]'
+                    '[data-ativo="false"]',
+                )
+            ),
+            1,
+        )
+        self.assertEqual(
+            len(
+                self.browser.find_elements(
+                    By.CSS_SELECTOR,
+                    '[data-testid="vinculo"][data-cargo-id="2"]'
+                    '[data-ativo="true"]',
+                )
+            ),
+            1,
+        )
+
+    # 🟠 [A2] - SUBSTITUIR CARGO ATIVO
+    # ---------------------------------------------------------------
+
+    def test_substituir_cargo_e_desativar_vinculo_anterior(self):
+        # Ana possui somente Analista ativo antes de cada execução.
+        for perfil in ("administrador", "gestor"):
+            with self.subTest(perfil=perfil):
+                self.preparar(atribuicoes=[ATRIBUICAO_ANALISTA_ATIVA])
+                self.selecionar_perfil(perfil)
+
+                # O ator acessa a substituição, seleciona Supervisor e confirma.
+                self.abrir_pagina(
+                    "/atribuicoes/1/substituir/", "Substituir cargo"
+                )
+                self.preencher_campos({"cargo": "2"})
+                self.clicar("confirmar")
+                self.assert_mensagem("Cargo substituído com sucesso.")
+
+                # O sistema mantém um único vínculo ativo, agora com Supervisor.
+                self.abrir_pagina("/atribuicoes/1/", "Cargos de Ana Martins")
+                ativos = self.browser.find_elements(
+                    By.CSS_SELECTOR,
+                    '[data-testid="vinculo"][data-ativo="true"]',
+                )
+                self.assertEqual(len(ativos), 1)
+                self.assertEqual(ativos[0].get_attribute("data-cargo-id"), "2")
+
+                # O vínculo anterior com Analista fica inativo e registra a
+                # data de desatribuição. [RN1]
+                anterior = self.browser.find_element(
+                    By.CSS_SELECTOR,
+                    '[data-testid="vinculo"][data-cargo-id="1"]'
+                    '[data-ativo="false"]',
+                )
+                self.assertNotEqual(
+                    anterior.find_element(
+                        By.CSS_SELECTOR, '[data-testid="data-desatribuicao"]'
+                    ).text,
+                    "",
+                )
+
+    # 🟠 [A3] - CONSULTAR HISTÓRICO DA SUBSTITUIÇÃO
+    # ---------------------------------------------------------------
+
+    def test_consultar_historico_de_atribuicoes_e_desatribuicoes(self):
+        # Os vínculos são preparados independentemente: Analista foi encerrado
+        # em 11/08/2025 e Supervisor está ativo.
+        self.preparar(
+            atribuicoes=[
+                ATRIBUICAO_ANALISTA_INATIVA,
+                ATRIBUICAO_SUPERVISOR_ATIVA,
+            ]
+        )
+        self.selecionar_perfil("gestor")
+
+        # O ator abre o histórico da cooperada.
+        self.abrir_pagina("/atribuicoes/1/", "Cargos de Ana Martins")
+        self.clicar("consultar-historico")
+        self.assertEqual(
+            self.browser.find_element(By.TAG_NAME, "h1").text,
+            "Histórico de cargos de Ana Martins",
+        )
+
+        # O sistema apresenta o cargo anterior, sua data de desatribuição e o
+        # cargo atual, sem depender da execução de [A2].
+        self.assert_texto_presente("Analista")
+        self.assert_texto_presente("11/08/2025")
+        self.assert_texto_presente("Supervisor")
+        self.assert_texto_presente("Ativo")
+
+    # 🟠 [A4] - CANCELAR ATRIBUIÇÃO OU SUBSTITUIÇÃO
+    # ---------------------------------------------------------------
+
+    def test_cancelar_atribuicao_e_substituicao_sem_alterar_vinculos(self):
+        casos = (
+            ("atribuição", [], "/atribuicoes/1/novo/", "Atribuir cargo", "1"),
+            (
+                "substituição",
+                [ATRIBUICAO_ANALISTA_ATIVA],
+                "/atribuicoes/1/substituir/",
+                "Substituir cargo",
+                "2",
+            ),
+        )
+        for operacao, atribuicoes, rota, titulo, cargo in casos:
+            with self.subTest(operacao=operacao):
+                self.preparar(atribuicoes=atribuicoes)
+                self.selecionar_perfil("administrador")
+
+                # O ator seleciona um cargo, mas cancela antes de confirmar.
+                self.abrir_pagina(rota, titulo)
+                self.preencher_campos({"cargo": cargo})
+                self.clicar("cancelar")
+
+                # O sistema retorna à consulta e preserva o estado inicial.
+                self.assertEqual(
+                    self.browser.find_element(By.TAG_NAME, "h1").text,
+                    "Cargos de Ana Martins",
+                )
+                ativos = self.browser.find_elements(
+                    By.CSS_SELECTOR,
+                    '[data-testid="vinculo"][data-ativo="true"]',
+                )
+                self.assertEqual(len(ativos), len(atribuicoes))
+                if atribuicoes:
+                    self.assertEqual(
+                        ativos[0].get_attribute("data-cargo-id"), "1"
+                    )
+
+    # 🔴 [E1] - CARGO JÁ ATIVO
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_atribuicao_repetida_e_substituicao_pelo_mesmo_cargo(self):
+        casos = (
+            ("atribuição repetida", "/atribuicoes/1/novo/", "Atribuir cargo"),
+            (
+                "substituição pelo mesmo cargo",
+                "/atribuicoes/1/substituir/",
+                "Substituir cargo",
+            ),
+        )
+        for operacao, rota, titulo in casos:
+            with self.subTest(operacao=operacao):
+                self.preparar(atribuicoes=[ATRIBUICAO_ANALISTA_ATIVA])
+                self.selecionar_perfil("administrador")
+
+                # O ator tenta confirmar Analista, que já está ativo. [RN2]
+                self.abrir_pagina(rota, titulo)
+                self.preencher_campos({"cargo": "1"})
+                self.clicar("confirmar")
+
+                # O sistema rejeita a operação e não duplica o vínculo ativo.
+                self.assert_mensagem("Este cargo já está ativo para a cooperada.")
+                self.abrir_pagina("/atribuicoes/1/", "Cargos de Ana Martins")
+                self.assertEqual(
+                    len(
+                        self.browser.find_elements(
+                            By.CSS_SELECTOR,
+                            '[data-testid="vinculo"][data-cargo-id="1"]'
+                            '[data-ativo="true"]',
+                        )
+                    ),
+                    1,
+                )
+
+    # 🔴 [E2] - CARGO INEXISTENTE
+    # ---------------------------------------------------------------
+
+    def test_rejeitar_cargo_inexistente_na_atribuicao_e_substituicao(self):
+        casos = (
+            ("atribuição", [], "/atribuicoes/1/novo/", "Atribuir cargo"),
+            (
+                "substituição",
+                [ATRIBUICAO_ANALISTA_ATIVA],
+                "/atribuicoes/1/substituir/",
+                "Substituir cargo",
+            ),
+        )
+        for operacao, atribuicoes, rota, titulo in casos:
+            with self.subTest(operacao=operacao):
+                self.preparar(atribuicoes=atribuicoes)
+                self.selecionar_perfil("gestor")
+
+                # O ator pesquisa um cargo que não existe.
+                self.abrir_pagina(rota, titulo)
+                self.preencher_campos({"pesquisa_cargo": "Cargo Inexistente"})
+                self.clicar("pesquisar-cargo")
+
+                # O sistema informa a ausência e impede a confirmação. [RN3]
+                self.assert_mensagem("Nenhum cargo encontrado.")
+                self.assertFalse(
+                    self.browser.find_element(By.ID, "confirmar").is_enabled()
+                )
+
+    def test_gestor_nao_recebe_permissao_de_manter_cooperados(self):
+        # A permissão de atribuir cargos não concede ao Gestor a manutenção
+        # cadastral prevista exclusivamente no RF02002.
+        self.preparar()
+        self.selecionar_perfil("gestor")
+        self.abrir_pagina("/cooperados/novo/", "Acesso negado")
+        self.assert_mensagem("Você não possui permissão para esta operação.")
+
+    # 🟣 [RN1] - SUBSTITUIÇÃO DO VÍNCULO ATIVO
+    # ---------------------------------------------------------------
+    # Ao substituir o cargo, o vínculo anterior é inativado, recebe a data de
+    # desatribuição e somente o novo vínculo permanece ativo.
+
+    # 🟣 [RN2] - IMPEDIMENTO DE REPETIÇÃO
+    # ---------------------------------------------------------------
+    # O mesmo cargo já ativo não pode ser atribuído novamente nem escolhido
+    # como seu próprio substituto.
+
+    # 🟣 [RN3] - CARGO CORPORATIVO EXISTENTE
+    # ---------------------------------------------------------------
+    # A atribuição e a substituição exigem um cargo corporativo existente.
+
+    # 🔵 [DR] - DADOS E RESULTADOS ESPERADOS
+    # ---------------------------------------------------------------
+    # Ana Martins inicia sem cargo no FP; Analista e Supervisor são cargos
+    # existentes. Cada teste prepara explicitamente os vínculos necessários.
