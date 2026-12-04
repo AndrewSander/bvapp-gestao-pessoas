@@ -1,7 +1,8 @@
 """Serviço de gestão de cooperados."""
 
 from datetime import date
-import re
+
+from core.cep import CepFormatoError, CepNaoCatalogadoError, validar_cep
 
 
 class CooperadoError(Exception):
@@ -79,8 +80,6 @@ class CooperadoService:
         "profissao", "logradouro", "numero", "bairro", "municipio", "estado",
         "cep", "cota", "telefone", "email", "data_ingresso", "status",
     )
-    CEPS_VALIDOS = {"58000-000", "58322-000", "58280-000", "58700-000"}
-
     def _validar_novo(self, dados):
         for campo in self.CAMPOS_OBRIGATORIOS:
             if dados.get(campo) in (None, ""):
@@ -98,10 +97,11 @@ class CooperadoService:
             raise ValidacaoCooperadoError("Data de nascimento inválida") from exc
         if nascimento > date.today():
             raise ValidacaoCooperadoError("Data de nascimento futura")
-        cep = str(dados.get("cep", ""))
-        if not re.fullmatch(r"\d{5}-\d{3}", cep):
+        try:
+            validar_cep(dados.get("cep"))
+        except CepFormatoError as exc:
             raise ValidacaoCooperadoError("CEP inválido")
-        if cep not in cls.CEPS_VALIDOS:
+        except CepNaoCatalogadoError as exc:
             raise ValidacaoCooperadoError("CEP fora do catálogo local")
 
     @staticmethod

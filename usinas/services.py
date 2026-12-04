@@ -1,6 +1,6 @@
 """Serviço de gestão de usinas com persistência JSON."""
 
-import re
+from core.cep import CepFormatoError, CepNaoCatalogadoError, validar_cep
 
 
 class UsinaError(Exception):
@@ -82,10 +82,11 @@ class UsinaService:
         for campo in obrigatorios:
             if dados.get(campo) in (None, ""):
                 raise ValidacaoUsinaError(f"O campo {campo} é obrigatório")
-        cep = str(dados["cep"])
-        if not re.fullmatch(r"\d{5}-\d{3}", cep):
+        try:
+            validar_cep(dados["cep"])
+        except CepFormatoError as exc:
             raise ValidacaoUsinaError("Informe o CEP no formato 00000-000")
-        if cep not in {"58000-000", "58322-000", "58280-000", "58700-000"}:
+        except CepNaoCatalogadoError as exc:
             raise ValidacaoUsinaError("CEP não encontrado no catálogo local")
         try:
             potencia = float(dados["potencia_instalada"])
