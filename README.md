@@ -4,7 +4,7 @@
 
 **Disciplina:** Verificação, Validação e Testes de Software (VVTS) — IFPB
 
-**Entrega:** especificação documental, sem implementação ou execução de testes.
+**Etapa atual:** reorganização estrutural, sem implementação ou execução de testes.
 
 ## Objetivo
 
@@ -25,44 +25,53 @@ formato segue a organização apresentada no exemplo
 
 | Cenário | Requisito funcional | Conteúdo consolidado |
 |---|---|---|
-| [CT001 — Gestão de Cooperados](functional_tests/cooperados/ct001_gestao_cooperados.py) | RF001 | Cadastro, consulta, pesquisa, atualização, exclusão lógica e status de cooperados |
-| [CT002 — Atribuição de Cargos a Cooperados](functional_tests/cooperados/ct002_atribuicao_cargos_cooperados.py) | RF002 | Atribuição, consulta, substituição e histórico de cargos dos cooperados |
-| [CT003 — Gestão de Usinas](functional_tests/usinas/ct003_gestao_usinas.py) | RF003 | Cadastro, consulta, pesquisa, filtragem, atualização, rateios associados e status de usinas |
-| [CT004 — Gestão de Cargos Corporativos](functional_tests/cargos_corporativos/ct004_gestao_cargos_corporativos.py) | RF004 | Cadastro, consulta, atualização, associação, histórico e status de cargos corporativos |
+| [CT001 — Gestão de Cooperados](functional_tests/test_rf02002_manter_cooperados.py) | RF02002 | Cadastro, consulta, pesquisa, atualização, exclusão lógica e status de cooperados |
+| [CT002 — Atribuição de Cargos a Cooperados](functional_tests/test_rf02003_atribuir_cargos.py) | RF02003 | Atribuição, consulta, substituição e histórico de cargos dos cooperados |
+| [CT003 — Gestão de Usinas](functional_tests/test_rf02015_manter_usinas.py) | RF02015 | Cadastro, consulta, pesquisa, filtragem, atualização, rateios associados e status de usinas |
+| [CT004 — Gestão de Cargos Corporativos](functional_tests/test_rf02018_manter_cargos.py) | RF02018 | Cadastro, consulta, atualização, associação, histórico e status de cargos corporativos |
 
 ## Rastreabilidade
 
 | RF | CT |
 |---|---|
-| RF001 | CT001 |
-| RF002 | CT002 |
-| RF003 | CT003 |
-| RF004 | CT004 |
+| RF02002 | CT001 |
+| RF02003 | CT002 |
+| RF02015 | CT003 |
+| RF02018 | CT004 |
 
 ## Organização
 
 ```text
-bvapp_vvts_cenarios_andrew/
-├── README.md
-├── .gitignore
-├── pyproject.toml
-├── manage.py
+bvapp-gestao-pessoas/
 ├── config/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+├── functional_tests/
+│   ├── __init__.py
+│   ├── test_rf02002_manter_cooperados.py
+│   ├── test_rf02003_atribuir_cargos.py
+│   ├── test_rf02015_manter_usinas.py
+│   └── test_rf02018_manter_cargos.py
 ├── cooperados/
+│   ├── __init__.py
+│   ├── apps.py
+│   └── tests.py
 ├── usinas/
+│   ├── __init__.py
+│   ├── apps.py
+│   └── tests.py
 ├── cargos_corporativos/
-└── functional_tests/
-    ├── __init__.py
-    ├── cooperados/
-    │   ├── __init__.py
-    │   ├── ct001_gestao_cooperados.py
-    │   └── ct002_atribuicao_cargos_cooperados.py
-    ├── usinas/
-    │   ├── __init__.py
-    │   └── ct003_gestao_usinas.py
-    └── cargos_corporativos/
-        ├── __init__.py
-        └── ct004_gestao_cargos_corporativos.py
+│   ├── __init__.py
+│   ├── apps.py
+│   └── tests.py
+├── .editorconfig
+├── .gitignore
+├── manage.py
+├── pyproject.toml
+└── README.md
 ```
 
 Esta entrega não contém testes executáveis, classes, fixtures, modelos, banco
