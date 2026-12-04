@@ -31,10 +31,14 @@ class CargoService:
         return registro
 
     def listar(self) -> list[dict]:
-        raise NotImplementedError
+        return self.storage.read_all()
 
     def pesquisar(self, termo: str) -> list[dict]:
-        raise NotImplementedError
+        consulta = str(termo).casefold()
+        return [
+            registro for registro in self.listar()
+            if consulta in str(registro.get("nome", "")).casefold()
+        ]
 
     def obter(self, cargo_id: int | str) -> dict:
         for registro in self.storage.read_all():
@@ -43,7 +47,12 @@ class CargoService:
         raise CargoError(f"Cargo inexistente: {cargo_id}")
 
     def atualizar(self, cargo_id: int | str, dados: dict) -> dict:
-        raise NotImplementedError
+        atual = self.obter(cargo_id)
+        atualizado = {**atual, **dados, "id": atual["id"]}
+        self._validar_dados(atualizado)
+        registros = self.storage.read_all()
+        self._verificar_nome(atualizado["nome"], registros, proprio_id=atual["id"])
+        return self.storage.replace(atual["id"], atualizado)
 
     def alterar_status(self, cargo_id: int | str, status: str) -> dict:
         raise NotImplementedError
