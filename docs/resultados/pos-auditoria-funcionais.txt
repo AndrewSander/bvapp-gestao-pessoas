@@ -1,0 +1,4 @@
+Comando: python -m uv run python manage.py test functional_tests --verbosity 1
+Data: 2026-12-04
+Resultado: OK — 51 testes aprovados, 0 falhas, 0 erros.
+A refatoração não alterou o comportamento funcional.

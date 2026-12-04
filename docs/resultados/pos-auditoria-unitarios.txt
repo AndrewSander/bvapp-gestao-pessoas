@@ -1,0 +1,4 @@
+Comando: python -m uv run python manage.py test core.tests cooperados.tests cooperados.test_atribuicoes cargos_corporativos.tests usinas.tests --verbosity 1
+Data: 2026-12-04
+Resultado: OK — 45 testes aprovados, 0 falhas, 0 erros.
+Inclui o novo teste de compatibilidade entre IDs numéricos e textuais.
