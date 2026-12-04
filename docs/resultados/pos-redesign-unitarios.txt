@@ -1,0 +1,8 @@
+Etapa 10 — Validação pós-redesign do frontend
+Data: 2026-12-04
+
+Comando:
+python -m uv run python manage.py test core.tests cooperados.tests cooperados.test_atribuicoes cargos_corporativos.tests usinas.tests --verbosity 2
+
+Resultado real: 45 testes executados, 45 aprovados (OK).
+Código de saída: 0.
