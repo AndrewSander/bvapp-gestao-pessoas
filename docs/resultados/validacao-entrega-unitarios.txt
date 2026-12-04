@@ -1,0 +1,57 @@
+$ C:\Python314\python.exe -m uv run python manage.py test core.tests cooperados.tests cooperados.test_atribuicoes cargos_corporativos.tests usinas.tests --verbosity 2
+
+Found 45 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).
+test_arquivo_inexistente_retorna_lista_vazia (core.tests.JsonStorageTest.test_arquivo_inexistente_retorna_lista_vazia) ... ok
+test_escreve_e_recupera_registros (core.tests.JsonStorageTest.test_escreve_e_recupera_registros) ... ok
+test_grava_utf8_com_ensure_ascii_desativado (core.tests.JsonStorageTest.test_grava_utf8_com_ensure_ascii_desativado) ... ok
+test_le_como_lista_um_arquivo_json_existente (core.tests.JsonStorageTest.test_le_como_lista_um_arquivo_json_existente) ... ok
+test_preserva_acentos_sem_mojibake (core.tests.JsonStorageTest.test_preserva_acentos_sem_mojibake) ... ok
+test_respeita_o_diretorio_configurado (core.tests.JsonStorageTest.test_respeita_o_diretorio_configurado) ... ok
+test_substitui_registro_com_id_textual_equivalente (core.tests.JsonStorageTest.test_substitui_registro_com_id_textual_equivalente) ... ok
+test_substitui_um_registro_sem_perder_os_demais (core.tests.JsonStorageTest.test_substitui_um_registro_sem_perder_os_demais) ... ok
+test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro (cooperados.tests.CooperadoServiceTest.test_atualizacao_conflitante_rejeita_cpf_ou_email_e_preserva_registro) ... ok
+test_cadastra_cooperado_valido_com_opcionais (cooperados.tests.CooperadoServiceTest.test_cadastra_cooperado_valido_com_opcionais) ... ok
+test_cadastra_sem_rg_orgao_ou_complemento (cooperados.tests.CooperadoServiceTest.test_cadastra_sem_rg_orgao_ou_complemento) ... ok
+test_consulta_pesquisa_e_atualizacao_valida (cooperados.tests.CooperadoServiceTest.test_consulta_pesquisa_e_atualizacao_valida) ... ok
+test_exclusao_logica_oculta_consulta_mas_preserva_registro_fisico (cooperados.tests.CooperadoServiceTest.test_exclusao_logica_oculta_consulta_mas_preserva_registro_fisico) ... ok
+test_inativa_e_reativa_sem_encerrar_vinculos (cooperados.tests.CooperadoServiceTest.test_inativa_e_reativa_sem_encerrar_vinculos) ... ok
+test_obter_cooperado_inexistente_gera_erro_de_dominio (cooperados.tests.CooperadoServiceTest.test_obter_cooperado_inexistente_gera_erro_de_dominio) ... ok
+test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados (cooperados.tests.CooperadoServiceTest.test_rejeita_campos_obrigatorios_ausentes_sem_alterar_dados) ... ok
+test_rejeita_cpf_duplicado (cooperados.tests.CooperadoServiceTest.test_rejeita_cpf_duplicado) ... ok
+test_rejeita_data_futura_e_ceps_invalidos (cooperados.tests.CooperadoServiceTest.test_rejeita_data_futura_e_ceps_invalidos) ... ok
+test_rejeita_email_duplicado (cooperados.tests.CooperadoServiceTest.test_rejeita_email_duplicado) ... ok
+test_atribui_cargo_existente_e_registra_data (cooperados.test_atribuicoes.AtribuicaoServiceTest.test_atribui_cargo_existente_e_registra_data) ... ok
+test_consulta_atribuicoes_e_cooperado_sem_vinculo (cooperados.test_atribuicoes.AtribuicaoServiceTest.test_consulta_atribuicoes_e_cooperado_sem_vinculo) ... ok
+test_permite_mesmo_cargo_para_cooperados_diferentes (cooperados.test_atribuicoes.AtribuicaoServiceTest.test_permite_mesmo_cargo_para_cooperados_diferentes) ... ok
+test_rejeita_entidades_inexistentes_sem_alterar_registros (cooperados.test_atribuicoes.AtribuicaoServiceTest.test_rejeita_entidades_inexistentes_sem_alterar_registros) ... ok
+test_rejeita_nova_atribuicao_com_outro_cargo_enquanto_ha_ativo (cooperados.test_atribuicoes.AtribuicaoServiceTest.test_rejeita_nova_atribuicao_com_outro_cargo_enquanto_ha_ativo) ... ok
+test_rejeita_repeticao_e_preserva_registros (cooperados.test_atribuicoes.AtribuicaoServiceTest.test_rejeita_repeticao_e_preserva_registros) ... ok
+test_substitui_cargo_preserva_historico_e_um_unico_ativo (cooperados.test_atribuicoes.AtribuicaoServiceTest.test_substitui_cargo_preserva_historico_e_um_unico_ativo) ... ok
+test_altera_status_sem_encerrar_vinculos (cargos_corporativos.tests.CargoServiceTest.test_altera_status_sem_encerrar_vinculos) ... ok
+test_atualiza_nome_descricao_e_preserva_o_proprio_nome (cargos_corporativos.tests.CargoServiceTest.test_atualiza_nome_descricao_e_preserva_o_proprio_nome) ... ok
+test_cadastra_cargo_com_status_ativo_por_padrao (cargos_corporativos.tests.CargoServiceTest.test_cadastra_cargo_com_status_ativo_por_padrao) ... ok
+test_cargo_sem_associacao_ou_historico_retorna_listas_vazias (cargos_corporativos.tests.CargoServiceTest.test_cargo_sem_associacao_ou_historico_retorna_listas_vazias) ... ok
+test_consulta_cargo_inexistente_gera_erro (cargos_corporativos.tests.CargoServiceTest.test_consulta_cargo_inexistente_gera_erro) ... ok
+test_consulta_historico_de_atribuicoes_e_desatribuicoes (cargos_corporativos.tests.CargoServiceTest.test_consulta_historico_de_atribuicoes_e_desatribuicoes) ... ok
+test_consulta_multiplos_associados_ao_mesmo_cargo (cargos_corporativos.tests.CargoServiceTest.test_consulta_multiplos_associados_ao_mesmo_cargo) ... ok
+test_lista_pesquisa_e_consulta_detalhada (cargos_corporativos.tests.CargoServiceTest.test_lista_pesquisa_e_consulta_detalhada) ... ok
+test_rejeita_atualizacao_para_nome_de_outro_cargo (cargos_corporativos.tests.CargoServiceTest.test_rejeita_atualizacao_para_nome_de_outro_cargo) ... ok
+test_rejeita_nome_duplicado (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_duplicado) ... ok
+test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados (cargos_corporativos.tests.CargoServiceTest.test_rejeita_nome_e_descricao_obrigatorios_sem_alterar_dados) ... ok
+test_altera_status_preservando_rateios_e_associacoes (usinas.tests.UsinaServiceTest.test_altera_status_preservando_rateios_e_associacoes) ... ok
+test_atualiza_sem_conflito_com_proprio_nome_e_endereco (usinas.tests.UsinaServiceTest.test_atualiza_sem_conflito_com_proprio_nome_e_endereco) ... ok
+test_cadastra_sem_campos_opcionais (usinas.tests.UsinaServiceTest.test_cadastra_sem_campos_opcionais) ... ok
+test_cadastra_usina_valida_com_opcionais (usinas.tests.UsinaServiceTest.test_cadastra_usina_valida_com_opcionais) ... ok
+test_lista_pesquisa_consulta_e_rateios (usinas.tests.UsinaServiceTest.test_lista_pesquisa_consulta_e_rateios) ... ok
+test_rejeita_atualizacao_conflitante_e_preserva_dados (usinas.tests.UsinaServiceTest.test_rejeita_atualizacao_conflitante_e_preserva_dados) ... ok
+test_rejeita_campos_obrigatorios_potencia_e_cep (usinas.tests.UsinaServiceTest.test_rejeita_campos_obrigatorios_potencia_e_cep) ... ok
+test_rejeita_nome_e_endereco_duplicados (usinas.tests.UsinaServiceTest.test_rejeita_nome_e_endereco_duplicados) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.258s
+
+OK
+
+Código de saída: 0
