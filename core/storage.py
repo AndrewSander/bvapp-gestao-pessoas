@@ -26,7 +26,10 @@ class JsonStorage:
         return dados
 
     def write_all(self, records: list[dict]) -> None:
-        raise NotImplementedError
+        self.directory.mkdir(parents=True, exist_ok=True)
+        with self.path.open("w", encoding="utf-8", newline="\n") as arquivo:
+            json.dump(records, arquivo, ensure_ascii=False, indent=2)
+            arquivo.write("\n")
 
     def replace(self, record_id: int | str, values: dict) -> dict:
         raise NotImplementedError
