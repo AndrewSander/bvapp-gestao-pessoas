@@ -79,3 +79,11 @@ class JsonStorageTest(unittest.TestCase):
 
         documento = json.loads(self.storage.path.read_text(encoding="utf-8"))
         self.assertEqual(documento[0]["nome"], "Coração")
+
+    def test_substitui_registro_com_id_textual_equivalente(self):
+        self.storage.write_all([{"id": 1, "nome": "Ana Martins"}])
+
+        atualizado = self.storage.replace("1", {"nome": "Ana Atualizada"})
+
+        self.assertEqual(atualizado["id"], 1)
+        self.assertEqual(self.storage.read_all()[0]["nome"], "Ana Atualizada")
