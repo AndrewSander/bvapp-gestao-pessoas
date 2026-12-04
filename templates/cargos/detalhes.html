@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Detalhes do cargo corporativo{% endblock %}
+{% block content %}
+<h1>Detalhes do cargo corporativo</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem">{{ mensagem }}</div>{% endif %}
+<p>{{ cargo.nome }}</p><p>{{ cargo.descricao }}</p><p>{% if cargo.status == 'ativo' %}Ativo{% else %}Inativo{% endif %}</p>
+<h2>Cooperados associados</h2>
+{% for item in associados %}<div data-testid="vinculo" data-ativo="true">{{ item.nome }} {{ item.id }}</div>{% empty %}<div data-testid="mensagem">Nenhum cooperado associado.</div>{% endfor %}
+<h2>Histórico de atribuições</h2>
+{% if historico %}{% for item in historico %}<div>{{ item.nome }} {{ item.data_atribuicao_display }} {{ item.data_desatribuicao_display }}</div>{% endfor %}{% else %}<div>Nenhuma atribuição ou desatribuição encontrada.</div>{% endif %}
+<a id="consultar-historico" href="{% url 'cargos-historico' cargo.id %}">Histórico de atribuições</a>
+<a href="{% url 'cargos-lista' %}">Voltar</a>
+{% endblock %}

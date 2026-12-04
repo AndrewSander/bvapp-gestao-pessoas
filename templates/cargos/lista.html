@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Cargos corporativos{% endblock %}
+{% block content %}
+<h1>Cargos corporativos</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem">{{ mensagem }}</div>{% endif %}
+<form method="get"><label>Pesquisa<input name="pesquisa" value="{{ pesquisa }}"></label><button id="pesquisar" type="submit">Pesquisar</button></form>
+{% if pode_gerenciar %}<a id="cadastrar-cargo" class="botao" href="{% url 'cargos-novo' %}">Cadastrar cargo</a>{% endif %}
+<table><tbody>
+{% for item in registros %}<tr data-testid="registro" data-id="{{ item.id }}"><td data-testid="cargo">{{ item.nome }}</td><td>{{ item.descricao }}</td><td>{% if item.status == 'ativo' %}Ativo{% else %}Inativo{% endif %}</td><td>
+<a data-testid="detalhar" data-id="{{ item.id }}" href="{% url 'cargos-detalhes' item.id %}">Detalhes</a>
+{% if pode_gerenciar %}<a data-testid="editar" data-id="{{ item.id }}" href="{% url 'cargos-editar' item.id %}">Editar</a><a data-testid="alterar-status" data-id="{{ item.id }}" href="{% url 'cargos-status' item.id %}">{% if item.status == 'ativo' %}Inativar{% else %}Ativar{% endif %}</a>{% endif %}
+</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

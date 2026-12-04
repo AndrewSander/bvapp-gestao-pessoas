@@ -84,7 +84,13 @@ class CargoService:
             if str(vinculo.get("cargo_id")) != str(cargo_id):
                 continue
             cooperado = cooperados.get(vinculo.get("cooperado_id"), {})
-            resultado.append({**vinculo, "nome": cooperado.get("nome", "")})
+            item = {**vinculo, "nome": cooperado.get("nome", "")}
+            for campo in ("data_atribuicao", "data_desatribuicao"):
+                valor = item.get(campo)
+                item[f"{campo}_display"] = (
+                    f"{valor[8:10]}/{valor[5:7]}/{valor[:4]}" if valor else ""
+                )
+            resultado.append(item)
         return resultado
 
     @staticmethod

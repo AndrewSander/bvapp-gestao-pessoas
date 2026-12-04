@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ titulo }}{% endblock %}{% block content %}<h1>{{ titulo }}</h1><form method="post">{% csrf_token %}<button id="confirmar" type="submit">Confirmar</button><a id="cancelar" href="{% url 'cargos-lista' %}">Cancelar</a></form>{% endblock %}

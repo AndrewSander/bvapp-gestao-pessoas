@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Histórico de atribuições de {{ cargo.nome }}{% endblock %}{% block content %}
+<h1>Histórico de atribuições de {{ cargo.nome }}</h1>
+{% if historico %}{% for item in historico %}<div>{{ item.nome }} {{ item.data_atribuicao_display }} {{ item.data_desatribuicao_display }}</div>{% endfor %}{% else %}<div data-testid="mensagem">Nenhuma atribuição ou desatribuição encontrada.</div>{% endif %}
+{% endblock %}

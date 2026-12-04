@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<h1>{{ titulo }}</h1>
+{% if mensagem %}<div data-testid="mensagem" class="mensagem erro">{{ mensagem }}</div>{% endif %}
+<form method="post">{% csrf_token %}
+<label>Nome<input name="nome" value="{{ valores.nome }}"></label>
+<label>Descrição<input name="descricao" value="{{ valores.descricao }}"></label>
+<button id="salvar" type="submit">Salvar</button>
+<a id="cancelar" class="botao" href="{% url 'cargos-lista' %}">Cancelar</a>
+</form>
+{% endblock %}
