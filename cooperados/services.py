@@ -34,10 +34,19 @@ class CooperadoService:
         return registro
 
     def listar(self, *, incluir_excluidos: bool = False) -> list[dict]:
-        raise NotImplementedError
+        registros = self.storage.read_all()
+        if incluir_excluidos:
+            return registros
+        return [registro for registro in registros if not registro.get("excluido", False)]
 
     def pesquisar(self, termo: str) -> list[dict]:
-        raise NotImplementedError
+        consulta = str(termo).casefold()
+        return [
+            registro
+            for registro in self.listar()
+            if consulta in str(registro.get("nome", "")).casefold()
+            or consulta in str(registro.get("cpf", "")).casefold()
+        ]
 
     def obter(self, cooperado_id: int | str) -> dict:
         for registro in self.storage.read_all():
@@ -46,13 +55,24 @@ class CooperadoService:
         raise CooperadoError(f"Cooperado inexistente: {cooperado_id}")
 
     def atualizar(self, cooperado_id: int | str, dados: dict) -> dict:
-        raise NotImplementedError
+        atual = self.obter(cooperado_id)
+        atualizado = {**atual, **dados, "id": atual["id"]}
+        for campo in self.CAMPOS_OBRIGATORIOS:
+            if atualizado.get(campo) in (None, ""):
+                raise ValidacaoCooperadoError(f"Campo obrigatório: {campo}")
+        self._validar_data_e_cep(atualizado)
+        registros = self.storage.read_all()
+        self._verificar_unicidade(atualizado, registros, proprio_id=atual["id"])
+        return self.storage.replace(atual["id"], atualizado)
 
     def alterar_status(self, cooperado_id: int | str, status: str) -> dict:
-        raise NotImplementedError
+        if status not in {"ativo", "inativo"}:
+            raise ValidacaoCooperadoError("Status inválido")
+        return self.atualizar(cooperado_id, {"status": status})
 
     def excluir_logicamente(self, cooperado_id: int | str) -> dict:
-        raise NotImplementedError
+        atual = self.obter(cooperado_id)
+        return self.storage.replace(atual["id"], {"excluido": True})
 
     CAMPOS_OBRIGATORIOS = (
         "nome", "data_nascimento", "nacionalidade", "estado_civil", "cpf",
